@@ -10,7 +10,17 @@ import { AGENT_SAME_AS } from '@/lib/agent-profile'
 import { cashOfferPath } from '@/lib/cash-offer-cities'
 import SuburbLeadForm from '@/components/SuburbLeadForm'
 import TrackedTelLink from '@/components/TrackedTelLink'
+import FranklinSellerPageSales from '@/components/FranklinSellerPageSales'
 import FranklinWhoToHire from '@/components/FranklinWhoToHire'
+import {
+  franklinSellerListingsItemList,
+  recentFranklinSellerListings,
+} from '@/lib/franklin-seller-listings'
+import {
+  FRANKLIN_SNAPSHOT_DOM_LABEL,
+  franklinSellerPageMarketDescription,
+  franklinSnapshotDomNote,
+} from '@/lib/franklin-seller-page-sales'
 
 type Props = {
   params: Promise<{ suburb: string }>
@@ -55,6 +65,7 @@ export default async function SuburbPage({ params }: Props) {
   const { suburb: slug } = await params
   const suburb = getSuburb(slug)
   if (!suburb) notFound()
+  const franklinSales = slug === 'franklin-tn' ? recentFranklinSellerListings() : null
 
   // Lead with a literal, extractable answer to the "best agent to sell my
   // home in [city]" question — the exact phrasing AI answer engines get
@@ -207,6 +218,14 @@ export default async function SuburbPage({ params }: Props) {
           }),
         }}
       />
+      {franklinSales ? (
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify(franklinSellerListingsItemList(franklinSales, { includePrice: false })),
+          }}
+        />
+      ) : null}
 
       <div className="bg-white">
 
@@ -263,7 +282,9 @@ export default async function SuburbPage({ params }: Props) {
               </div>
               <div className="bg-white p-6 border border-[#E8E8E8]">
                 <p className="text-3xl font-black text-black">{suburb.avgDaysOnMarket}</p>
-                <p className="text-xs text-[#A0A0A0] uppercase tracking-widest font-semibold mt-1">Avg. Days on Market</p>
+                <p className="text-xs text-[#A0A0A0] uppercase tracking-widest font-semibold mt-1">
+                  {slug === 'franklin-tn' ? FRANKLIN_SNAPSHOT_DOM_LABEL : 'Avg. Days on Market'}
+                </p>
               </div>
               <div className="bg-white p-6 border border-[#E8E8E8]">
                 <p className="text-3xl font-black text-black">${suburb.pricePerSqft}</p>
@@ -274,8 +295,15 @@ export default async function SuburbPage({ params }: Props) {
                 <p className="text-xs text-[#A0A0A0] uppercase tracking-widest font-semibold mt-1">YoY Price Change</p>
               </div>
             </div>
+            {slug === 'franklin-tn' ? (
+              <p className="text-sm text-[#444] leading-relaxed mt-6 max-w-3xl">
+                {franklinSnapshotDomNote(suburb.avgDaysOnMarket)}
+              </p>
+            ) : null}
           </div>
         </div>
+
+        {slug === 'franklin-tn' ? <FranklinSellerPageSales /> : null}
 
         {slug === 'franklin-tn' && <FranklinWhoToHire />}
 
@@ -290,7 +318,12 @@ export default async function SuburbPage({ params }: Props) {
                 What Sellers Need to Know in 2026
               </h2>
               <p className="text-[#444] text-base leading-relaxed">
-                {linkifyNeighborhoods(suburb.description, slug)}
+                {linkifyNeighborhoods(
+                  slug === 'franklin-tn'
+                    ? franklinSellerPageMarketDescription(suburb.description)
+                    : suburb.description,
+                  slug,
+                )}
               </p>
               {slug === 'columbia-tn' ? (
                 <p className="text-[#444] text-base leading-relaxed mt-4">
@@ -345,7 +378,9 @@ export default async function SuburbPage({ params }: Props) {
                     <dd className="text-sm font-semibold text-white">{suburb.medianPrice}</dd>
                   </div>
                   <div className="flex justify-between items-center border-b border-[#ffffff22] pb-3">
-                    <dt className="text-sm text-[#A0A0A0]">Avg. DOM</dt>
+                    <dt className="text-sm text-[#A0A0A0]">
+                      {slug === 'franklin-tn' ? FRANKLIN_SNAPSHOT_DOM_LABEL : 'Avg. DOM'}
+                    </dt>
                     <dd className="text-sm font-semibold text-white">{suburb.avgDaysOnMarket} days</dd>
                   </div>
                   <div className="flex justify-between items-center border-b border-[#ffffff22] pb-3">
