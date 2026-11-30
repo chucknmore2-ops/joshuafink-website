@@ -1,4 +1,4 @@
-// AUTO-GENERATED — Last synced: 2026-11-18T17:01:52.913Z
+// AUTO-GENERATED — Last synced: 2026-11-30T20:57:39.431Z
 // Source: https://www.compass.com/agents/joshua-fink/
 // Do not edit manually — run: node scripts/fetch-images.mjs
 
@@ -32,7 +32,7 @@ export interface Listing {
 
 // Mirrors the header timestamp so server components can compute sync staleness
 // without parsing comments. Updated by scripts/fetch-images.mjs each sync.
-export const listingsSyncedAt = "2026-11-18T17:01:52.913Z";
+export const listingsSyncedAt = "2026-11-30T20:57:39.431Z";
 
 export const listings: Listing[] = [
   {
@@ -79,50 +79,6 @@ export const listings: Listing[] = [
     ],
     firstSeen: "2026-11-10T16:14:48.076Z",
     contentUpdated: "2026-11-14T14:53:19.169Z",
-    lastVerified: listingsSyncedAt,
-  },
-  {
-    address: "511 Wanda Dr",
-    city: "Nashville, TN 37210",
-    price: 414500,
-    beds: 4,
-    baths: 2,
-    sqft: 1400,
-    status: "Active Under Contract",
-    compassUrl: "https://www.compass.com/homedetails/511-Wanda-Dr-Nashville-TN-37210/SDYP1_pid/",
-    imageUrl: "https://www.compass.com/m/f0024ff837d3adc039ba8c6d1dc635742a6efeecc314e741179475524cec3185/2048x1536.webp",
-    photoUrls: [
-      "https://www.compass.com/m/f0024ff837d3adc039ba8c6d1dc635742a6efeecc314e741179475524cec3185/2048x1536.webp",
-      "https://www.compass.com/m/8332e9c1509dae2e90ab5cd04331d9d21a1eae5f24b1f712b4966c87c938158f/2048x1536.webp",
-      "https://www.compass.com/m/be1cc04e8d22f82fbaf84e0d6d4944b378359a8027d97bb822bf6cc597d1a870/2048x1536.webp",
-      "https://www.compass.com/m/f19f76aef7806ff639ed3e62bf8e73f098c7a0c92eb208c0134e38c4ba9fed82/2048x1536.webp",
-      "https://www.compass.com/m/5c5822eef8108a9e2e93293f58c41196a5d8a6e8530326f2d531c7e0b344863f/2048x1536.webp",
-      "https://www.compass.com/m/69b935bb9d4722f5b988ffff159d4103c5f97cba7d8479ac203454066629825b/2048x1536.webp",
-      "https://www.compass.com/m/6015199985af0f079e3da061ebb7c8ab0aecb4522e783b7309ade0a7217feffb/2048x1536.webp",
-      "https://www.compass.com/m/01acb83489a24304d401c568d59a1e477f8d445ecc10cf0072e6cc9416ad7cda/2048x1536.webp",
-      "https://www.compass.com/m/26fbd626a2a076a3a26747d29d4e13363573f593a9c257dfe1a795482a7f1bc1/2048x1536.webp",
-      "https://www.compass.com/m/9b8bb4402564010c7695ba4c0b30dce7a7c279a73219ef073ee0963504699497/2048x1536.webp",
-      "https://www.compass.com/m/11ca780670f4bbc274902c63477132676b3a90a2d5ae350fca2dd0faa3628604/2048x1536.webp",
-      "https://www.compass.com/m/f15674d7b8dbcafc19de61ae39ba95e5e55b458c6b9ac64b09f623a99c87dc99/2048x1536.webp",
-      "https://www.compass.com/m/9abfddb6b76065baeff8f7b937c4f91389011f017b1551e5253d20f1a559aee1/2048x1536.webp",
-      "https://www.compass.com/m/02cc184f1c00abdafdf18d81621de7b09222da6a46e6413d638622c6eab07ef1/2048x1536.webp",
-      "https://www.compass.com/m/671153109e5c239a01cc7e73b0a58e567f897c10fb945436df37253d22b7bbaf/2048x1536.webp",
-      "https://www.compass.com/m/0de3335e3169e24d4a17e3ac31c1b4e6c77f65926d6b9b2b07b8384af174b5e7/2048x1536.webp",
-      "https://www.compass.com/m/07b06223771ef6a586543e6291f4697200a0b15af523bd9c315646b2b709ca3a/2048x1536.webp",
-      "https://www.compass.com/m/0b11745aada409bdf761d9ff7e34b0f16b98dda5e0dd669eca9d357913cd5c46/2048x1536.webp",
-      "https://www.compass.com/m/4e321b8e5acfde2194f526b91b4ee0feed4e88355bf48d2f4dd94f59ef12a9dd/2048x1536.webp",
-      "https://www.compass.com/m/1277142bcbcd9127ab58ccd494f26b533b5fa40a513a72aa7dc5d247a390b5dc/2048x1536.webp",
-      "https://www.compass.com/m/42a2d39607d794ebb9172f9a689f0abbdd78a4bbb23e6b0c240fe85f15d7ff50/2048x1536.webp",
-      "https://www.compass.com/m/b17a090062e8b24d82631c4a5971dc471d3773e01ffb96691f372b58e2bb5a96/2048x1536.webp",
-      "https://www.compass.com/m/f88be1cadf0f15a697a1fd002db3d93079cf81a7599454a77a95e07b69d8953e/2048x1536.webp",
-      "https://www.compass.com/m/f79f859f1de9edd99c83a332ba5d948eea0dae27405b5f41ad1690b8c09dfada/2048x1536.webp",
-      "https://www.compass.com/m/b1a6e34942457782dac13610b7a3eb6a5c7d42f2df25eddee36356b99d73804e/2048x1536.webp",
-      "https://www.compass.com/m/ed4f26b20d97672eb15f5f1bcb40308b66ab10a5f4b772d96ee0931530186309/2048x1536.webp",
-      "https://www.compass.com/m/8542bca1fdf5cb0319a9d1e0ca6341c8e82f2b23d3b153dca94ac64ab58d4a3a/2048x1536.webp",
-      "https://www.compass.com/m/2baf09a70e7a6ceb0f1200f1fd1f0b9561b15c6e3905250dfd2ac8589261592f/2048x1536.webp",
-      "https://www.compass.com/m/4de5eb34201a7636c8f7ff2d452d7bc486a2afcbc204598d5b2161cc30e2bdfd/2048x1536.webp",
-    ],
-    firstSeen: "2026-03-20T14:01:35.000Z",
     lastVerified: listingsSyncedAt,
   },
   {
