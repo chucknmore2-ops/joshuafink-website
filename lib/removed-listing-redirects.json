@@ -5,6 +5,24 @@
       "address": "2037 Walnut Ln",
       "city": "Gallatin, TN 37066 | MLS #3527618",
       "destination": "/buy/gallatin-tn"
+    },
+    {
+      "slug": "511-wanda-dr-nashville",
+      "address": "511 Wanda Dr",
+      "city": "Nashville, TN 37210",
+      "destination": "/buy/nashville-tn"
+    },
+    {
+      "slug": "4127-edwards-ave-nashville",
+      "address": "4127 Edwards Ave",
+      "city": "Nashville, TN 37216 | MLS #3319964",
+      "destination": "/buy/nashville-tn"
+    },
+    {
+      "slug": "3814-plantation-dr-hermitage",
+      "address": "3814 Plantation Dr",
+      "city": "Hermitage, TN 37076 | MLS #3319960",
+      "destination": "/listings"
     }
   ]
 }
