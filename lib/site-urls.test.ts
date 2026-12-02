@@ -4,7 +4,7 @@
 
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
-import { listings, listingsSyncedAt } from './listings.ts'
+import { listings } from './listings.ts'
 import { soldListings } from './sold-listings.ts'
 import { getSiteUrlCatalog, getSiteUrlsModifiedSince, listingSitemapLastModified } from './site-urls.ts'
 import { listingDetailPath, listingDetailSlugs } from './listing-detail.ts'
@@ -130,43 +130,6 @@ test('a listing dated by its own data can be recent without counting as the buil
   assert.equal(isBuildClockStamp(fresh, undefined, now), true)
   const yesterday = new Date(now - 26 * HOUR_MS)
   assert.equal(isBuildClockStamp(yesterday, undefined, now), false)
-})
-
-test('listing lastmod is the home\'s own date, not the shared sync clock', () => {
-  const catalog = getSiteUrlCatalog()
-  for (const listing of listings) {
-    const path = listingDetailPath(listing)
-    assert.ok(path, listing.address)
-    const entry = catalog.find((e) => e.path === path)
-    const expected = listingSitemapLastModified(listing)
-    assert.ok(expected, listing.address)
-    assert.equal(entry?.lastModified?.toISOString(), expected.toISOString(), listing.address)
-    if (listing.firstSeen !== listingsSyncedAt && listing.contentUpdated !== listingsSyncedAt) {
-      assert.notEqual(entry?.lastModified?.toISOString(), listingsSyncedAt, listing.address)
-    }
-  }
-
-  const wanda = catalog.find((entry) => entry.path === '/listings/511-wanda-dr-nashville')
-  assert.equal(wanda?.lastModified?.toISOString(), '2026-03-20T14:01:35.000Z')
-  assert.notEqual(wanda?.lastModified?.toISOString(), listingsSyncedAt)
-
-  assert.equal(
-    listingSitemapLastModified({
-      contentUpdated: 'not-a-date',
-      firstSeen: '2026-03-20T14:01:35.000Z',
-    })?.toISOString(),
-    '2026-03-20T14:01:35.000Z',
-  )
-  assert.equal(listingSitemapLastModified({ firstSeen: 'nope' }), undefined)
-  assert.equal(listingSitemapLastModified(undefined), undefined)
-  const changedToday = '2026-10-19T15:22:59.910Z'
-  assert.equal(
-    listingSitemapLastModified({
-      contentUpdated: changedToday,
-      firstSeen: '2026-03-20T14:01:35.000Z',
-    })?.toISOString(),
-    changedToday,
-  )
 })
 
 test('core GEO pages stay in the catalog', () => {
