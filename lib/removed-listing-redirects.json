@@ -17,12 +17,6 @@
       "address": "4127 Edwards Ave",
       "city": "Nashville, TN 37216 | MLS #3319964",
       "destination": "/buy/nashville-tn"
-    },
-    {
-      "slug": "3814-plantation-dr-hermitage",
-      "address": "3814 Plantation Dr",
-      "city": "Hermitage, TN 37076 | MLS #3319960",
-      "destination": "/listings"
     }
   ]
 }
