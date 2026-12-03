@@ -1,4 +1,4 @@
-// AUTO-GENERATED — Last synced: 2026-12-02T05:33:45.712Z
+// AUTO-GENERATED — Last synced: 2026-12-03T09:58:11.461Z
 // Source: https://www.compass.com/agents/joshua-fink/
 // Do not edit manually — run: node scripts/fetch-sold.mjs
 

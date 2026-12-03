@@ -1,4 +1,4 @@
-// AUTO-GENERATED — Last synced: 2026-12-02T05:32:35.878Z
+// AUTO-GENERATED — Last synced: 2026-12-03T09:56:59.651Z
 // Source: https://www.compass.com/agents/joshua-fink/
 // Do not edit manually — run: node scripts/fetch-images.mjs
 
@@ -32,7 +32,7 @@ export interface Listing {
 
 // Mirrors the header timestamp so server components can compute sync staleness
 // without parsing comments. Updated by scripts/fetch-images.mjs each sync.
-export const listingsSyncedAt = "2026-12-02T05:32:35.878Z";
+export const listingsSyncedAt = "2026-12-03T09:56:59.651Z";
 
 export const listings: Listing[] = [
   {
@@ -122,6 +122,45 @@ export const listings: Listing[] = [
     ],
     firstSeen: "2026-10-24T00:01:19.367Z",
     contentUpdated: "2026-11-14T14:53:19.169Z",
+    lastVerified: listingsSyncedAt,
+  },
+  {
+    address: "3814 Plantation Dr",
+    city: "Hermitage, TN 37076 | MLS #3319960",
+    price: 369900,
+    beds: 3,
+    baths: 1,
+    sqft: 1325,
+    status: "Active",
+    compassUrl: "https://www.compass.com/homedetails/3814-Plantation-Dr-Hermitage-TN-37076/TFS3S_pid/",
+    imageUrl: "https://www.compass.com/m/6639cc5243226d377992b3c778d4794a2f72457c3b18b67263cd98c6a21838fa/2048x1536.webp",
+    photoUrls: [
+      "https://www.compass.com/m/6639cc5243226d377992b3c778d4794a2f72457c3b18b67263cd98c6a21838fa/2048x1536.webp",
+      "https://www.compass.com/m/959fac65a0e7c313f8d9ab894a6d751e5176905a1ea71b89edc965d25d97a7b2/2048x1536.webp",
+      "https://www.compass.com/m/d31490339f1efad52d4a1f0ccab0a881e8959f7102aa84b7a570e3d53354fefd/2048x1536.webp",
+      "https://www.compass.com/m/483e88d69d44316d10788ed5cc5c177ce810350e5d5eff0792c736d2e25311e7/2048x1536.webp",
+      "https://www.compass.com/m/151e15533f9a7e4c1d547a20d4eed88ae283a2992654b826e1241e1dd7fadff0/2048x1536.webp",
+      "https://www.compass.com/m/88a93036d0d4841418c0d820a9eba4718a8de4193533e1af6694b04b6a00abbe/2048x1536.webp",
+      "https://www.compass.com/m/7404aab7cbe344c4b531f175e6f5f5e2b5eab86f3fabe7920fee5fa7d4157b09/2048x1536.webp",
+      "https://www.compass.com/m/1f0f8b14ba8043fa10c6d3f294515cea100b357b948be90da01d71c17697e62b/2048x1536.webp",
+      "https://www.compass.com/m/7f1051db3a26c9137d8be9726e215080b3edd82a197bc854d7704f8a8dc869d6/2048x1536.webp",
+      "https://www.compass.com/m/38c4348a5db79e5e4ab6c405d85da858a01cce46dc9b52a85ff1c1230d270282/2048x1536.webp",
+      "https://www.compass.com/m/ebd94e26e42d3aec2a26ac1dd038210f96eda65cdc5ce2b4017c7fe4495f0dc7/2048x1536.webp",
+      "https://www.compass.com/m/56c48febb477d1759805d7b2a6c3d6da23d3c70f408774f6dd80d6f99fce57f9/2048x1536.webp",
+      "https://www.compass.com/m/ff46706453f608b71daed728114dd1f5dc6da12c71fe67ec463d774962f2e235/2048x1536.webp",
+      "https://www.compass.com/m/4bc6c53877e3d454462364caa8640f85674502e5f1fbdc05cb5675459ac70a6a/2048x1536.webp",
+      "https://www.compass.com/m/2cc811585396a169c0b2d2b93be35e82559b5844ef12723346e08e255812f5a8/2048x1536.webp",
+      "https://www.compass.com/m/a0daf7ff6bada1333bf8061cbb7886ce2972177c5a973ddbc610a7c91ef64462/2048x1536.webp",
+      "https://www.compass.com/m/af661a6d58270768f89bc1fa5649de1c7ef2f288355ac8284e034f41c179952a/2048x1536.webp",
+      "https://www.compass.com/m/cef4c85df05095e5209300b48d6f89676c0e3d02a4025c7a379f01997ada834f/2048x1536.webp",
+      "https://www.compass.com/m/4b66d82734d689fe44883b315498280a9478958557773ec33cc18e1ac35d1be6/2048x1536.webp",
+      "https://www.compass.com/m/0f8dc19a3e71000834b1d1b0920f1c6dcab9f4662f061deace414cade449e86a/2048x1536.webp",
+      "https://www.compass.com/m/9ddb34299723e2d0dd6d7d29fa2be2f33b19c83bd8394b9329f9609433c990c9/2048x1536.webp",
+      "https://www.compass.com/m/473c394d08328f8e4352c875082eadd43309f9507bb44eb608b7303f7d9c60d8/2048x1536.webp",
+      "https://www.compass.com/m/7e430f314ede23cc9559902ac632fe2a5f013cc26a8cf5bbc7878b5d41e4a973/2048x1536.webp",
+      "https://www.compass.com/m/9e17222e0244498cf563e8260d1ac47a4840db405c22d562677d2bd5ace14e8a/2048x1536.webp",
+    ],
+    firstSeen: "2026-12-03T09:56:59.651Z",
     lastVerified: listingsSyncedAt,
   },
   {
