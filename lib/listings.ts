@@ -1,4 +1,4 @@
-// AUTO-GENERATED — Last synced: 2026-12-03T09:56:59.651Z
+// AUTO-GENERATED — Last synced: 2026-12-04T16:43:24.140Z
 // Source: https://www.compass.com/agents/joshua-fink/
 // Do not edit manually — run: node scripts/fetch-images.mjs
 
@@ -32,13 +32,13 @@ export interface Listing {
 
 // Mirrors the header timestamp so server components can compute sync staleness
 // without parsing comments. Updated by scripts/fetch-images.mjs each sync.
-export const listingsSyncedAt = "2026-12-03T09:56:59.651Z";
+export const listingsSyncedAt = "2026-12-04T16:43:24.140Z";
 
 export const listings: Listing[] = [
   {
     address: "201 Spartan Dr",
     city: "Nashville, TN 37211 | MLS #3634243",
-    price: 439990,
+    price: 424900,
     beds: 4,
     baths: 2,
     sqft: 1477,
@@ -78,13 +78,13 @@ export const listings: Listing[] = [
       "https://www.compass.com/m/e44ab88e3e84f810277b4693c591f6460c44d4348020fcd096766ba15562d1f0/2048x1536.webp",
     ],
     firstSeen: "2026-11-10T16:14:48.076Z",
-    contentUpdated: "2026-11-14T14:53:19.169Z",
+    contentUpdated: "2026-12-04T16:43:24.140Z",
     lastVerified: listingsSyncedAt,
   },
   {
     address: "261 Towes Ln",
     city: "Clarksville, TN 37043 | MLS #3626290",
-    price: 399900,
+    price: 384900,
     beds: 4,
     baths: 3,
     sqft: 2174,
@@ -121,7 +121,7 @@ export const listings: Listing[] = [
       "https://www.compass.com/m/79aa503ac293c266c7476fe90bf83197dd1fee500b28407086c6637ecdf30686/2048x1536.webp",
     ],
     firstSeen: "2026-10-24T00:01:19.367Z",
-    contentUpdated: "2026-11-14T14:53:19.169Z",
+    contentUpdated: "2026-12-04T16:43:24.140Z",
     lastVerified: listingsSyncedAt,
   },
   {
