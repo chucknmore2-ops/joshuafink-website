@@ -206,8 +206,20 @@ test('dataset schema repeats the visible sentences and does not invent a second 
     assert.equal(dataset.name, section.heading)
     assert.equal(dataset.url, `${section.pageUrl}#by-the-numbers`)
     assert.equal(dataset.dateModified, section.editionDate)
+    assert.equal(typeof dataset.creator, 'object')
+    assert.equal(dataset.creator['@type'], 'Person')
+    assert.equal(dataset.creator.name, 'Joshua Fink')
+    assert.equal(dataset.creator.url, 'https://www.joshuafink.com')
     assert.equal(dataset.creator.telephone, '+16155512727')
+    assert.equal(dataset.creator.affiliation['@type'], 'Organization')
+    assert.equal(dataset.creator.affiliation.name, 'Joshua Fink Group')
+    assert.equal(dataset.creator.affiliation.url, 'https://www.joshuafink.com')
+    assert.equal(dataset.creator.worksFor['@type'], 'Organization')
     assert.equal(dataset.creator.worksFor.name, 'Compass Real Estate')
+    assert.equal(dataset.license, 'https://creativecommons.org/licenses/by/4.0/')
+    for (const source of dataset.isBasedOn) {
+      assert.equal(Object.hasOwn(source, 'license'), false)
+    }
     assert.equal(dataset.variableMeasured.length, section.stats.length)
     dataset.variableMeasured.forEach((measured, index) => {
       assert.equal(measured.description, section.stats[index].sentence)
