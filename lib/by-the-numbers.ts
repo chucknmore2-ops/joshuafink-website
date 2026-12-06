@@ -424,13 +424,24 @@ export function byTheNumbersDataset(section: ByTheNumbersSection) {
       '@type': 'Place',
       name: section.placeName,
     },
+    // Google's Dataset rich result accepts creator as Person or Organization.
+    // RealEstateAgent is rejected. license covers this site's compilation of
+    // the quoted figures. Redfin and Greater Nashville REALTORS® stay on
+    // isBasedOn and are not described as having licensed the numbers. There
+    // is no /terms route, so the compilation uses CC BY 4.0.
     creator: {
-      '@type': 'RealEstateAgent',
+      '@type': 'Person',
       name: 'Joshua Fink',
       url: SITE,
       telephone: '+16155512727',
+      affiliation: {
+        '@type': 'Organization',
+        name: 'Joshua Fink Group',
+        url: SITE,
+      },
       worksFor: { '@type': 'Organization', name: 'Compass Real Estate' },
     },
+    license: 'https://creativecommons.org/licenses/by/4.0/',
     isBasedOn: sources.map(([url, name]) => ({
       '@type': 'CreativeWork',
       name,
