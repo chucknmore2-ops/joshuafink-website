@@ -17,6 +17,12 @@
       "address": "4127 Edwards Ave",
       "city": "Nashville, TN 37216 | MLS #3319964",
       "destination": "/buy/nashville-tn"
+    },
+    {
+      "slug": "316-7th-ave-columbia",
+      "address": "316 7th Ave",
+      "city": "Columbia, TN 38401 | MLS #3527081",
+      "destination": "/sold"
     }
   ]
 }

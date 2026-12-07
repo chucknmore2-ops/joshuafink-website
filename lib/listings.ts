@@ -1,4 +1,4 @@
-// AUTO-GENERATED — Last synced: 2026-12-04T16:43:24.140Z
+// AUTO-GENERATED — Last synced: 2026-12-07T21:32:27.495Z
 // Source: https://www.compass.com/agents/joshua-fink/
 // Do not edit manually — run: node scripts/fetch-images.mjs
 
@@ -32,7 +32,7 @@ export interface Listing {
 
 // Mirrors the header timestamp so server components can compute sync staleness
 // without parsing comments. Updated by scripts/fetch-images.mjs each sync.
-export const listingsSyncedAt = "2026-12-04T16:43:24.140Z";
+export const listingsSyncedAt = "2026-12-07T21:32:27.495Z";
 
 export const listings: Listing[] = [
   {
@@ -202,48 +202,6 @@ export const listings: Listing[] = [
       "https://www.compass.com/m/b4f7eb327d63ebd526d2367e7b5bd1c1a1b78ddd2f969409628de106e87a5b5c/2048x1536.webp",
     ],
     firstSeen: "2026-06-24T10:55:44.000Z",
-    lastVerified: listingsSyncedAt,
-  },
-  {
-    address: "316 7th Ave",
-    city: "Columbia, TN 38401 | MLS #3527081",
-    price: 274900,
-    beds: 2,
-    baths: 2,
-    sqft: 1053,
-    status: "Active",
-    compassUrl: "https://www.compass.com/homedetails/316-7th-Ave-Columbia-TN-38401/SQ46B_pid/",
-    imageUrl: "https://www.compass.com/m/4f489e005c9f2045d6bbcce5471fc3b26542e22acea65390028536c64024397d/2048x1536.webp",
-    photoUrls: [
-      "https://www.compass.com/m/4f489e005c9f2045d6bbcce5471fc3b26542e22acea65390028536c64024397d/2048x1536.webp",
-      "https://www.compass.com/m/ba80f07f5a921f0eda1c2f3360e15e660536affdcfed368b37ec793d38121979/2048x1536.webp",
-      "https://www.compass.com/m/71c2f1979cbf3f0375bc81a9759ce2ad98b959415cd39d5e6ad1cb817910cb76/2048x1536.webp",
-      "https://www.compass.com/m/1bc0971cfe364051f8d9b689a13b5d18b3df6919bce7dea0a02632647927872d/2048x1536.webp",
-      "https://www.compass.com/m/902e4d4bc55507e53e87e916fe538f192915f38e9c25c6455949d6a070964ec0/2048x1536.webp",
-      "https://www.compass.com/m/00ec531b8bdda985487a29260bb3facab9257efe3e9d5211e325aca0c3b34dd8/2048x1536.webp",
-      "https://www.compass.com/m/9417596a18baf9d46ae932faaf1f3e0df057529a17d7c9babd4a8f443aaeba4d/2048x1536.webp",
-      "https://www.compass.com/m/9262e64188b0c0e174ec664c03fc6263c0ba061b7564e9c4e6d512e8f9d0c0be/2048x1536.webp",
-      "https://www.compass.com/m/ce647365a0674007794421ae51226ca3d39442daa9553d9c5415e009f41a5519/2048x1536.webp",
-      "https://www.compass.com/m/ca61ac6a15046720d543106e55ff8788a7ab26b880506c9fc01e500e9ac1981b/2048x1536.webp",
-      "https://www.compass.com/m/9bb1f5c401eeb911f53e8ab176ca2f15e217e352dd5ca4b27938468aba7d73c5/2048x1536.webp",
-      "https://www.compass.com/m/1f3acc21782a900bc96eb0e7600a66e3874c9eb17e93edcc7f5d0f3df1507ff3/2048x1536.webp",
-      "https://www.compass.com/m/589f8c31743a22fd7c571d3eb9e6ae5a26609fe7573e90ef025fe67e8b0b5e27/2048x1536.webp",
-      "https://www.compass.com/m/521cbb339d607ce61bf3fb90ddcfa305f8ec5a0b5f4a6c4f0d9f00824a2a4ac5/2048x1536.webp",
-      "https://www.compass.com/m/9865a893bbd076ebeded1e06e6444bbba73b7e9310d359c9a3242b556c3bec98/2048x1536.webp",
-      "https://www.compass.com/m/f0b0ccd888f90723e07ed3d06711e6d612c4daeb57137ebb119b6e47c8a3af6f/2048x1536.webp",
-      "https://www.compass.com/m/43d9b5220329f1d4ced84711e50c67efb8f3f67b796f5202c886d975b0a255e0/2048x1536.webp",
-      "https://www.compass.com/m/de15010f18b17fcd62ff1de04eef458761a711c75a93fd9202384ef1d9052024/2048x1536.webp",
-      "https://www.compass.com/m/25366a8bfaee0a05cfe8197f970f8becf810b3c6eefefadccd9bf7ec9a52fb23/2048x1536.webp",
-      "https://www.compass.com/m/dce89e970e3b31c017d60b760d513d1dbec5abf95e5180728571b7aed33150d7/2048x1536.webp",
-      "https://www.compass.com/m/5e00a9135c303e94f93e7e43c7b4304b175f40aaaec93dbd0b43309de14e0470/2048x1536.webp",
-      "https://www.compass.com/m/de2ec16d742c55e677989a99a10c95e3d8152a86f0f524649e06e8d88ceb9259/2048x1536.webp",
-      "https://www.compass.com/m/239192d807b8a226c30c74e6ef19c61d2a08884582e0d217364aab26644f9e19/2048x1536.webp",
-      "https://www.compass.com/m/b6494840bb99694f633c597cc0d9c807aa58dfeb7a2433c6df746ff4626326a5/2048x1536.webp",
-      "https://www.compass.com/m/3b845bc5674ac33dcf783e801dfedaf63e82955bf0a927c4196c0b9ebb316b54/2048x1536.webp",
-      "https://www.compass.com/m/a8adb9fff25b7acb44e5c380c958d8e804ccf951945382709a1d98bb4bb9fdb1/2048x1536.webp",
-    ],
-    firstSeen: "2026-08-28T20:03:33.000Z",
-    contentUpdated: "2026-11-14T14:53:19.169Z",
     lastVerified: listingsSyncedAt,
   }
 ];
