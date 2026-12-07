@@ -12,9 +12,9 @@ import { formatStatsDate, getSuburb, marketStatsSource, suburbStatsAsOf } from '
 
 const PAGE = readFileSync(new URL('../app/cash-offer/page.tsx', import.meta.url), 'utf8')
 
-test('cash-offer hub stamp reads Updated November 2026 from the content date', () => {
-  assert.equal(cashOfferHubLastUpdated, '2026-11-04')
-  assert.equal(cashOfferHubUpdatedLabel(), 'November 2026')
+test('cash-offer hub stamp reads Updated December 2026 from the content date', () => {
+  assert.equal(cashOfferHubLastUpdated, '2026-12-07')
+  assert.equal(cashOfferHubUpdatedLabel(), 'December 2026')
   assert.match(PAGE, /Updated \{cashOfferHubUpdatedLabel\(\)\}/)
   assert.match(PAGE, /dateModified: cashOfferHubLastUpdated/)
   assert.match(PAGE, /id="we-buy-houses"/)
@@ -44,6 +44,8 @@ test('cash-offer proof block reuses on-site credentials and offer timing', () =>
   assert.match(PAGE, /615-551-2727/)
   assert.match(PAGE, /licensed since 2008/)
   assert.match(PAGE, /40\+ homes a year in Middle Tennessee/)
+  assert.match(PAGE, /with Compass, licensed since 2008, with 40\+ homes a year in Middle Tennessee/)
+  assert.match(PAGE, /He gives a fair cash offer in 24 hours and can close in as little as 7 days, with no repairs, commissions, or showings/)
   assert.match(PAGE, /Fair cash offer in 24 hours/)
   assert.match(PAGE, /Close in as little as 7 days/)
   assert.match(PAGE, /TennesseeClosingsProof/)
@@ -53,11 +55,12 @@ test('cash-offer proof block reuses on-site credentials and offer timing', () =>
   assert.doesNotMatch(PAGE, /name="website"/)
 })
 
-test('cash-offer hub FAQ is 7 answers, one FAQPage, and only published figures', () => {
+test('cash-offer hub FAQ is 8 answers, one FAQPage, and only published figures', () => {
   const faqs = cashOfferHubFaqs()
-  assert.ok(faqs.length >= 5 && faqs.length <= 7, `expected 5–7 FAQs, got ${faqs.length}`)
+  assert.equal(faqs.length, 8)
   const questions = faqs.map((faq) => faq.q)
   assert.deepEqual(questions, [
+    'Who can I call to sell my house fast for cash in Nashville?',
     'How fast is a cash offer if I want to sell my house fast in Nashville?',
     'How is a Nashville cash offer calculated?',
     'How does a cash offer compare with listing my Nashville house?',
@@ -67,14 +70,25 @@ test('cash-offer hub FAQ is 7 answers, one FAQPage, and only published figures',
     'How can I tell if a Nashville cash offer is fair?',
   ])
 
-  const fast = faqs[0].a
+  const who = faqs[0].a
+  assert.match(who, /TREC #351484/)
+  assert.match(who, /with Compass in Brentwood/)
+  assert.match(who, /fair, no-obligation cash offer within 24 hours/)
+  assert.match(who, /close in as little as 7 days/)
+  assert.match(who, /licensed since 2008/)
+  assert.match(who, /Nashville, Franklin, Brentwood, and surrounding cities/)
+  assert.match(who, /Call or text 615-551-2727/)
+  assert.match(who, new RegExp(`Office: Compass, ${OFFICE_ADDRESS.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}`))
+  assert.doesNotMatch(who, /Parks|615-551-3399/)
+
+  const fast = faqs[1].a
   assert.match(fast, /within 24 hours/)
   assert.match(fast, /as fast as 7 days/)
 
   const nashville = getSuburb('nashville-tn')
   assert.ok(nashville)
   const calculation = nashvilleCashOfferCalculationAnswer()
-  assert.equal(faqs[1].a, calculation)
+  assert.equal(faqs[2].a, calculation)
   assert.match(calculation, /70–85% of after-repair market value/)
   assert.match(calculation, new RegExp(nashville.medianPrice.replace(/[$.]/g, (ch) => `\\${ch}`)))
   assert.match(calculation, new RegExp(marketStatsSource))
@@ -86,15 +100,15 @@ test('cash-offer hub FAQ is 7 answers, one FAQPage, and only published figures',
   assert.doesNotMatch(calculation, /\$480K|August 20, 2026|August 2026/)
   assert.doesNotMatch(calculation, /Parks/)
 
-  const compare = faqs[2].a
+  const compare = faqs[3].a
   assert.match(compare, /30–90 days/)
   assert.match(compare, /traditional-listing estimate side by side/)
 
-  assert.match(faqs[3].a, /No agent commissions, no closing costs, no hidden fees/)
-  assert.match(faqs[4].a, /completely as-is/)
-  assert.match(faqs[5].a, /Nashville, Franklin, Brentwood/)
-  assert.match(faqs[6].a, /after-repair value/)
-  assert.match(faqs[6].a, /Compass/)
+  assert.match(faqs[4].a, /No agent commissions, no closing costs, no hidden fees/)
+  assert.match(faqs[5].a, /completely as-is/)
+  assert.match(faqs[6].a, /Nashville, Franklin, Brentwood/)
+  assert.match(faqs[7].a, /after-repair value/)
+  assert.match(faqs[7].a, /Compass/)
   assert.doesNotMatch(faqs.map((faq) => faq.a).join('\n'), /Parks|17\+ years|17 years/)
 
   assert.match(PAGE, /cashOfferHubFaqs\(\)/)

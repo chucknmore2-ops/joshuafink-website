@@ -1124,7 +1124,7 @@ export function getAllCashOfferCitySlugs(): string[] {
 export const cashOfferContentLastUpdated = '2026-11-19'
 
 /** Hub page /cash-offer proof block and FAQ were refreshed on this day. */
-export const cashOfferHubLastUpdated = '2026-11-04'
+export const cashOfferHubLastUpdated = '2026-12-07'
 
 /** Lightweight list for nav/grid linking (slug + display name), in declared order. */
 export function getCashOfferCityLinks(): Array<{ slug: string; name: string }> {

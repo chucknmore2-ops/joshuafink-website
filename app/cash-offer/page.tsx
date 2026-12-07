@@ -256,7 +256,7 @@ export default function CashOfferPage() {
             Sell my house fast in Nashville
           </h2>
           <p className="text-base text-neutral-700 leading-relaxed">
-            Joshua Fink is a licensed Tennessee Affiliate Broker (TREC #351484) with Compass Real Estate, licensed since 2008, with 40+ homes a year in Middle Tennessee. Fair cash offer in 24 hours. Close in as little as 7 days. Office: Compass, {OFFICE_ADDRESS}. Call{' '}
+            Joshua Fink is a licensed Tennessee Affiliate Broker (TREC #351484) with Compass, licensed since 2008, with 40+ homes a year in Middle Tennessee. He gives a fair cash offer in 24 hours and can close in as little as 7 days, with no repairs, commissions, or showings. Office: Compass, {OFFICE_ADDRESS}. Call{' '}
             <TrackedTelLink
               href="tel:6155512727"
               className="font-semibold text-black underline underline-offset-4"
