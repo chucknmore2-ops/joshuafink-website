@@ -110,6 +110,29 @@ export interface MarketSnapshot {
  */
 export const marketSnapshots: MarketSnapshot[] = [
   {
+    month: '2026-11',
+    medianSalePrice: '$499,900',
+    medianSalePriceNum: 499900,
+    medianYoyChange: '0.0%', // $499,900 vs November 2025 $500,000
+    avgDaysOnMarket: 63,
+    daysMetric: 'list-to-contract', // release: average list-to-contract time
+    closedSales: 2091, // 1662 residential + 305 condominium + 14 multi-family + 110 farms, land, and lots
+    activeListings: 14722, // 9872 residential + 2555 condominium + 136 multi-family + 2159 farms, land, and lots
+    monthsOfInventory: 5.6, // release: "5.6 months of available inventory"
+    condoMedianPrice: '$317,615',
+    condoMedianPriceNum: 317615,
+    pendingSales: 1567,
+    source: 'Greater Nashville REALTORS®',
+    sourceUrl: 'https://www.greaternashvillerealtors.org/news/greater-nashville-home-sales-slow-as-buyer-opportunities-expand',
+    reportDate: '2026-12-07',
+    takeaways: [
+      'November 2026 closed 2,091 nine-county sales: 1,662 residential, 305 condominium, 14 multi-family, and 110 farms, land, and lots.',
+      'The residential median was $499,900, 0.0% from $500,000 in November 2025.',
+      'The condominium median was $317,615, compared with $341,590 in November 2025.',
+      'Active inventory was 14,722, with 1,567 pending sales. Average list-to-contract time was 63 days. The release reported 5.6 months of available inventory.',
+    ],
+  },
+  {
     month: '2026-10',
     medianSalePrice: '$499,990',
     medianSalePriceNum: 499990,
