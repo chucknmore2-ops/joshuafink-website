@@ -1,4 +1,4 @@
-import { blogDateToUtcDate, blogPosts, getAuditTier } from '@/lib/blog'
+import { blogDateToUtcDate, getAuditTier, liveBlogPosts } from '@/lib/blog'
 import { getAllSuburbSlugs, getSuburb, suburbStatsAsOf } from '@/lib/suburbs'
 import { cashOfferContentLastUpdated, cashOfferHubLastUpdated, getAllCashOfferCitySlugs, getCashOfferCity } from '@/lib/cash-offer-cities'
 import { getAllNeighborhoodSlugs } from '@/lib/neighborhoods'
@@ -106,7 +106,8 @@ export function getSiteUrlCatalog(): SiteUrlEntry[] {
   // ── Blog posts — parse date strings with a defensive fallback ─────
   // Rewrite-tier posts are noindexed (see app/blog/[slug]/page.tsx), so listing
   // them here would ask Google to crawl a page we are telling it not to index.
-  const blog: SiteUrlEntry[] = blogPosts
+  // Future-dated posts stay out of the sitemap until their America/Chicago day.
+  const blog: SiteUrlEntry[] = liveBlogPosts()
     .filter((post) => getAuditTier(post.slug) !== 'rewrite')
     .map((post) => {
     const dateStr = post.dateModified || post.date

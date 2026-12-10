@@ -1,6 +1,6 @@
 import { describe, it } from 'node:test'
 import assert from 'node:assert/strict'
-import { blogDateToIso, blogDateToUtcDate, blogPosts } from './blog.ts'
+import { blogDateToIso, blogDateToUtcDate, blogPosts, isBlogPostLive } from './blog.ts'
 import { chicagoIsoDate } from './gnar-snapshot.ts'
 import { getSiteUrlCatalog } from './site-urls.ts'
 import {
@@ -211,15 +211,21 @@ describe('blog publish dates', () => {
     assert.equal(blogDateToIso('February 31, 2026'), undefined)
   })
 
-  it('has no post dated after today in America/Chicago', () => {
+  it('has no live post dated after today in America/Chicago', () => {
     const today = chicagoIsoDate(new Date())
+    const catalog = getSiteUrlCatalog()
     for (const post of blogPosts) {
       const published = blogDateToIso(post.date)
       assert.ok(published, `${post.slug} date ${JSON.stringify(post.date)} did not parse`)
-      assert.ok(
-        published <= today,
-        `${post.slug} is dated ${published}, after ${today} America/Chicago`,
-      )
+      const listed = catalog.find((entry) => entry.path === `/blog/${post.slug}`)
+      if (published > today) {
+        // Dated ahead on purpose. Hidden from the sitemap until that day.
+        assert.equal(isBlogPostLive(post), false, `${post.slug} is dated ${published} and should be hidden`)
+        assert.equal(listed, undefined, `${post.slug} is in the sitemap before ${published}`)
+        continue
+      }
+      assert.equal(isBlogPostLive(post), true, `${post.slug} should be live on ${today}`)
+      assert.ok(listed, `${post.slug} is missing from the sitemap`)
       if (!post.dateModified) continue
       const modified = blogDateToIso(post.dateModified)
       assert.ok(modified, `${post.slug} dateModified ${JSON.stringify(post.dateModified)} did not parse`)

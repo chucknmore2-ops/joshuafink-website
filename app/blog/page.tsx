@@ -1,8 +1,12 @@
 import type { Metadata } from 'next'
 import QuietLink from '@/components/QuietLink'
 import BlogCard from '@/components/BlogCard'
-import { blogPosts } from '@/lib/blog'
+import { liveBlogPosts } from '@/lib/blog'
 import { buildBreadcrumbSchema } from '@/lib/breadcrumbs'
+
+// Hourly so a post dated on a future America/Chicago day can appear
+// without a new deploy. The gate is liveBlogPosts().
+export const revalidate = 3600
 
 export const metadata: Metadata = {
   alternates: { canonical: 'https://www.joshuafink.com/blog' },
@@ -14,7 +18,7 @@ export const metadata: Metadata = {
 
 function getArchiveYears(): number[] {
   const years = new Set<number>()
-  for (const post of blogPosts) {
+  for (const post of liveBlogPosts()) {
     const d = new Date(post.date)
     if (!isNaN(d.getTime())) years.add(d.getFullYear())
   }
@@ -23,7 +27,7 @@ function getArchiveYears(): number[] {
 
 export default function BlogPage() {
   const archiveYears = getArchiveYears()
-  const postsNewestFirst = [...blogPosts].sort(
+  const postsNewestFirst = [...liveBlogPosts()].sort(
     (a, b) => +new Date(b.date) - +new Date(a.date),
   )
   const breadcrumb = buildBreadcrumbSchema([

@@ -1,5 +1,5 @@
 import { NextResponse } from 'next/server'
-import { blogPosts } from '@/lib/blog'
+import { liveBlogPosts } from '@/lib/blog'
 import { pickWeeklyPromotable } from '@/lib/promotable-listings'
 import { soldListings } from '@/lib/sold-listings'
 import { listingSlug } from '@/lib/listing-detail'
@@ -77,8 +77,9 @@ function isoWeekNumber(d: Date = new Date()): number {
 }
 
 function buildFromLatestBlog(excludeSlug?: string): PostPayload | null {
-  if (!blogPosts.length) return null
-  const sorted = [...blogPosts].sort(
+  const posts = liveBlogPosts()
+  if (!posts.length) return null
+  const sorted = [...posts].sort(
     (a, b) => +new Date(b.date) - +new Date(a.date),
   )
   const p = sorted.find((x) => x.slug !== excludeSlug)

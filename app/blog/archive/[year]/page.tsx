@@ -2,13 +2,15 @@ import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 import Link from 'next/link'
 import BlogCard from '@/components/BlogCard'
-import { blogPosts } from '@/lib/blog'
+import { liveBlogPosts } from '@/lib/blog'
 
 interface Props {
   params: { year: string }
 }
 
 const SITE = 'https://www.joshuafink.com'
+
+export const revalidate = 3600
 
 function postYear(human: string): number | undefined {
   const d = new Date(human)
@@ -18,7 +20,7 @@ function postYear(human: string): number | undefined {
 
 function getYears(): number[] {
   const years = new Set<number>()
-  for (const post of blogPosts) {
+  for (const post of liveBlogPosts()) {
     const y = postYear(post.date)
     if (y !== undefined) years.add(y)
   }
@@ -26,7 +28,7 @@ function getYears(): number[] {
 }
 
 function getPostsForYear(year: number) {
-  return blogPosts
+  return liveBlogPosts()
     .filter((p) => postYear(p.date) === year)
     .sort((a, b) => +new Date(b.date) - +new Date(a.date))
 }

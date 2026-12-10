@@ -1,7 +1,7 @@
 import { NextResponse } from 'next/server'
 import { listings } from '@/lib/listings'
 import { soldListings } from '@/lib/sold-listings'
-import { blogPosts } from '@/lib/blog'
+import { liveBlogPosts } from '@/lib/blog'
 import { reviews } from '@/lib/reviews'
 import { gbpJustListedAnnounced, hasPostedRef, logPost } from '@/lib/admin-db'
 import { withUtm } from '@/lib/utm'
@@ -321,9 +321,11 @@ function buildReviewPost(): PreparedPost {
 }
 
 function buildLatestBlogPost(): PreparedPost {
-  if (!blogPosts.length) return buildTipPost()
-  // Pick the most recent post by parsed date.
-  const sorted = [...blogPosts].sort(
+  const posts = liveBlogPosts()
+  if (!posts.length) return buildTipPost()
+  // Pick the most recent post that is already public. Future dates stay off
+  // this rotator until their America/Chicago day.
+  const sorted = [...posts].sort(
     (a, b) => +new Date(b.date) - +new Date(a.date),
   )
   const p = sorted[0]
