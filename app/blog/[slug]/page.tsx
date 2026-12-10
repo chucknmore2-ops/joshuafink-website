@@ -3,7 +3,7 @@ import { notFound } from 'next/navigation'
 import Link from 'next/link'
 import QuietLink from '@/components/QuietLink'
 import { Fragment } from 'react'
-import { blogDateToIso, getPostBySlug, getAllSlugs, getRelatedPosts, getAuditTier, type BlogPost } from '@/lib/blog'
+import { blogDateToIso, getPostBySlug, getAllSlugs, getRelatedPosts, getAuditTier, isBlogPostLive, type BlogPost } from '@/lib/blog'
 import { linkifyLocations } from '@/lib/linkify-neighborhoods'
 import { neighborhoods } from '@/lib/neighborhoods'
 import { AGENT_SAME_AS } from '@/lib/agent-profile'
@@ -20,6 +20,9 @@ const AUTHOR_URL = `${SITE_URL}/about`
 const PUBLISHER_LOGO = `${SITE_URL}/compass-logo-black.png`
 
 export const dynamicParams = false
+// Hourly, so a post included in generateStaticParams can leave notFound()
+// on its America/Chicago date without a new deploy.
+export const revalidate = 3600
 
 export async function generateStaticParams() {
   return getAllSlugs().map((slug) => ({ slug }))
@@ -45,7 +48,9 @@ function readingTimeMinutes(content: string): number {
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const post = getPostBySlug(params.slug)
-  if (!post) return { title: 'Post Not Found' }
+  if (!post || !isBlogPostLive(post)) {
+    return { title: 'Post Not Found', robots: { index: false, follow: false } }
+  }
   const canonical = `${SITE_URL}/blog/${post.slug}`
   const publishedIso = isoDate(post.date)
   const modifiedIso = post.dateModified ? isoDate(post.dateModified) : publishedIso
@@ -262,7 +267,7 @@ function getMentionedNeighborhoods(
 
 export default function BlogPostPage({ params }: Props) {
   const post = getPostBySlug(params.slug)
-  if (!post) notFound()
+  if (!post || !isBlogPostLive(post)) notFound()
 
   const otherPosts = getRelatedPosts(params.slug, 3)
   const mentionedGuides = getMentionedNeighborhoods(post.content, 3)

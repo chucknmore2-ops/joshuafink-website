@@ -54,6 +54,36 @@ export function blogDateToUtcDate(human: string): Date | undefined {
   return new Date(`${iso}T12:00:00.000Z`)
 }
 
+/**
+ * Calendar day in America/Chicago, `YYYY-MM-DD`.
+ * Same clock as `chicagoIsoDate` in lib/gnar-snapshot.ts. Inlined so this
+ * module, which the edge Open Graph route imports, does not pull that file.
+ */
+export function blogChicagoIsoDate(now: Date = new Date()): string {
+  const parts = new Intl.DateTimeFormat('en-US', {
+    timeZone: 'America/Chicago',
+    year: 'numeric',
+    month: '2-digit',
+    day: '2-digit',
+  }).formatToParts(now)
+  const pick = (type: string) => parts.find((p) => p.type === type)?.value ?? ''
+  return `${pick('year')}-${pick('month')}-${pick('day')}`
+}
+
+/**
+ * Public on the post's own calendar day in America/Chicago, and after.
+ * Future dates stay out of the index, sitemap, feeds, and social pickers.
+ * Nothing redeploys them on a timer — see liveBlogPosts.
+ */
+export function isBlogPostLive(
+  post: { date: string },
+  now: Date = new Date(),
+): boolean {
+  const iso = blogDateToIso(post.date)
+  if (!iso) return false
+  return iso <= blogChicagoIsoDate(now)
+}
+
 export interface BlogPost {
   slug: string
   title: string
@@ -222,6 +252,331 @@ const marketUpdatePosts: BlogPost[] = marketSnapshots.map(buildMarketUpdatePost)
 
 export const blogPosts: BlogPost[] = [
   ...marketUpdatePosts,
+  {
+    slug: "prepare-house-to-sell-this-spring-middle-tennessee",
+    title: "Getting Your Middle Tennessee Home Ready to List This Spring: The 90-Day Plan",
+    date: "December 29, 2026",
+    dateModified: "December 29, 2026",
+    excerpt:
+      "Preparing a house to sell this spring in Middle Tennessee is a ninety-day sequence: the repair list, then the rooms a buyer walks, then the price. Franklin and Nolensville city medians are the backdrop, not the list price.",
+    category: "For Sellers",
+    disclosure:
+      "Joshua Fink is a licensed Tennessee Affiliate Broker with Compass Real Estate (TREC #351484). If you request a cash offer, he may act as a principal buyer or partner with a vetted local investor; that role is disclosed in writing at offer time as required under TREC Rule 1260-02-.12 and TCA § 62-13-403. Cash offers are typically 70-85% of after-repair market value, the tradeoff for speed and certainty. This article is general information about getting a house ready to list, not legal, tax, or financial advice.",
+    faq: [
+      {
+        q: "How do I prepare my house to sell this spring in Middle Tennessee?",
+        a: "Split the ninety days into three jobs. First month: the repairs a showing or an inspection will expose, using the winter maintenance list already on this site. Second month: the rooms, the paint you are actually going to do, and anything that is still in the way of a photo. Third month: price from the newest comps, then photos, then the list date. A higher spring price is a guess. The Franklin and Nolensville city medians below are not the list price.",
+      },
+      {
+        q: "Should I wait until spring to sell my house in Franklin or Nolensville?",
+        a: "Wait if the house needs work you can finish before you list. List sooner if the house is ready and the move has a date. The holiday seller post on this site is the decision. This post starts after you have chosen to aim at spring. Franklin's citywide median was $849,409 and 61 days on market. Nolensville's was $969,326 and 64 days (Redfin, as of November 19, 2026). Those are city figures, not a reason to pick a month.",
+      },
+      {
+        q: "What should I fix before listing a house in the spring?",
+        a: "Fix what a buyer will see or an inspector will write up: water at the foundation, a crawl space that smells wet, a roof that leaked, and an HVAC that cannot hold a normal temperature. The inspection guide on this site already describes those Middle Tennessee findings. A new kitchen is a different project. Most sellers who start one in January are not listed in March.",
+      },
+      {
+        q: "How should I price a spring listing in Franklin or Brentwood?",
+        a: "Price from the newest comparable sales on your street, adjusted for condition and lot, and from the homes a buyer can tour the same week. Franklin's citywide median sale price is $849,409, Brentwood's is $1,281,609, and Nolensville's is $969,326 (Redfin, as of November 19, 2026). None of those is a list price. The fall pricing guide is the method.",
+      },
+      {
+        q: "What if the house will not be ready by spring?",
+        a: "Then spring is the wrong deadline. Keep the list for the work, or compare a traditional listing with a cash sale. On this site a cash offer is typically 70-85% of after-repair market value, the tradeoff for skipping the repairs and the showings. Write both nets on one page before you pick.",
+      },
+    ],
+    content: `
+**Quick answer:** Preparing a house to sell this spring in Middle Tennessee is three months of work in a fixed order. Finish the repairs a buyer or an inspector will actually see, then clear the rooms, then set the price from current comps and take the photos. Do not start with a hoped-for spring price. This site does not rank a best month to list, and a higher price in March is a guess.
+
+If you have not decided whether to list now or wait, read [selling over the holidays](/blog/selling-a-house-over-the-holidays-middle-tennessee) first. That post is the decision. This one is the sequence for a seller who has already chosen to aim at spring.
+
+## Why a 90-Day Plan, and Not a Best Month?
+
+Counted from this post's date, ninety days lands in late March. That is a planning horizon. It is not a claim that a particular week in March is the best time to list in Tennessee. The holiday post already says this site has no count that names a single best month. Spring brings more buyers and more competing listings. Winter is when the work gets done, if the work is the reason you are waiting.
+
+The regional backdrop is the [November 2026 Middle Tennessee market update](/blog/middle-tennessee-market-update-november-2026), from the [Greater Nashville REALTORS® November release](https://www.greaternashvillerealtors.org/news/greater-nashville-home-sales-slow-as-buyer-opportunities-expand), published here on December 7, 2026. Across nine counties the residential median was $499,900, flat with $500,000 in November 2025. The release reported 2,091 closed sales, 14,722 active listings, an average list-to-contract time of 63 days, and 5.6 months of inventory. Six months of supply is the line this site uses. At 5.6 months the metro reads as a market tilting from sellers toward balanced. Your street can read differently. None of that tells you which Monday to go live.
+
+## What Happens in the First Month?
+
+The first month is the punch list, not the paint samples. Walk the house the way the [winter maintenance post](/blog/winter-home-maintenance-middle-tennessee) describes, and the way the [Tennessee home inspection guide](/blog/tennessee-home-inspection-guide) already describes Middle Tennessee findings: water at the foundation, a wet crawl space, a roof that leaked, gutters dumping at the slab, and an HVAC or water heater that cannot do its job.
+
+Write two columns. Column one is anything a buyer will see, smell, or fail to operate on a showing, plus anything you already know an inspector will write up. Column two is everything else. Column one is the month. Column two waits, or it comes off the list.
+
+A kitchen remodel, a new floor through the whole house, or a bathroom down to the studs belongs in column two unless the room is already open. Those projects slip. A house with a missing kitchen in March is a different product from the house you meant to list, and it is harder to price. If the honest column one is longer than you will fund, skip ahead to the cash comparison at the end. Do not spend the month pretending the list is short.
+
+## What Happens in the Second Month?
+
+The second month is what the camera will see. Take out what you will not move. A buyer is trying to picture their furniture, and a room full of yours makes the house feel smaller than the floor plan. Paint the rooms that read tired, in a normal color, after the repairs that would dirty the walls. Do not paint over a stain that is still wet.
+
+Replace what is cracked, stuck, or missing if a buyer will touch it: a switch plate, a dripping faucet, a bulb that is out in the room you want them to like. Leave the custom backsplash alone. The [fall pricing guide](/blog/selling-a-house-in-middle-tennessee-this-fall-2026) is the piece on whether the number, not the paint, is why a house sits. Paint does not fix a price.
+
+This is also the month to decide what you will disclose in writing. Known material defects do not disappear because you waited until spring. Selling as-is does not erase that duty. The [as-is guide](/blog/sell-house-as-is-middle-tennessee) is the distinction. If you would rather not repair and would rather not negotiate the list, that is a cash conversation, not a paint conversation.
+
+## How Do You Price Franklin, Nolensville, and Brentwood?
+
+The third month starts with the price, then the photos, then the date. Photos of an unpriced house are easy to fall in love with. The price is the search a buyer actually runs.
+
+These city medians are Redfin, as of November 19, 2026, from a rolling three-month window ending October 31, 2026. They are citywide. They are not a list price, and they are older than the November regional report above.
+
+- **Franklin:** $849,409 median sale price, 61 days on market, $331.06 per square foot, up 5.52% year over year. Start at [sell your Franklin home](/sell/franklin-tn).
+- **Nolensville:** $969,326 median sale price, 64 days on market, $296.7 per square foot, down 8.55% year over year. Start at [sell your Nolensville home](/sell/nolensville-tn).
+- **Brentwood:** $1,281,609 median sale price, 62 days on market, $348.57 per square foot, down 4.09% year over year. Start at [sell your Brentwood home](/sell/brentwood-tn).
+
+A Nolensville median of $969,326 does not price a Franklin townhome, and a Brentwood median of $1,281,609 does not price a house on a different street in Brentwood. Pull the closed sales a buyer will put next to yours. The nine-county median of $499,900 is the regional backdrop from November, not a Williamson County price. The [Seller's Guide](/guide/seller) is the longer walkthrough of pricing, prep, and the offer.
+
+Set the list date when the house matches the photos you are about to take. A Thursday launch is a habit because the weekend follows. It is not a law. What matters is that the house can be shown the day it hits the search, the lights work, and the price is the one you will defend with comps.
+
+## What If You Are Also Buying?
+
+Sellers in Franklin and Nolensville are often buying the next house in the same season. The ninety-day prep clock and the purchase clock are not the same clock. If the next house has to close when this one does, read [buying and selling at the same time](/blog/buy-and-sell-a-house-at-the-same-time-middle-tennessee) before you spend the first month on a project that will not be done. A sale contingency, a delayed closing, and a cash sale of the house you are leaving are three different ways to line the dates up. Pick that before you book the painter.
+
+## When Is the Plan the Wrong Plan?
+
+The plan is wrong when the date is fixed and the house will not be ready, or when you do not want showings at all. A cash sale trades price for a closing you can schedule and no repair list. On this site that offer is typically 70-85% of after-repair market value. Put it next to the listing net from the [cost-to-sell net sheet](/blog/cost-to-sell-home-tennessee-2026-net-sheet), including the months of mortgage, tax, insurance, and utilities you would carry if the prep slips into summer.
+
+For a Franklin house that will not make a spring list date, start with a [Franklin cash offer](/cash-offer/franklin-tn). For Nolensville, start with a [Nolensville cash offer](/cash-offer/nolensville-tn).
+
+## What Should You Do This Week?
+
+- **Name the deadline.** Late March is a horizon, not a lucky day. If the move has a real date earlier than that, this plan is too slow.
+- **Write column one.** Repairs a showing or an inspection will expose. Everything else waits.
+- **Do not pick a list price yet.** The Franklin, Nolensville, and Brentwood medians above are the backdrop. The street is the price.
+- **If column one will not get done,** price the cash path on the same page as the listing before you buy materials.
+
+## The Bottom Line
+
+Preparing a house to sell this spring in Middle Tennessee is the repair list, then the rooms, then the price. Franklin, Nolensville, and Brentwood do not share a median, and none of those medians is your list price. Spring is busier. It is not a guaranteed better price. The sellers who use these ninety days well are the ones who finish a short list and go live with a number the comps support.
+
+Joshua Fink is an Affiliate Broker with Compass Real Estate, licensed since 2008, and sells 40+ homes a year in Middle Tennessee. Office: Compass, 8119 Isabella Lane Suite 105, Brentwood, TN 37027. TREC #351484. For a straight read on what to fix and what to leave, call or text [615-551-2727](tel:6155512727) or email [joshua@joshuafink.com](mailto:joshua@joshuafink.com). You can also [send a note](/contact).
+
+## Sources
+
+- [Greater Nashville REALTORS®, November 2026](https://www.greaternashvillerealtors.org/news/greater-nashville-home-sales-slow-as-buyer-opportunities-expand), published on this site December 7, 2026. Same figures as the [November 2026 market update](/blog/middle-tennessee-market-update-november-2026): residential median $499,900, 0.0% from $500,000 a year earlier; 2,091 closed sales; 14,722 active listings; average list-to-contract time 63 days; 5.6 months of inventory.
+- [Redfin Data Center](https://www.redfin.com/news/data-center/downloads/), city medians as published here as of November 19, 2026, from a rolling three-month window ending October 31, 2026. Franklin, Nolensville, and Brentwood figures are the ones quoted above.
+    `.trim(),
+  },
+  {
+    slug: "buy-and-sell-a-house-at-the-same-time-middle-tennessee",
+    title: "Buying and Selling at the Same Time in Middle Tennessee",
+    date: "December 22, 2026",
+    dateModified: "December 22, 2026",
+    excerpt:
+      "Buying and selling a house at the same time in Middle Tennessee comes down to three ways to line up the dates: sell first, write a home-sale contingency, or take a cash offer on the house you are leaving. Nashville and Franklin do not share a price.",
+    category: "For Sellers",
+    disclosure:
+      "Joshua Fink is a licensed Tennessee Affiliate Broker with Compass Real Estate (TREC #351484). If you request a cash offer, he may act as a principal buyer or partner with a vetted local investor; that role is disclosed in writing at offer time as required under TREC Rule 1260-02-.12 and TCA § 62-13-403. Cash offers are typically 70-85% of after-repair market value, the tradeoff for speed and certainty. This article is general information about coordinating a purchase and a sale, not legal, tax, lending, or financial advice.",
+    leadCta: {
+      title: "Need the sale to fund the next house?",
+      body: "A cash offer on the house you are leaving is one of the three paths in this post. It is typically 70-85% of after-repair market value, in exchange for a date you can schedule and no showings.",
+      href: "/cash-offer/franklin-tn",
+      label: "Franklin cash offer",
+      links: [
+        { href: "/cash-offer/nashville-tn", label: "Nashville cash offer" },
+        { href: "/contact", label: "Contact Joshua" },
+      ],
+    },
+    faq: [
+      {
+        q: "How do you buy and sell a house at the same time in Middle Tennessee?",
+        a: "Three ways. Sell the current house first and then buy, which can mean a temporary move. Buy with a contract that depends on selling the current house, which many sellers will not accept if they have another offer. Or sell the current house for cash so the purchase is not waiting on a buyer, showings, and a financing clock. Once either house is under contract, a Tennessee closing typically takes 30-45 days.",
+      },
+      {
+        q: "Is a home-sale contingency a good idea in Nashville right now?",
+        a: "It is a way to avoid owning two houses, and it is a weaker offer than one that does not depend on your sale. The November 2026 Greater Nashville REALTORS® report, published here December 7, 2026, put the nine-county market at 5.6 months of inventory and an average list-to-contract time of 63 days. That is a regional backdrop. A specific Nashville listing can still have another offer that is not contingent.",
+      },
+      {
+        q: "Should I sell my Nashville house before I buy in Franklin?",
+        a: "Sell first when you cannot carry both payments and you can live somewhere for a while. The cities are not one market. Nashville's citywide median was $457,132 and 66 days on market. Franklin's was $849,409 and 61 days (Redfin, as of November 19, 2026). The equity in the Nashville house and the price of the Franklin house are two calculations. Do both before you write.",
+      },
+      {
+        q: "Can a cash offer on my current house pay for the next one?",
+        a: "It can remove the sale contingency and the showing calendar, at a lower price. On this site a cash offer is typically 70-85% of after-repair market value. Compare that check with a traditional listing net, using the cost-to-sell net sheet, before you treat the cash price as the down payment on the next house. Joshua discloses in writing when he is acting as a principal buyer.",
+      },
+      {
+        q: "How long does it take to buy and sell at the same time in Tennessee?",
+        a: "There is no single timeline. The November regional average list-to-contract time was 63 days, and a closing after that typically takes 30-45 days. A house that is overpriced adds time on the front end. A cash sale of the house you are leaving can take the buyer-financing clock off that side. The purchase still has its own contract, inspection, and closing.",
+      },
+    ],
+    content: `
+**Quick answer:** Buying and selling a house at the same time in Middle Tennessee is a date problem with three usual answers. Sell the house you have, then buy. Buy with a contract that depends on that sale. Or sell the current house for cash so the purchase is not waiting on showings and a lender. The right one is the one whose worst case you can live with. Nashville and Franklin do not share a price, so run the two numbers separately.
+
+## What Does Buying and Selling at the Same Time Actually Mean?
+
+You are trying to own the next house without carrying two mortgages for long, and without a gap where you own neither and have nowhere to put the furniture. Those two risks are the whole decision. Every structure is a way of choosing which risk you are willing to take, and what it costs you in price or in leverage.
+
+Write both addresses down before you look at listings. The house you are leaving has a net. The house you want has a payment and a cash-to-close. If you only know one of those, you are shopping with a guess.
+
+## Should You Sell the Current House First?
+
+Sell first when you cannot carry both payments and you have somewhere to stay. A lease, family, or a later closing date on the purchase can cover the gap. You find out the real net before you are under contract on the next house. You also move twice, or you ask the buyer of your house for a rent-back, which is a term they can refuse.
+
+This path is slower and cleaner. The November regional average list-to-contract time was 63 days, and once you are under contract a Tennessee closing typically takes 30-45 days. That is a planning range from the figures already on this site, not a promise for one address. An overpriced listing adds weeks on the front. The [fall pricing guide](/blog/selling-a-house-in-middle-tennessee-this-fall-2026) is how that happens.
+
+The [cost-to-sell net sheet](/blog/cost-to-sell-home-tennessee-2026-net-sheet) is where the sale price becomes a check. Do that page before you fall in love with a house that needs the top of your range.
+
+## When Does a Home-Sale Contingency Work?
+
+A home-sale contingency means your offer on the next house depends on selling the current one. You are asking that seller to wait while your house goes on the market. Some will, if your house is priced to sell and they do not have a cleaner offer. Many will not, or they will take yours and keep showing until you can remove the contingency.
+
+Read it as a weaker offer, not as a trick. In a price range with several buyers, the offer that does not depend on another closing usually wins. In a price range where the house has been sitting, a seller may trade certainty of price for your contingency because the alternative is more days on market. You will not know which house you are writing on until you are writing on it. Have the conversation before you tour ten houses you cannot buy without the contingency, and then discover the one you want will not take it.
+
+If you use this path, price the house you are leaving so the contingency is believable. A seller's agent who pulls your listing and sees an aspirational number will tell their seller to wait for someone else.
+
+## When Is a Cash Offer the Way to Fund the Next House?
+
+Choose cash on the house you are leaving when the next contract cannot depend on a sale, you do not want showings, or the condition makes a retail list unrealistic. You give up price. You pick up a date. On this site that offer is typically 70-85% of after-repair market value, which is the same tradeoff spelled out in [cash offer vs. iBuyer vs. listing](/blog/cash-offer-vs-ibuyer-vs-listing-middle-tennessee).
+
+The check has to be large enough to do the job you are assigning it. If you were counting on full retail equity as the down payment, a cash price can leave you short. Write the cash net and the listing net on the same page, then the cash due at the next closing, before you call it a plan. Joshua discloses in writing at offer time if he is acting as a principal buyer or partnering with a local investor.
+
+Start with the city where the house you are leaving actually sits. A [Franklin cash offer](/cash-offer/franklin-tn) and a [Nashville cash offer](/cash-offer/nashville-tn) are different houses. [Murfreesboro](/cash-offer/murfreesboro-tn) is a third price band. Do not use one city's page as the number for another city's house.
+
+## Why Nashville, Franklin, and Murfreesboro Are Not One Math Problem
+
+People say "Middle Tennessee" and then try to buy in one city with the sale of a house in another, as if the medians were interchangeable. They are not.
+
+Redfin, as of November 19, 2026, from a rolling three-month window ending October 31, 2026:
+
+- **Nashville:** $457,132 median sale price, 66 days on market, $262.21 per square foot, down 3.76% year over year. The sale side starts on [sell your Nashville home](/sell/nashville-tn).
+- **Franklin:** $849,409 median sale price, 61 days on market, $331.06 per square foot, up 5.52% year over year. The sale side starts on [sell your Franklin home](/sell/franklin-tn).
+- **Murfreesboro:** $426,703 median sale price, 64 days on market, $210.54 per square foot, down 2.53% year over year. The sale side starts on [sell your Murfreesboro home](/sell/murfreesboro-tn).
+
+A Nashville median of $457,132 does not buy a Franklin house at an $849,409 citywide median, and it does not tell you what your Nashville street will bring. A Murfreesboro sale funds a different next house than a Franklin sale does. Use the city page for the house you are selling and a separate search for the house you are buying. Then replace both medians with comps on the two actual streets.
+
+The regional picture is one step further removed. The [November 2026 market update](/blog/middle-tennessee-market-update-november-2026) reports a nine-county residential median of $499,900, an average list-to-contract time of 63 days, 14,722 active listings, and 5.6 months of inventory (Greater Nashville REALTORS®, published December 7, 2026). Six months is the line this site uses, so that release reads as a market tilting from sellers toward balanced. A contingent offer is easier to get accepted on a house that has been sitting, and harder on a house that is priced where buyers are still competing. That is a description of the backdrop, not a prediction for your offer.
+
+## How Do You Keep From Owning Two Houses, or None?
+
+Owning two houses is a carrying-cost problem: two mortgages, two tax bills, two insurance bills, utilities, and a house you still have to maintain while you try to sell it. Owning none is a move problem: storage, a short lease, and a closing date on the purchase that slipped. Name which one you are more willing to live with for a month or two. That answer picks the path faster than a spreadsheet does.
+
+A few mechanics that are already true on this site, with no new numbers attached:
+
+- **Price the house you are selling to the comps you have,** not to the down payment you wish you had. The wish is how listings sit past the 63-day regional average.
+- **Get the purchase pre-approved for the payment you can carry** if the sale is slow, not only for the payment you can carry after the sale.
+- **Put the possession dates in writing** before you remove a contingency. A verbal "we can be flexible" is not a rent-back.
+- **Do not spend the equity twice.** An estimate from a listing appointment and a cash offer are both estimates until a contract is signed.
+
+## What Should You Do This Week?
+
+- **Write the two nets.** Listing net on the house you have, from the [net sheet](/blog/cost-to-sell-home-tennessee-2026-net-sheet). Cash net beside it if the date cannot move.
+- **Name the city of each house.** Use the Nashville, Franklin, or Murfreesboro page that matches the house you are selling. Do not average them.
+- **Decide which risk you will take.** A gap between houses, a contingent offer, or a lower price for a certain date.
+- **Then look at listings.** Shopping first is how people write offers they cannot close.
+
+## The Bottom Line
+
+Buying and selling a house at the same time in Middle Tennessee works when the dates and the money are written down before you are under contract on either side. Sell first if you can stand the gap. Use a contingency only on a house whose seller will actually wait. Use a cash sale of the house you are leaving when the next contract needs a date more than it needs full retail. Nashville, Franklin, and Murfreesboro are three different prices. Run the one you own, then the one you want.
+
+Joshua Fink is an Affiliate Broker with Compass Real Estate, licensed since 2008, and sells 40+ homes a year in Middle Tennessee. Office: Compass, 8119 Isabella Lane Suite 105, Brentwood, TN 37027. TREC #351484. For a straight read on which of the three paths fits the two houses, call or text [615-551-2727](tel:6155512727) or email [joshua@joshuafink.com](mailto:joshua@joshuafink.com). You can also [send a note](/contact).
+
+## Sources
+
+- [Greater Nashville REALTORS®, November 2026](https://www.greaternashvillerealtors.org/news/greater-nashville-home-sales-slow-as-buyer-opportunities-expand), published on this site December 7, 2026. Same figures as the [November 2026 market update](/blog/middle-tennessee-market-update-november-2026): residential median $499,900, 0.0% from $500,000 a year earlier; 2,091 closed sales; 14,722 active listings; average list-to-contract time 63 days; 5.6 months of inventory.
+- [Redfin Data Center](https://www.redfin.com/news/data-center/downloads/), city medians as published here as of November 19, 2026, from a rolling three-month window ending October 31, 2026. Nashville, Franklin, and Murfreesboro figures are the ones quoted above.
+    `.trim(),
+  },
+  {
+    slug: "winter-home-maintenance-middle-tennessee",
+    title: "Winter Home Prep in Middle Tennessee: The Maintenance an Inspector Will Flag",
+    date: "December 15, 2026",
+    dateModified: "December 15, 2026",
+    excerpt:
+      "Winter home maintenance in Tennessee, for a seller, is the short list an inspector writes up if you list before spring: water at the foundation, a wet crawl space, a roof leak, and an HVAC that cannot hold temperature. Spring Hill, Nashville, and Murfreesboro numbers are the pricing backdrop.",
+    category: "For Sellers",
+    disclosure:
+      "Joshua Fink is a licensed Tennessee Affiliate Broker with Compass Real Estate (TREC #351484). If you request a cash offer, he may act as a principal buyer or partner with a vetted local investor; that role is disclosed in writing at offer time as required under TREC Rule 1260-02-.12 and TCA § 62-13-403. Cash offers are typically 70-85% of after-repair market value, the tradeoff for speed and certainty. This article is general information about winter maintenance before a sale, not a home inspection, and not legal, tax, or financial advice.",
+    faq: [
+      {
+        q: "What winter home maintenance should a Tennessee seller do before listing?",
+        a: "Handle what a buyer will notice on a showing and what the inspection guide on this site already treats as common Middle Tennessee findings: water or a missing vapor barrier in the crawl space, grading and gutters that send rain at the foundation, a roof that has leaked, and an HVAC or water heater that cannot keep up. Cosmetic projects can wait. Known defects still have to be disclosed.",
+      },
+      {
+        q: "Will an inspector flag a wet crawl space in Middle Tennessee?",
+        a: "The home inspection guide on this site describes moisture, standing water, and a missing vapor barrier as common crawl-space findings in Middle Tennessee homes, especially older ones, and it puts encapsulation and remediation in a published range of $3,000-$15,000+. That is a range from that guide, not a bid for your house. A wet crawl space is a repair conversation or a price conversation. It is not something to paint over.",
+      },
+      {
+        q: "Should I replace the HVAC before I sell in the winter?",
+        a: "Not automatically. The inspection guide on this site says to expect HVAC systems to last 12-18 years and water heaters 8-12 years, and that the inspector will note the age. Replace a system that does not heat or cool. If it works and it is old, disclose the age and decide whether a credit is cheaper than a new unit you will not live with. Get a real quote either way. Do not invent the remaining life.",
+      },
+      {
+        q: "Does winter maintenance change what my Spring Hill or Nashville house is worth?",
+        a: "Condition changes which comps you belong next to. It does not change the city median. Spring Hill's citywide median was $501,321 and 67 days on market. Nashville's was $457,132 and 66 days (Redfin, as of November 19, 2026). A repaired house and a house with an open leak are not the same comparable. Price after you know which one you are selling.",
+      },
+      {
+        q: "Can I sell as-is if I will not do the winter repairs?",
+        a: "Yes. Selling as-is does not remove the duty to disclose known material defects. A cash sale can skip the repair list and the showings. On this site that offer is typically 70-85% of after-repair market value. Compare it with a listing net before you decide the work is impossible or that you have to do all of it.",
+      },
+    ],
+    content: `
+**Quick answer:** Winter home maintenance in Tennessee, if you might sell, is not a weekend of decorations. It is the short list a buyer's inspector will write up between now and spring: water at the foundation, a crawl space that stays wet, a roof or gutter problem that shows up after a hard rain, and an HVAC that cannot hold a normal temperature. Fix what a showing will reveal. Disclose what you already know. If the list is longer than you will pay for, compare a listing with a cash offer instead of starting a project you will not finish.
+
+## What Does Winter Maintenance Mean If You Might List?
+
+A house that sits through a Middle Tennessee winter collects a specific kind of evidence. Rain, a freeze, and a crawl space that was only damp in October become a paragraph in an inspection report in January. Buyers read that paragraph as work they have to do, or as a reason to ask for money. You can meet that with a repair, a credit, or a price that already includes the condition. What you cannot do is be surprised by it on the third showing.
+
+This is not a whole-house renovation list. The [Tennessee home inspection guide](/blog/tennessee-home-inspection-guide) already walks through what inspectors look at. Use it as the menu. Then keep only the items that are true of your house. The [Seller's Guide](/guide/seller) is the wider sequence of pricing, prep, and offers if you are listing rather than repairing for its own sake.
+
+## What Will an Inspector Notice First?
+
+Start outside. Gutters that dump at the foundation, a disconnected downspout, and soil that slopes toward the house are how rain becomes a crawl-space problem. A buyer can see a stain or a gutter overflowing without a report. Inside, run the heat and the water. A house that will not hold a normal temperature, a drip under the sink, or a room you keep closed is a disclosure item. Paint does not keep it.
+
+The inspection guide on this site is specific about a few ages, and those figures are the ones to use rather than a new guess. It says to expect HVAC systems to last 12-18 years and water heaters to last 8-12 years, and that the inspector will note the age of each. It says most asphalt shingle roofs last 18-25 years. If you are past those ranges, or the unit does not work, get a written quote. The quote is the number. The range in the guide is not a bid.
+
+## Crawl Space, Grading, and the First Hard Freeze
+
+Most of the expensive winter surprises on this site's inspection guide are under the house. The guide describes moisture, standing water, a missing vapor barrier, open ducts, and wood-to-soil contact as common crawl-space findings, especially in older Middle Tennessee houses. It puts encapsulation and remediation at $3,000-$15,000+. That range is from the guide. It is wide because houses are different. It is not a quote for your address, and it is not a reason to ignore a wet crawl space because the bottom of the range sounds manageable.
+
+A freeze makes a leak you already have harder to ignore. Know the main shutoff, and disconnect hoses on exterior faucets. That does not fix a wet crawl space.
+
+If you will not go in the crawl space yourself, hire someone who will, and get the finding in writing before you list. Listing first and discovering it in the buyer's report means you negotiate it with a buyer who can leave, on a clock. Finding it in December means you choose the repair, the credit, or the as-is price while you still control the listing.
+
+## HVAC, Roof, and What a Buyer Sees After a Rain
+
+Replace equipment that has failed. Do not replace equipment because a chart said the year was up, unless you want to, and do not hide a failed unit behind a space heater for showings. Buyers notice. Inspectors photograph the label.
+
+On the roof, look for ceilings under bathrooms and under valleys after a heavy rain. A stain with a dry ceiling and a stain with active dripping are different repairs, and only one of them can wait. The inspection guide puts a typical asphalt roof replacement at $8,000-$25,000 depending on size, pitch, and material. Same rule as the crawl space: that is the guide's published range, not your bid. If the roof is fine, say so because you looked, not because it has not leaked yet that you know of.
+
+Gutters full of leaves are a one-afternoon job that keeps water out of the expensive category. Do that before you debate the roof.
+
+## How Should You Price the House After You Know the Condition?
+
+Do the condition pass before you pick a list price. A house with an open leak and a house with a receipt for the repair are different comps. Sellers who price first, then discover the crawl space, end up cutting the price and still doing the work, which is the expensive order.
+
+City medians are the backdrop, not the price. Redfin, as of November 19, 2026, from a rolling three-month window ending October 31, 2026:
+
+- **Spring Hill:** $501,321 median sale price, 67 days on market, $233.51 per square foot, down 9.67% year over year. The seller page is [sell your Spring Hill home](/sell/spring-hill-tn).
+- **Nashville:** $457,132 median sale price, 66 days on market, $262.21 per square foot, down 3.76% year over year. The seller page is [sell your Nashville home](/sell/nashville-tn).
+- **Murfreesboro:** $426,703 median sale price, 64 days on market, $210.54 per square foot, down 2.53% year over year. The seller page is [sell your Murfreesboro home](/sell/murfreesboro-tn).
+
+Spring Hill's $501,321 median is not Nashville's, and a Spring Hill house on the Maury County side is not the same school story as one on the Williamson County side. The city page can start the conversation. The closed sales near your address finish it. The [fall pricing guide](/blog/selling-a-house-in-middle-tennessee-this-fall-2026) is the method: comps, the active competition, and the condition adjustment.
+
+The regional numbers are a third layer, and they are newer than those city medians. The [November 2026 market update](/blog/middle-tennessee-market-update-november-2026) reports a nine-county residential median of $499,900, an average list-to-contract time of 63 days, and 5.6 months of inventory (Greater Nashville REALTORS®, published December 7, 2026). This site reads 5.6 months as a market tilting from sellers toward balanced. A house with deferred winter maintenance does not get to borrow the regional average. It gets the days on market of the houses in similar condition.
+
+## When Is a Cash Offer Cleaner Than the Repair List?
+
+Choose cash when you will not do the work, you cannot fund it, or you do not want showings while the crawl space or the roof is an open item. The retail price is what you might get after the repair and the list time. The cash price is a date and a condition waiver. On this site the offer is typically 70-85% of after-repair market value. Write the listing net, including the quotes you just collected, on the same page as the cash number. The [as-is guide](/blog/sell-house-as-is-middle-tennessee) covers what "as-is" does and does not erase. Disclosure of known defects still applies.
+
+The city pages match the three medians above: a [Spring Hill cash offer](/cash-offer/spring-hill-tn), a [Nashville cash offer](/cash-offer/nashville-tn), and a [Murfreesboro cash offer](/cash-offer/murfreesboro-tn).
+
+## What Should You Do This Month?
+
+- **Walk the outside and the crawl access** after the next hard rain, not on a dry afternoon when everything looks fine.
+- **Write down ages and failures** for the HVAC, water heater, and roof. Use the ranges in the inspection guide as a prompt, then replace them with a quote or a fact about your unit.
+- **Separate "must disclose or repair" from "would be nice."** Do the first. Leave the second off the critical path.
+- **Then price.** Spring Hill, Nashville, and Murfreesboro medians are the backdrop. Your condition decides which comps count.
+- **If you will not do the list,** ask for both numbers before you buy materials you will not finish.
+
+## The Bottom Line
+
+Winter home maintenance in Tennessee matters to a seller because it is what shows up in the inspection and on the walk-through. Water, the crawl space, the roof, and the heat are the list. Paint is not. Spring Hill, Nashville, and Murfreesboro each have their own median, and a wet house does not sell at the median of a dry one. Fix the short list, disclose what you know, or compare a cash sale with the cost of doing neither.
+
+Joshua Fink is an Affiliate Broker with Compass Real Estate, licensed since 2008, and sells 40+ homes a year in Middle Tennessee. Office: Compass, 8119 Isabella Lane Suite 105, Brentwood, TN 37027. TREC #351484. For a straight read on what to fix before you list, call or text [615-551-2727](tel:6155512727) or email [joshua@joshuafink.com](mailto:joshua@joshuafink.com). You can also [send a note](/contact).
+
+## Sources
+
+- [Greater Nashville REALTORS®, November 2026](https://www.greaternashvillerealtors.org/news/greater-nashville-home-sales-slow-as-buyer-opportunities-expand), published on this site December 7, 2026. Same figures as the [November 2026 market update](/blog/middle-tennessee-market-update-november-2026): residential median $499,900, 0.0% from $500,000 a year earlier; 2,091 closed sales; 14,722 active listings; average list-to-contract time 63 days; 5.6 months of inventory.
+- [Redfin Data Center](https://www.redfin.com/news/data-center/downloads/), city medians as published here as of November 19, 2026, from a rolling three-month window ending October 31, 2026. Spring Hill, Nashville, and Murfreesboro figures are the ones quoted above.
+- Repair ranges and equipment ages are quoted from this site's [Tennessee home inspection guide](/blog/tennessee-home-inspection-guide), not from a new survey: HVAC 12-18 years, water heaters 8-12 years, asphalt shingle roofs 18-25 years, crawl-space encapsulation and remediation $3,000-$15,000+, asphalt roof replacement $8,000-$25,000 depending on size, pitch, and material.
+    `.trim(),
+  },
   {
     slug: "selling-a-house-over-the-holidays-middle-tennessee",
     title: "Selling a House Over the Holidays in Middle Tennessee: Fewer Lookers, Better Buyers",
@@ -5770,6 +6125,11 @@ If you want that comparison run on your lease, your savings, and the neighborhoo
   },
 ]
 
+/** Posts whose date is today or earlier in America/Chicago. */
+export function liveBlogPosts(now: Date = new Date()): BlogPost[] {
+  return blogPosts.filter((post) => isBlogPostLive(post, now))
+}
+
 export function getPostBySlug(slug: string): BlogPost | undefined {
   return blogPosts.find((post) => post.slug === slug)
 }
@@ -5817,12 +6177,12 @@ function _hasLocation(text: string, loc: string): boolean {
 
 export function getRelatedPosts(currentSlug: string, limit = 3): BlogPost[] {
   const current = getPostBySlug(currentSlug)
-  if (!current) return blogPosts.filter((p) => p.slug !== currentSlug).slice(0, limit)
+  if (!current) return liveBlogPosts().filter((p) => p.slug !== currentSlug).slice(0, limit)
 
   const currentTokens = new Set(_tokenizeTitle(current.title))
   const currentText = `${current.title} ${current.excerpt}`.toLowerCase()
 
-  const scored = blogPosts
+  const scored = liveBlogPosts()
     .filter((p) => p.slug !== currentSlug)
     .map((p) => {
       let score = 0

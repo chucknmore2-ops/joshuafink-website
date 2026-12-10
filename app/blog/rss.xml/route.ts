@@ -1,8 +1,9 @@
 import { NextResponse } from 'next/server'
-import { blogDateToUtcDate, blogPosts } from '@/lib/blog'
+import { blogDateToUtcDate, liveBlogPosts } from '@/lib/blog'
 
 export const dynamic = 'force-static'
-export const revalidate = 86400 // 1 day — blog posts change with a deploy, not hourly
+// Hourly, so a post becomes public on its America/Chicago date without a deploy.
+export const revalidate = 3600
 
 const SITE = 'https://www.joshuafink.com'
 const FEED_TITLE = 'Joshua Fink | Compass Real Estate — Middle Tennessee Blog'
@@ -25,7 +26,7 @@ function toRfc822(human: string): string {
 }
 
 export async function GET() {
-  const sorted = [...blogPosts].sort(
+  const sorted = [...liveBlogPosts()].sort(
     (a, b) => +new Date(b.date) - +new Date(a.date),
   )
   const lastBuild = sorted[0] ? toRfc822(sorted[0].dateModified || sorted[0].date) : new Date().toUTCString()

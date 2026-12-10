@@ -48,7 +48,7 @@ Money-page link targets (real slugs):
 | should sellers offer a rate buydown / concessions 2026 | info | low | **Open.** |
 | home staging & pre-listing prep ROI Tennessee | info | med | **Open.** |
 | capital gains / taxes when selling a home in TN | info/GEO | med | **Open** (net-sheet covers costs, not gains tax). |
-| how to buy and sell a home at the same time (bridge/contingency) | info | low | **Open.** |
+| how to buy and sell a home at the same time (bridge/contingency) | info | low | **Scheduled** 2026-12-22 (`buy-and-sell-a-house-at-the-same-time-middle-tennessee`). |
 | FSBO vs. agent in Tennessee | info | med | **Open.** |
 
 ### Cluster C — CASH / DISTRESS (well covered; a few clean gaps)
@@ -135,13 +135,15 @@ Refreshed keyword set for the next window. Same one-post-per-week cadence, same 
 | 15 | ✅ shipped 2026-09-22 (pulled forward from late Oct — next writeable slot; Wk 1 still blocked on human data). Slug: `rent-vs-buy-nashville-2027` | **Rent vs. Buy in Nashville Going Into 2027** | rent vs buy nashville | Buyer/GEO | /buy/nashville-tn, /market/nashville-tn, blog: closing costs, afford, is-now |
 | 16 | ✅ shipped 2026-11-19 (early-November slot, dated the day it was written). Slug: `selling-a-house-over-the-holidays-middle-tennessee` | **Selling a House Over the Holidays in Middle Tennessee: Fewer Lookers, Better Buyers** | selling a house during the holidays | Seller | /sell/brentwood-tn, /sell/franklin-tn, blog: fall pricing |
 | 17 | mid Nov | **What Credit Score Do You Need to Buy a House in Tennessee?** | what credit score to buy a house in tennessee | Buyer/GEO | /buy/la-vergne-tn, /buy/columbia-tn, blog: THDA |
-| 18 | late Nov | **Winter Home Prep in Middle Tennessee: The Maintenance an Inspector Will Flag** | winter home maintenance tennessee | Seller/Owner | /sell/spring-hill-tn, blog: inspection guide |
+| 18 | ✅ scheduled 2026-12-15 (hidden until that America/Chicago day). Slug: `winter-home-maintenance-middle-tennessee` | **Winter Home Prep in Middle Tennessee: The Maintenance an Inspector Will Flag** | winter home maintenance tennessee | Seller/Owner | /sell/spring-hill-tn, /sell/nashville-tn, /sell/murfreesboro-tn, cash-offer on those cities, blog: inspection guide |
 | 19 | early Dec | **Nashville Home Prices Forecast 2027: What to Watch, Honestly** | nashville home prices forecast 2027 | Market/GEO | /market/nashville-tn, /market/franklin-tn — **[VERIFY: cite named forecasts; no house predictions]** |
-| 20 | mid Dec | **Buying and Selling at the Same Time in Middle Tennessee (Bridge, Contingency, or Cash Offer)** | buy and sell a house at the same time | Seller/Buyer | /cash-offer/franklin-tn, /sell/nashville-tn |
+| 20 | ✅ scheduled 2026-12-22 (hidden until that America/Chicago day). Slug: `buy-and-sell-a-house-at-the-same-time-middle-tennessee` | **Buying and Selling at the Same Time in Middle Tennessee (Bridge, Contingency, or Cash Offer)** | buy and sell a house at the same time | Seller/Buyer | /cash-offer/franklin-tn, /cash-offer/nashville-tn, /sell/nashville-tn, /sell/franklin-tn, /sell/murfreesboro-tn |
 | 21 | late Dec | **Is Middle Tennessee Real Estate a Good Investment in 2027?** | is nashville real estate a good investment | Invest/GEO | /buy/murfreesboro-tn, /buy/gallatin-tn |
-| 22 | early Jan | **Getting Your Middle Tennessee Home Ready to List This Spring: The 90-Day Plan** | prepare house to sell spring | Seller | /sell/franklin-tn, /sell/nolensville-tn |
+| 22 | ✅ scheduled 2026-12-29 (hidden until that America/Chicago day). Slug: `prepare-house-to-sell-this-spring-middle-tennessee` | **Getting Your Middle Tennessee Home Ready to List This Spring: The 90-Day Plan** | prepare house to sell spring | Seller | /sell/franklin-tn, /sell/nolensville-tn, /sell/brentwood-tn |
 | 23 | mid Jan | **Capital Gains Tax When You Sell a Home in Tennessee** | capital gains tax selling home tennessee | Seller/GEO | /sell/brentwood-tn — **[VERIFY: educational only; exclusion rules change]** |
 | 24 | late Jan | **FSBO vs. Agent in Tennessee: An Honest Look at What Each Actually Costs** | fsbo vs realtor tennessee | Seller/GEO | /sell/nashville-tn, blog: net sheet |
+
+**December 10, 2026 batch:** weeks 18, 20, and 22 were the next writable seller-intent slots. They are dated December 15, December 22, and December 29, 2026, and `isBlogPostLive()` keeps them off the index, sitemap, feeds, and the LinkedIn/Google Business "latest post" pickers until that America/Chicago day. Blog pages revalidate hourly, so a post can become reachable without a new commit once the date arrives. There is still no cron that writes the next post. Week 17 (credit score) and week 21 (is it a good investment) stayed open because this batch favored seller intent. Week 19 (2027 price forecast) stayed blocked: it needs named forecasts, and this batch does not invent them.
 
 **New Q4/winter keyword targets** (add to the Cluster tables above as they're used):
 
