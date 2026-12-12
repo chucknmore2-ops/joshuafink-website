@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
+import { cashOfferCompareAsides } from '@/lib/cash-offer-cities'
 import { parsePairSlug, getAllPairSlugsForBuild, pairVerdict, canonicalPairSlug } from '@/lib/compare'
 import { yoyColor } from '@/lib/suburbs'
 import SuburbLeadForm from '@/components/SuburbLeadForm'
@@ -433,6 +434,17 @@ export default async function ComparePage({ params }: Props) {
                   can make an offer without a listing.
                 </p>
               )}
+              {cashOfferCompareAsides
+                .filter((item) => item.slug === a.slug || item.slug === b.slug)
+                .map((item) => (
+                  <p key={item.slug} className="text-sm text-[#444] leading-relaxed mt-4">
+                    {item.before}
+                    <Link href={item.href} className="underline">
+                      {item.label}
+                    </Link>
+                    {item.after}
+                  </p>
+                ))}
             </div>
           </div>
         </div>

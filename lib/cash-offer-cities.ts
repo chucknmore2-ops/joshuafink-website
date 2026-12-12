@@ -23,7 +23,8 @@ export type CashOfferSeo = {
   description: string
   ogTitle: string
   ogDescription: string
-  keywords: string[]
+  /** Omit to use the shared sell-fast keyword list in cashOfferSeo. */
+  keywords?: string[]
   /**
    * When true, `title` is the full document title and skips the layout
    * template (`| Joshua Fink | Compass Real Estate`), so the query and
@@ -32,6 +33,17 @@ export type CashOfferSeo = {
   absoluteTitle?: boolean
   /** Replaces the shared "{county} · Cash Home Buyers" hero eyebrow. */
   eyebrow?: string
+  /**
+   * Verified local proof for the hero. Same facts as the meta description.
+   * Omit when the city has no city-specific closed-sales catalog; the hero
+   * then uses the Redfin citywide days-on-market figure only.
+   */
+  proof?: string
+}
+
+/** Document title for a cash-offer city page. Absolute: no layout suffix. */
+export function cashOfferDocumentTitle(cityName: string): string {
+  return `Sell My House Fast ${cityName} TN | Cash Offer in 24 Hrs | Joshua Fink`
 }
 
 export type CashOfferRelatedLink = {
@@ -207,12 +219,13 @@ const cityContent: Record<string, CashOfferCityContent> = {
     localHeading: 'We Buy Houses in Franklin, TN',
     contentUpdated: '2026-11-19',
     seo: {
-      title: 'We Buy Houses Franklin TN | Sell My House Fast | Compass',
+      title: cashOfferDocumentTitle('Franklin'),
       description:
-        'We buy houses in Franklin, TN. Sell my house fast, as-is, with an offer in 24 hours. Compass, licensed since 2008. Call 615-551-2727.',
-      ogTitle: 'We Buy Houses Franklin TN | Sell My House Fast | Compass',
+        '6 Franklin listings since 2024 (median 15.5 days) vs 61-day citywide median (Redfin). Compass broker, licensed since 2008, not a wholesaler. Call 615-551-2727.',
+      ogTitle: cashOfferDocumentTitle('Franklin'),
       ogDescription:
-        'We buy houses in Franklin, TN. Sell my house fast, as-is, with an offer in 24 hours. Compass, licensed since 2008. Call 615-551-2727.',
+        '6 Franklin listings since 2024 (median 15.5 days) vs 61-day citywide median (Redfin). Compass broker, licensed since 2008, not a wholesaler. Call 615-551-2727.',
+      proof: '6 Franklin listings since 2024, median 15.5 days on market.',
       absoluteTitle: true,
       keywords: [
         'we buy houses Franklin TN',
@@ -308,6 +321,17 @@ const cityContent: Record<string, CashOfferCityContent> = {
     ],
     localHeading: 'Cash Home Buyers in Brentwood',
     contentUpdated: '2026-11-19',
+    seo: {
+      title: cashOfferDocumentTitle('Brentwood'),
+      description:
+        '10 Brentwood listings since 2022 (median 15.5 days) vs 62-day citywide median (Redfin). Compass broker, licensed since 2008, not a wholesaler. Call 615-551-2727',
+      ogTitle: cashOfferDocumentTitle('Brentwood'),
+      ogDescription:
+        '10 Brentwood listings since 2022 (median 15.5 days) vs 62-day citywide median (Redfin). Compass broker, licensed since 2008, not a wholesaler. Call 615-551-2727',
+      proof: '10 Brentwood listings since 2022, median 15.5 days on market.',
+      absoluteTitle: true,
+      eyebrow: 'Brentwood, TN · Cash Offer',
+    },
     countySection: {
       eyebrow: 'Williamson County',
       heading: 'Older Brentwood estates and a traditional listing',
@@ -356,6 +380,17 @@ const cityContent: Record<string, CashOfferCityContent> = {
     },
     localHeading: 'We Buy Houses in Spring Hill',
     contentUpdated: '2026-11-19',
+    seo: {
+      title: cashOfferDocumentTitle('Spring Hill'),
+      description:
+        '4 Spring Hill listings since 2021 (median 9.5 days) vs 67-day citywide median (Redfin). Compass broker, licensed since 2008, not a wholesaler. Call 615-551-2727',
+      ogTitle: cashOfferDocumentTitle('Spring Hill'),
+      ogDescription:
+        '4 Spring Hill listings since 2021 (median 9.5 days) vs 67-day citywide median (Redfin). Compass broker, licensed since 2008, not a wholesaler. Call 615-551-2727',
+      proof: '4 Spring Hill listings since 2021, median 9.5 days on market.',
+      absoluteTitle: true,
+      eyebrow: 'Spring Hill, TN · Cash Offer',
+    },
     listingSplit: {
       href: '/sell/spring-hill-tn',
       label: 'full-value Spring Hill listing',
@@ -419,6 +454,16 @@ const cityContent: Record<string, CashOfferCityContent> = {
       "At a $969,326 median (Redfin, as of November 19, 2026) in fast-growing Williamson County, Nolensville homes hold strong equity — but much of the market is new construction, so an older or distressed property can struggle traditionally. A cash sale converts your equity now, with no prep and no showings.",
     localHeading: 'Sell My House Fast in Nolensville',
     contentUpdated: '2026-11-19',
+    seo: {
+      title: cashOfferDocumentTitle('Nolensville'),
+      description:
+        'Nolensville homes average 64 days on market (Redfin). Compass broker, licensed since 2008, not an out-of-state wholesaler. Call 615-551-2727.',
+      ogTitle: cashOfferDocumentTitle('Nolensville'),
+      ogDescription:
+        'Nolensville homes average 64 days on market (Redfin). Compass broker, licensed since 2008, not an out-of-state wholesaler. Call 615-551-2727.',
+      absoluteTitle: true,
+      eyebrow: 'Nolensville, TN · Cash Offer',
+    },
     countySection: {
       eyebrow: 'Williamson County',
       heading: 'Historic downtown Nolensville and the new subdivisions',
@@ -465,6 +510,16 @@ const cityContent: Record<string, CashOfferCityContent> = {
   'thompsons-station-tn': {
     slug: 'thompsons-station-tn',
     areas: 'Bridgewater, Tollgate, Laurelbrook, Southbrooke, and the rural acreage tracts',
+    seo: {
+      title: cashOfferDocumentTitle("Thompson's Station"),
+      description:
+        "Thompson's Station homes average 83 days on market (Redfin). Compass broker, licensed since 2008, not an out-of-state wholesaler. Call 615-551-2727.",
+      ogTitle: cashOfferDocumentTitle("Thompson's Station"),
+      ogDescription:
+        "Thompson's Station homes average 83 days on market (Redfin). Compass broker, licensed since 2008, not an out-of-state wholesaler. Call 615-551-2727.",
+      absoluteTitle: true,
+      eyebrow: "Thompson's Station, TN · Cash Offer",
+    },
     intro:
       "Thompson's Station mixes new subdivisions with rural acreage. Whether your home needs work, sits on land that's become hard to maintain, or you're settling an estate, a cash offer lets you sell as-is and close on your schedule.",
     localAngle:
@@ -506,12 +561,13 @@ const cityContent: Record<string, CashOfferCityContent> = {
     marketNote:
       "Davidson County is not one housing market. The citywide median sale price is $457,132, with 66 days on market and $262.21 per square foot, down 3.76% year over year (Redfin, as of November 19, 2026). Davidson County's April 1, 2020 Census count was 715,884. The U.S. Census Bureau estimates 745,904 residents as of July 1, 2025, a 4.2% increase from the April 1, 2020 estimates base (U.S. Census Bureau QuickFacts; Population Estimates, Vintage 2025). The neighborhood guides on this site publish these price bands: East Nashville $450K – $1.2M+, 12 South $700K – $1.8M+, Germantown $500K – $1.5M+, Sylvan Park $550K – $1.3M+, The Gulch $400K – $1.5M+ (condos), and Green Hills: No published median. A cash offer follows the block and the condition, not the citywide midpoint. Joshua also buys in Madison, Antioch, Donelson, Bordeaux, and Hermitage.",
     seo: {
-      title: 'We Buy Houses Nashville | 24-Hour Cash Offer | Compass',
+      title: cashOfferDocumentTitle('Nashville'),
       description:
-        'Cash home buyers in Nashville. We buy houses in Nashville in any condition. Fair offer in 24 hours. Compass, licensed since 2008. Call 615-551-2727.',
-      ogTitle: 'We Buy Houses Nashville | 24-Hour Cash Offer | Compass',
+        '67 Nashville listings since 2021 (median 10 days) vs 66-day citywide median (Redfin). Compass broker, licensed since 2008, not a wholesaler. Call 615-551-2727.',
+      ogTitle: cashOfferDocumentTitle('Nashville'),
       ogDescription:
-        'Cash home buyers in Nashville. We buy houses in Nashville in any condition. Fair offer in 24 hours. Compass, licensed since 2008. Call 615-551-2727.',
+        '67 Nashville listings since 2021 (median 10 days) vs 66-day citywide median (Redfin). Compass broker, licensed since 2008, not a wholesaler. Call 615-551-2727.',
+      proof: '67 Nashville listings since 2021, median 10 days on market.',
       absoluteTitle: true,
       keywords: [
         'we buy houses Nashville',
@@ -658,6 +714,17 @@ const cityContent: Record<string, CashOfferCityContent> = {
   'murfreesboro-tn': {
     slug: 'murfreesboro-tn',
     contentUpdated: '2026-11-19',
+    seo: {
+      title: cashOfferDocumentTitle('Murfreesboro'),
+      description:
+        '3 Murfreesboro listings since 2022 (median 5 days) vs 64-day citywide median (Redfin). Compass broker, licensed since 2008, not a wholesaler. Call 615-551-2727.',
+      ogTitle: cashOfferDocumentTitle('Murfreesboro'),
+      ogDescription:
+        '3 Murfreesboro listings since 2022 (median 5 days) vs 64-day citywide median (Redfin). Compass broker, licensed since 2008, not a wholesaler. Call 615-551-2727.',
+      proof: '3 Murfreesboro listings since 2022, median 5 days on market.',
+      absoluteTitle: true,
+      eyebrow: 'Murfreesboro, TN · Cash Offer',
+    },
     areas: 'Oaklands, Blackman, Northfield, Ellendale, and downtown Murfreesboro',
     intro:
       "Murfreesboro is one of the fastest-growing cities in the state, but plenty of homes here need work, are caught in an estate, or belong to owners who need to move before MTSU's rental rush. A cash offer lets you sell as-is and close fast.",
@@ -688,12 +755,12 @@ const cityContent: Record<string, CashOfferCityContent> = {
     localHeading: 'Cash Home Buyers in Gallatin',
     contentUpdated: '2026-11-19',
     seo: {
-      title: 'Sell My House Fast Gallatin TN | Cash Home Buyers',
+      title: cashOfferDocumentTitle('Gallatin'),
       description:
-        'Cash home buyers in Gallatin, TN. Sell my house fast — offer in 24 hours, close in 7 days, as-is. Serving Sumner County, including Station Camp and Old Hickory Lake.',
-      ogTitle: 'Sell My House Fast Gallatin TN | Cash Home Buyers',
+        'Gallatin homes average 67 days on market (Redfin). Compass broker, licensed since 2008, not an out-of-state wholesaler. Cash offer in 24 hrs. Call 615-551-2727.',
+      ogTitle: cashOfferDocumentTitle('Gallatin'),
       ogDescription:
-        'Cash home buyers in Gallatin, TN. Offer in 24 hours, close in 7 days, as-is. Sumner County, including Station Camp and the lake.',
+        'Gallatin homes average 67 days on market (Redfin). Compass broker, licensed since 2008, not an out-of-state wholesaler. Cash offer in 24 hrs. Call 615-551-2727.',
       absoluteTitle: true,
       keywords: [
         'sell my house fast Gallatin TN',
@@ -834,12 +901,13 @@ const cityContent: Record<string, CashOfferCityContent> = {
     localAngle:
       "Columbia's median sits around $354,753 (Redfin, as of November 19, 2026), and homes are averaging about 75 days on market. That wait is why cash is a real option here: historic houses near the Square often need systems work a retail buyer will not take on, and repair bills eat more of a listing in an attainable Maury County price band than they do in Williamson County. Maury County was Tennessee's #2 fastest-growing county by percentage from 2024 to 2025 (Maury Alliance), so the equity is real — Joshua prices it off current Maury County comps, buys as-is, and will also show you a traditional listing net if the house is ready and you can wait.",
     seo: {
-      title: 'Sell House Fast Columbia TN | We Buy Houses | Compass',
+      title: cashOfferDocumentTitle('Columbia'),
       description:
-        'Sell your house fast in Columbia, TN — or sell your house for cash, as-is. We buy houses for cash. Offer in 24 hours. Call 615-551-2727.',
-      ogTitle: 'Sell House Fast Columbia TN | We Buy Houses | Compass',
+        '39 Columbia listings since 2022 (median 15 days) vs a 75-day citywide median (Redfin). Compass broker, licensed since 2008, not a wholesaler. Call 615-551-2727.',
+      ogTitle: cashOfferDocumentTitle('Columbia'),
       ogDescription:
-        'Sell your house fast in Columbia, TN — or sell your house for cash, as-is. We buy houses for cash. Offer in 24 hours. Call 615-551-2727.',
+        '39 Columbia listings since 2022 (median 15 days) vs a 75-day citywide median (Redfin). Compass broker, licensed since 2008, not a wholesaler. Call 615-551-2727.',
+      proof: '39 Columbia listings since 2022, median 15 days on market.',
       absoluteTitle: true,
       keywords: [
         'sell house fast Columbia TN',
@@ -971,6 +1039,16 @@ const cityContent: Record<string, CashOfferCityContent> = {
   'mount-juliet-tn': {
     slug: 'mount-juliet-tn',
     areas: 'Providence, Nichols Vale, Willoughby Station, Del Webb Lake Providence, and Wright Farms',
+    seo: {
+      title: cashOfferDocumentTitle('Mount Juliet'),
+      description:
+        'Mount Juliet homes average 69 days on market (Redfin). Compass broker, licensed since 2008, not an out-of-state wholesaler. Call 615-551-2727.',
+      ogTitle: cashOfferDocumentTitle('Mount Juliet'),
+      ogDescription:
+        'Mount Juliet homes average 69 days on market (Redfin). Compass broker, licensed since 2008, not an out-of-state wholesaler. Call 615-551-2727.',
+      absoluteTitle: true,
+      eyebrow: 'Mount Juliet, TN · Cash Offer',
+    },
     intro:
       "Mount Juliet is one of Wilson County's hottest markets, but newer subdivisions set a high bar for condition. If your home is older, an inherited property, or you need to relocate fast, a cash offer lets you sell as-is without competing against new construction.",
     localAngle:
@@ -993,6 +1071,16 @@ const cityContent: Record<string, CashOfferCityContent> = {
   'lebanon-tn': {
     slug: 'lebanon-tn',
     areas: 'Spence Creek, Hunters Point, Kensington, the Five Oaks area, and downtown Lebanon',
+    seo: {
+      title: cashOfferDocumentTitle('Lebanon'),
+      description:
+        'Lebanon homes average 74 days on market (Redfin). Compass broker, licensed since 2008, not an out-of-state wholesaler. Cash offer in 24 hrs. Call 615-551-2727.',
+      ogTitle: cashOfferDocumentTitle('Lebanon'),
+      ogDescription:
+        'Lebanon homes average 74 days on market (Redfin). Compass broker, licensed since 2008, not an out-of-state wholesaler. Cash offer in 24 hrs. Call 615-551-2727.',
+      absoluteTitle: true,
+      eyebrow: 'Lebanon, TN · Cash Offer',
+    },
     intro:
       "Lebanon offers affordable Wilson County living with room to grow. If your home needs work, sits on acreage that's hard to maintain, or you're settling an estate, a cash offer lets you sell as-is and close on your schedule.",
     localAngle:
@@ -1021,6 +1109,17 @@ const cityContent: Record<string, CashOfferCityContent> = {
       "With a $400,194 median (Redfin, as of November 19, 2026) in Rutherford County, Smyrna is a value market where relocation and speed often drive sales. Joshua buys as-is — including homes near the Nissan plant tied to job moves, inherited properties, and homes needing major repairs — and prices off real local comps.",
     localHeading: 'Cash Home Buyers in Smyrna',
     contentUpdated: '2026-11-19',
+    seo: {
+      title: cashOfferDocumentTitle('Smyrna'),
+      description:
+        '2 Smyrna and 5 La Vergne listings since 2021 (median 8 days) vs an 82-day Smyrna median (Redfin). Compass broker, licensed since 2008. Call 615-551-2727.',
+      ogTitle: cashOfferDocumentTitle('Smyrna'),
+      ogDescription:
+        '2 Smyrna and 5 La Vergne listings since 2021 (median 8 days) vs an 82-day Smyrna median (Redfin). Compass broker, licensed since 2008. Call 615-551-2727.',
+      proof: '2 Smyrna listings since 2021, plus 5 in La Vergne, median 8 days on market.',
+      absoluteTitle: true,
+      eyebrow: 'Smyrna, TN · Cash Offer',
+    },
     countySection: {
       eyebrow: 'Rutherford County',
       heading: 'The Nissan plant and Smyrna’s cash sales',
@@ -1144,7 +1243,85 @@ export type ResolvedCashOfferSeo = {
   keywords: string[]
   eyebrow: string
   absoluteTitle: boolean
+  proof?: string
 }
+
+/**
+ * Seller-side links from /compare pages into a cash-offer city page.
+ * Franklin, Brentwood, and Columbia already have their own sentences in
+ * app/compare/[pair]/page.tsx. These cover the other cash-offer cities.
+ */
+export const cashOfferCompareAsides: Array<{
+  slug: string
+  href: string
+  before: string
+  label: string
+  after: string
+}> = [
+  {
+    slug: 'nashville-tn',
+    href: '/cash-offer/nashville-tn',
+    before: 'Selling in Nashville instead of buying? See ',
+    label: 'we buy houses in Nashville',
+    after: '.',
+  },
+  {
+    slug: 'murfreesboro-tn',
+    href: '/cash-offer/murfreesboro-tn',
+    before: 'Already own in Murfreesboro and need a date more than a listing? You can ',
+    label: 'sell your Murfreesboro house for cash',
+    after: '.',
+  },
+  {
+    slug: 'gallatin-tn',
+    href: '/cash-offer/gallatin-tn',
+    before: 'Selling in Gallatin? You can ',
+    label: 'sell your house fast in Gallatin, TN',
+    after: '.',
+  },
+  {
+    slug: 'spring-hill-tn',
+    href: '/cash-offer/spring-hill-tn',
+    before: 'Selling in Spring Hill instead of buying? You can ',
+    label: 'sell your Spring Hill house fast',
+    after: '.',
+  },
+  {
+    slug: 'lebanon-tn',
+    href: '/cash-offer/lebanon-tn',
+    before: 'Already own in Lebanon and need to sell as-is? Start with a ',
+    label: 'cash offer in Lebanon, TN',
+    after: '.',
+  },
+  {
+    slug: 'smyrna-tn',
+    href: '/cash-offer/smyrna-tn',
+    before: 'Selling in Smyrna? See ',
+    label: 'cash home buyers in Smyrna',
+    after: '.',
+  },
+  {
+    slug: 'mount-juliet-tn',
+    href: '/cash-offer/mount-juliet-tn',
+    before: 'Already own in Mount Juliet and need a date more than a listing? Start with a ',
+    label: 'Mount Juliet cash offer',
+    after: '.',
+  },
+  {
+    slug: 'thompsons-station-tn',
+    href: '/cash-offer/thompsons-station-tn',
+    before: "Already own in Thompson's Station? Start with a ",
+    label: "Thompson's Station cash offer",
+    after: '.',
+  },
+  {
+    slug: 'nolensville-tn',
+    href: '/cash-offer/nolensville-tn',
+    before: 'Selling in Nolensville instead of buying? Start with a ',
+    label: 'Nolensville cash offer',
+    after: '.',
+  },
+]
 
 /** Shared template strings, with optional per-city SEO overrides. */
 export function cashOfferSeo(city: CashOfferCity): ResolvedCashOfferSeo {
@@ -1169,6 +1346,7 @@ export function cashOfferSeo(city: CashOfferCity): ResolvedCashOfferSeo {
     ],
     eyebrow: city.seo?.eyebrow ?? `${city.county} · Cash Home Buyers`,
     absoluteTitle: city.seo?.absoluteTitle ?? false,
+    proof: city.seo?.proof,
   }
 }
 

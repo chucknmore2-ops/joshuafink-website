@@ -1,7 +1,7 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
-import { getAllCashOfferCitySlugs, getCashOfferCity, cashOfferContentLastUpdated, cashOfferSeo, cashOfferPath, faqSchemaAnswerText } from './cash-offer-cities.ts'
+import { getAllCashOfferCitySlugs, getCashOfferCity, cashOfferContentLastUpdated, cashOfferDocumentTitle, cashOfferSeo, cashOfferPath, cashOfferCompareAsides, faqSchemaAnswerText } from './cash-offer-cities.ts'
 import { latestSnapshot, marketUpdateSlug, monthLabel } from './market-snapshot.ts'
 import { suburbs, citywideStatsCitation, formatStatsDate, suburbStatsAsOf } from './suburbs.ts'
 import { neighborhoods } from './neighborhoods.ts'
@@ -9,6 +9,14 @@ import { blogPosts } from './blog.ts'
 import { closings } from './closings-data.ts'
 import { tennesseeClosingsInCities } from './closings.ts'
 import { reviews } from './reviews.ts'
+import { medianDaysOnMarket } from './county-seller-listings.ts'
+import { davidsonSellerListings } from './davidson-seller-listings.ts'
+import { franklinSellerListings } from './franklin-seller-listings.ts'
+import { brentwoodSellerListings } from './brentwood-seller-listings.ts'
+import { columbiaSellerListings } from './columbia-seller-listings.ts'
+import { springHillSellerListings } from './spring-hill-seller-listings.ts'
+import { smyrnaSellerListings } from './smyrna-seller-listings.ts'
+import { rutherfordSellerListings } from './rutherford-seller-listings.ts'
 
 /** Stale cash-offer ballparks that disagreed with live /buy/[suburb] Redfin medians. */
 const staleBySlug: Record<string, RegExp[]> = {
@@ -167,19 +175,22 @@ test('Nashville cash-offer SEO leads with we buy houses and keeps sell-fast quer
   assert.ok(city)
   const seo = cashOfferSeo(city)
 
-  assert.equal(seo.title, 'We Buy Houses Nashville | 24-Hour Cash Offer | Compass')
+  assert.equal(seo.title, cashOfferDocumentTitle('Nashville'))
   assert.equal(seo.absoluteTitle, true)
-  assert.match(seo.title, /We Buy Houses Nashville/)
-  assert.match(seo.title, /24-Hour Cash Offer/)
-  assert.match(seo.title, /Compass/)
+  assert.match(seo.title, /Sell My House Fast Nashville TN/)
+  assert.match(seo.title, /Cash Offer in 24 Hrs/)
+  assert.match(seo.title, /Joshua Fink/)
   assert.doesNotMatch(seo.title, /Parks/)
-  assert.ok(seo.title.length <= 60, `title is ${seo.title.length} characters`)
-  assert.match(seo.description, /We buy houses in Nashville/)
+  assert.match(seo.description, /67 Nashville listings since 2021/)
+  assert.match(seo.description, /median 10 days/)
+  assert.match(seo.description, /66-day citywide median/)
   assert.match(seo.description, /615-551-2727/)
-  assert.match(seo.description, /licensed since 2008/)
+  assert.match(seo.description, /licensed since 2008/i)
+  assert.match(seo.description, /Compass/)
+  assert.match(seo.description, /wholesaler/)
   assert.doesNotMatch(seo.description, /Parks/)
   assert.ok(seo.description.length <= 160, `description is ${seo.description.length} characters`)
-  assert.match(seo.ogTitle, /We Buy Houses Nashville/)
+  assert.equal(seo.ogTitle, seo.title)
   assert.match(seo.eyebrow, /Nashville, TN · Cash Offer/)
   assert.ok(seo.keywords.includes('we buy houses Nashville'))
   assert.ok(seo.keywords.includes('cash offer Nashville TN'))
@@ -300,13 +311,13 @@ test('Franklin cash-offer targets we-buy and sell-fast queries and keeps the cou
   const city = getCashOfferCity('franklin-tn')
   assert.ok(city)
   const seo = cashOfferSeo(city)
-  assert.equal(seo.title, 'We Buy Houses Franklin TN | Sell My House Fast | Compass')
+  assert.equal(seo.title, cashOfferDocumentTitle('Franklin'))
   assert.equal(seo.absoluteTitle, true)
-  assert.ok(seo.title.length <= 60, `title is ${seo.title.length} characters`)
-  assert.match(seo.description, /We buy houses in Franklin, TN/)
-  assert.match(seo.description, /Sell my house fast/)
+  assert.match(seo.description, /6 Franklin listings since 2024/)
+  assert.match(seo.description, /median 15\.5 days/)
+  assert.match(seo.description, /61-day citywide median/)
   assert.match(seo.description, /615-551-2727/)
-  assert.match(seo.description, /licensed since 2008/)
+  assert.match(seo.description, /licensed since 2008/i)
   assert.match(seo.description, /Compass/)
   assert.doesNotMatch(seo.description, /Parks/)
   assert.ok(seo.description.length <= 160, `description is ${seo.description.length} characters`)
@@ -332,20 +343,20 @@ test('Columbia cash-offer SEO targets sell-fast and sell-for-cash queries withou
   assert.ok(city)
   const seo = cashOfferSeo(city)
 
-  assert.equal(seo.title, 'Sell House Fast Columbia TN | We Buy Houses | Compass')
+  assert.equal(seo.title, cashOfferDocumentTitle('Columbia'))
   assert.equal(seo.absoluteTitle, true)
-  assert.match(seo.title, /Sell House Fast Columbia TN/)
-  assert.match(seo.title, /We Buy Houses/)
-  assert.match(seo.title, /Compass/)
+  assert.match(seo.title, /Sell My House Fast Columbia TN/)
+  assert.match(seo.title, /Cash Offer in 24 Hrs/)
+  assert.match(seo.title, /Joshua Fink/)
   assert.doesNotMatch(seo.title, /Parks/)
-  assert.ok(seo.title.length <= 60, `title is ${seo.title.length} characters`)
-  assert.match(seo.description, /sell your house fast in Columbia, TN/i)
-  assert.match(seo.description, /sell your house for cash/i)
-  assert.match(seo.description, /24 hours/)
+  assert.match(seo.description, /39 Columbia listings since 2022/)
+  assert.match(seo.description, /median 15 days/)
+  assert.match(seo.description, /75-day citywide median/)
   assert.match(seo.description, /615-551-2727/)
+  assert.match(seo.description, /licensed since 2008/i)
   assert.doesNotMatch(seo.description, /Parks/)
   assert.ok(seo.description.length <= 160, `description is ${seo.description.length} characters`)
-  assert.match(seo.ogTitle, /We Buy Houses/)
+  assert.equal(seo.ogTitle, seo.title)
   assert.match(seo.eyebrow, /Columbia, TN · Cash Offer/)
   assert.ok(seo.keywords.includes('sell house fast Columbia TN'))
   assert.ok(seo.keywords.includes('sell house fast Columbia'))
@@ -493,7 +504,7 @@ test('Columbia seller FAQ and neighborhood note reuse published places and one F
   assert.equal(thompson?.asideLink?.label, 'cash offer in Columbia')
   assert.equal(franklin?.asideLink?.href, '/cash-offer/columbia-tn')
   assert.equal(franklin?.asideLink?.label, 'sell your house for cash in Columbia, TN')
-  assert.equal(franklin?.seo?.title, 'We Buy Houses Franklin TN | Sell My House Fast | Compass')
+  assert.equal(franklin?.seo?.title, cashOfferDocumentTitle('Franklin'))
   assert.equal(franklin?.headline?.accent, 'in Franklin, TN.')
 
   const linkedFrom = [
@@ -538,7 +549,7 @@ test('Columbia Maury County section reuses published facts, closings, and the on
   assert.ok(city?.countySection)
   assert.equal(city.contentUpdated, '2026-11-19')
   assert.equal(city.countySection.eyebrow, 'Maury County')
-  assert.equal(city.seo?.title, 'Sell House Fast Columbia TN | We Buy Houses | Compass')
+  assert.equal(city.seo?.title, cashOfferDocumentTitle('Columbia'))
   assert.equal(city.headline?.lead, 'Sell Your House Fast')
   assert.equal(city.headline?.accent, 'in Columbia, TN.')
 
@@ -696,11 +707,12 @@ test('page-2 cash-offer fixes keep one FAQPage, the live phone, and published fi
   assert.equal(nashville.cashBuyersSection.heading, 'Cash home buyers in Nashville')
   assert.ok(nashville.faqs.some((faq) => faq.q === 'Who are the best cash home buyers in Nashville?'))
   const seo = cashOfferSeo(nashville)
-  assert.match(seo.description, /Cash home buyers in Nashville/)
+  assert.match(seo.description, /67 Nashville listings since 2021/)
   assert.ok(seo.description.length <= 160, seo.description)
 
   const gallatin = getCashOfferCity('gallatin-tn')
-  assert.equal(cashOfferSeo(gallatin!).title, 'Sell My House Fast Gallatin TN | Cash Home Buyers')
+  assert.equal(cashOfferSeo(gallatin!).title, cashOfferDocumentTitle('Gallatin'))
+  assert.match(cashOfferSeo(gallatin!).description, /67 days on market/)
   assert.equal(gallatin?.countySection?.eyebrow, 'Sumner County')
   assert.ok((gallatin?.faqs.length ?? 0) >= 4)
 
@@ -745,4 +757,137 @@ test('page-2 cash-offer fixes keep one FAQPage, the live phone, and published fi
     [nashville, gallatin, spring, columbia].map((city) => JSON.stringify(city)).join('\n'),
     /Parks/,
   )
+})
+
+test('the 12 cash-offer search snippets use verified local proof and stay inside the snippet', () => {
+  const earliestYear = (rows: readonly { closeDate: string }[]) =>
+    rows.map((row) => row.closeDate.slice(0, 4)).sort()[0]
+
+  const withSales = [
+    { slug: 'nashville-tn', rows: davidsonSellerListings, citywideDom: 66 },
+    { slug: 'franklin-tn', rows: franklinSellerListings, citywideDom: 61 },
+    { slug: 'brentwood-tn', rows: brentwoodSellerListings, citywideDom: 62 },
+    { slug: 'columbia-tn', rows: columbiaSellerListings, citywideDom: 75 },
+    { slug: 'spring-hill-tn', rows: springHillSellerListings, citywideDom: 67 },
+  ] as const
+
+  for (const item of withSales) {
+    const city = getCashOfferCity(item.slug)
+    assert.ok(city)
+    const seo = cashOfferSeo(city)
+    const suburb = suburbs[item.slug]
+    assert.equal(suburb.avgDaysOnMarket, item.citywideDom)
+    assert.equal(seo.title, cashOfferDocumentTitle(city.name))
+    assert.equal(seo.absoluteTitle, true)
+    assert.equal(seo.ogTitle, seo.title)
+    assert.equal(seo.ogDescription, seo.description)
+    assert.match(seo.description, new RegExp(`${item.rows.length} ${city.name} listings since ${earliestYear(item.rows)}`))
+    assert.match(seo.description, new RegExp(`median ${medianDaysOnMarket(item.rows)} days`))
+    assert.match(seo.description, new RegExp(`${item.citywideDom}-day`))
+    assert.match(seo.description, /Redfin/)
+    assert.match(seo.description, /licensed since 2008/)
+    assert.match(seo.description, /615-551-2727/)
+    assert.match(seo.proof ?? '', new RegExp(`${item.rows.length} ${city.name} listings`))
+    assert.ok(seo.description.length <= 160, `${item.slug} description is ${seo.description.length}`)
+    assert.doesNotMatch(seo.title + seo.description, /Parks|615-551-3399/)
+  }
+
+  const murfreesboro = getCashOfferCity('murfreesboro-tn')
+  assert.ok(murfreesboro)
+  const murfreesboroRows = rutherfordSellerListings.filter((row) => row.city === 'Murfreesboro')
+  const murfreesboroSeo = cashOfferSeo(murfreesboro)
+  assert.equal(murfreesboroRows.length, 3)
+  assert.equal(medianDaysOnMarket(murfreesboroRows), 5)
+  assert.match(murfreesboroSeo.description, /3 Murfreesboro listings since 2022 \(median 5 days\)/)
+  assert.match(murfreesboroSeo.description, /64-day citywide median/)
+  assert.equal(suburbs['murfreesboro-tn'].avgDaysOnMarket, 64)
+  assert.doesNotMatch(murfreesboroSeo.description, /10 Murfreesboro|11 Murfreesboro/)
+
+  const smyrna = getCashOfferCity('smyrna-tn')
+  assert.ok(smyrna)
+  const smyrnaSeo = cashOfferSeo(smyrna)
+  const smyrnaOnly = smyrnaSellerListings.filter((row) => row.city === 'Smyrna')
+  const laVergneOnly = smyrnaSellerListings.filter((row) => row.city === 'La Vergne')
+  assert.equal(smyrnaOnly.length, 2)
+  assert.equal(laVergneOnly.length, 5)
+  assert.equal(medianDaysOnMarket(smyrnaSellerListings), 8)
+  assert.match(smyrnaSeo.description, /2 Smyrna and 5 La Vergne listings since 2021 \(median 8 days\)/)
+  assert.match(smyrnaSeo.description, /82-day Smyrna median/)
+  assert.equal(suburbs['smyrna-tn'].avgDaysOnMarket, 82)
+  assert.doesNotMatch(smyrnaSeo.description, /7 Smyrna/)
+
+  for (const slug of ['gallatin-tn', 'lebanon-tn', 'mount-juliet-tn', 'nolensville-tn', 'thompsons-station-tn'] as const) {
+    const city = getCashOfferCity(slug)
+    assert.ok(city)
+    const seo = cashOfferSeo(city)
+    const suburb = suburbs[slug]
+    assert.equal(seo.title, cashOfferDocumentTitle(city.name))
+    assert.equal(seo.absoluteTitle, true)
+    assert.equal(seo.proof, undefined)
+    assert.match(seo.description, new RegExp(`${suburb.avgDaysOnMarket} days on market \\(Redfin\\)`))
+    assert.match(seo.description, /licensed since 2008/)
+    assert.match(seo.description, /not an out-of-state wholesaler/)
+    assert.match(seo.description, /615-551-2727/)
+    assert.doesNotMatch(seo.description, /listings since/)
+    assert.ok(seo.description.length <= 160, `${slug} description is ${seo.description.length}`)
+    assert.doesNotMatch(seo.title + seo.description, /Parks|615-551-3399/)
+  }
+
+  const page = readFileSync(new URL('../app/cash-offer/[city]/page.tsx', import.meta.url), 'utf8')
+  assert.match(page, /Traditional listing/)
+  assert.match(page, /citywide median on market/)
+  assert.match(page, /not an out-of-state wholesaler/)
+  assert.match(page, /href="tel:6155512727"/)
+  assert.match(page, /href="#cash-offer-form"/)
+  assert.match(page, /citywideStatsCitation\(suburb\)/)
+  assert.match(page, /alternates: \{ canonical: url \}/)
+  assert.equal(page.match(/'@type': 'FAQPage'/g)?.length, 1)
+  assert.doesNotMatch(page, /615-551-3399|Parks/)
+
+  const compare = readFileSync(new URL('../app/compare/[pair]/page.tsx', import.meta.url), 'utf8')
+  assert.match(compare, /cashOfferCompareAsides/)
+  assert.match(compare, /item\.href/)
+  const asideSlugs = cashOfferCompareAsides.map((aside) => aside.slug)
+  for (const slug of [
+    'nashville-tn',
+    'murfreesboro-tn',
+    'gallatin-tn',
+    'spring-hill-tn',
+    'lebanon-tn',
+    'smyrna-tn',
+    'mount-juliet-tn',
+    'thompsons-station-tn',
+    'nolensville-tn',
+  ]) {
+    assert.ok(asideSlugs.includes(slug), slug)
+    assert.equal(cashOfferCompareAsides.find((aside) => aside.slug === slug)?.href, `/cash-offer/${slug}`)
+  }
+  assert.match(compare, /\/cash-offer\/franklin-tn/)
+  assert.match(compare, /\/cash-offer\/brentwood-tn/)
+  assert.match(compare, /\/cash-offer\/columbia-tn/)
+
+  const linkedPosts: Record<string, string> = {
+    'best-neighborhoods-brentwood-tn': '/cash-offer/brentwood-tn',
+    'best-franklin-neighborhoods-for-families-2026': '/cash-offer/franklin-tn',
+    'cool-springs-vs-downtown-franklin': '/cash-offer/franklin-tn',
+    'july-2026-brentwood-market-update': '/cash-offer/brentwood-tn',
+    'real-estate-agent-brentwood-tn': '/cash-offer/brentwood-tn',
+    'how-to-sell-home-fast-middle-tennessee': '/cash-offer/lebanon-tn',
+    'selling-a-house-in-middle-tennessee-this-fall-2026': '/cash-offer/brentwood-tn',
+    'living-in-franklin-tn-guide': '/cash-offer/franklin-tn',
+    'living-in-brentwood-tn-guide': '/cash-offer/brentwood-tn',
+    'living-in-spring-hill-tn-guide': '/cash-offer/spring-hill-tn',
+    'living-in-nolensville-tn-guide': '/cash-offer/nolensville-tn',
+    'living-in-thompsons-station-tn-guide': '/cash-offer/thompsons-station-tn',
+    'living-in-murfreesboro-tn-guide': '/cash-offer/murfreesboro-tn',
+    'living-in-mount-juliet-tn-guide': '/cash-offer/mount-juliet-tn',
+    'living-in-smyrna-tn-guide': '/cash-offer/smyrna-tn',
+    'living-in-gallatin-tn-guide': '/cash-offer/gallatin-tn',
+    'living-in-lebanon-tn-guide': '/cash-offer/lebanon-tn',
+  }
+  for (const [slug, href] of Object.entries(linkedPosts)) {
+    const post = blogPosts.find((entry) => entry.slug === slug)
+    assert.ok(post, slug)
+    assert.match(post.content, new RegExp(href.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')), slug)
+  }
 })

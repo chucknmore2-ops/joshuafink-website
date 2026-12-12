@@ -24,13 +24,18 @@ export default function MobileCallCTA() {
   // better than a cash-offer pitch, so swap the secondary CTA for an SMS link.
   // Also swap on cash-offer and sell pages — the Cash Offer link would be
   // self-referential there, so a Text Joshua CTA is the higher-value action.
+  // Cash-offer pages already have the form on the page. The secondary
+  // action jumps to it so Google Ads and organic visitors can submit
+  // without hunting. Sell, buy, and listing pages keep text or the
+  // cash-offer link.
+  const offerOnPage = pathname?.startsWith('/cash-offer')
   const preferText =
-    pathname?.startsWith('/listings') ||
-    pathname?.startsWith('/buy') ||
-    pathname?.startsWith('/neighborhoods') ||
-    pathname?.startsWith('/homes-near') ||
-    pathname?.startsWith('/cash-offer') ||
-    pathname?.startsWith('/sell')
+    !offerOnPage &&
+    (pathname?.startsWith('/listings') ||
+      pathname?.startsWith('/buy') ||
+      pathname?.startsWith('/neighborhoods') ||
+      pathname?.startsWith('/homes-near') ||
+      pathname?.startsWith('/sell'))
 
   // Listing detail pages have their own on-page lead form far below the fold
   // on mobile. Point the secondary CTA at that form with an anchor jump so
@@ -70,6 +75,15 @@ export default function MobileCallCTA() {
             data-cta="mobile-sticky-ask"
           >
             Ask Joshua
+          </a>
+        ) : offerOnPage ? (
+          <a
+            href="#cash-offer-form"
+            className="flex items-center justify-center gap-1.5 px-4 py-3.5 border-l border-neutral-200 bg-brand-crimson text-white text-sm font-bold tracking-wide active:scale-[0.98] transition-transform"
+            aria-label="Get your cash offer"
+            data-cta="mobile-sticky-offer"
+          >
+            Get offer
           </a>
         ) : preferText ? (
           <TrackedTelLink
@@ -123,7 +137,16 @@ export default function MobileCallCTA() {
         </svg>
         {TEL_DISPLAY}
       </TrackedTelLink>
-      {preferText ? (
+      {offerOnPage ? (
+        <a
+          href="#cash-offer-form"
+          className="flex items-center px-3 py-2.5 border-l border-neutral-200 bg-brand-crimson text-white text-sm font-bold tracking-wide hover:brightness-110 transition"
+          aria-label="Get your cash offer"
+          data-cta="desktop-floating-offer"
+        >
+          Get offer
+        </a>
+      ) : preferText ? (
         <TrackedTelLink
           href={`sms:+1${TEL}`}
           className="flex items-center gap-1.5 px-3 py-2.5 border-l border-neutral-200 bg-brand-crimson text-white text-sm font-bold tracking-wide hover:brightness-110 transition"
