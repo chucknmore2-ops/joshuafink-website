@@ -63,8 +63,11 @@ export function springHillRealEstateAgentAreaServed() {
 }
 
 /** Visible rows only. No review or rating fields. */
-export function springHillSellerListingsItemList(rows: readonly SpringHillSellerListing[]) {
-  return springHill.itemList(rows)
+export function springHillSellerListingsItemList(
+  rows: readonly SpringHillSellerListing[],
+  options?: { includePrice?: boolean; name?: string },
+) {
+  return springHill.itemList(rows, options)
 }
 
 /**

@@ -69,7 +69,7 @@ export function franklinRealEstateAgentAreaServed() {
 /** Visible rows only. No review or rating fields. */
 export function franklinSellerListingsItemList(
   rows: readonly FranklinSellerListing[],
-  options?: { includePrice?: boolean },
+  options?: { includePrice?: boolean; name?: string },
 ) {
   return franklin.itemList(rows, options)
 }

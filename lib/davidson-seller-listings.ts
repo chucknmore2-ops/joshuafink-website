@@ -128,6 +128,9 @@ export function davidsonRealEstateAgentAreaServed() {
 }
 
 /** Visible rows only. No review or rating fields. */
-export function davidsonSellerListingsItemList(rows: readonly DavidsonSellerListing[]) {
-  return davidson.itemList(rows)
+export function davidsonSellerListingsItemList(
+  rows: readonly DavidsonSellerListing[],
+  options?: { includePrice?: boolean; name?: string },
+) {
+  return davidson.itemList(rows, options)
 }

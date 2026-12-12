@@ -100,6 +100,9 @@ export function columbiaRealEstateAgentAreaServed() {
 }
 
 /** Visible rows only. No review or rating fields. */
-export function columbiaSellerListingsItemList(rows: readonly ColumbiaSellerListing[]) {
-  return columbia.itemList(rows)
+export function columbiaSellerListingsItemList(
+  rows: readonly ColumbiaSellerListing[],
+  options?: { includePrice?: boolean; name?: string },
+) {
+  return columbia.itemList(rows, options)
 }

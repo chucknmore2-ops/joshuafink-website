@@ -74,7 +74,7 @@ export function brentwoodRealEstateAgentAreaServed() {
 /** Visible rows only. No review or rating fields. */
 export function brentwoodSellerListingsItemList(
   rows: readonly BrentwoodSellerListing[],
-  options?: { includePrice?: boolean },
+  options?: { includePrice?: boolean; name?: string },
 ) {
   return brentwood.itemList(rows, options)
 }

@@ -68,6 +68,9 @@ export function rutherfordRealEstateAgentAreaServed() {
 }
 
 /** Visible rows only. No review or rating fields. */
-export function rutherfordSellerListingsItemList(rows: readonly RutherfordSellerListing[]) {
-  return rutherford.itemList(rows)
+export function rutherfordSellerListingsItemList(
+  rows: readonly RutherfordSellerListing[],
+  options?: { includePrice?: boolean; name?: string },
+) {
+  return rutherford.itemList(rows, options)
 }

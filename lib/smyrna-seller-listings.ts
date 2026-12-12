@@ -81,8 +81,11 @@ export function smyrnaRealEstateAgentAreaServed() {
 }
 
 /** Visible rows only. No review or rating fields. */
-export function smyrnaSellerListingsItemList(rows: readonly SmyrnaSellerListing[]) {
-  return smyrna.itemList(rows)
+export function smyrnaSellerListingsItemList(
+  rows: readonly SmyrnaSellerListing[],
+  options?: { includePrice?: boolean; name?: string },
+) {
+  return smyrna.itemList(rows, options)
 }
 
 /**
