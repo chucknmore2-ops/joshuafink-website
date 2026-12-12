@@ -12,6 +12,8 @@ import SuburbLeadForm from '@/components/SuburbLeadForm'
 import TrackedTelLink from '@/components/TrackedTelLink'
 import FranklinSellerPageSales from '@/components/FranklinSellerPageSales'
 import FranklinWhoToHire from '@/components/FranklinWhoToHire'
+import { SellCityMarketProof, SellCitySalesProof } from '@/components/SellCityProof'
+import { sellCitySalesProof, sellCitySeo } from '@/lib/sell-city-page'
 import {
   franklinSellerListingsItemList,
   recentFranklinSellerListings,
@@ -36,11 +38,13 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { suburb: slug } = await params
   const suburb = getSuburb(slug)
   if (!suburb) return {}
+  const seo = sellCitySeo(suburb)
 
   return {
-    title: `Sell My Home in ${suburb.displayName} | Free Market Valuation`,
-    description: `What is my ${suburb.displayName} home worth? Get a free, no-obligation home valuation from Joshua Fink at Compass. Local ${suburb.name} market expert. Median price ${suburb.medianPrice} in 2026.`,
+    title: { absolute: seo.title },
+    description: seo.description,
     keywords: [
+      `sell your house in ${suburb.name} TN`,
       `sell my home in ${suburb.name}`,
       `sell my house ${suburb.name} TN`,
       `what is my ${suburb.name} home worth`,
@@ -52,8 +56,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     ],
     alternates: { canonical: `https://www.joshuafink.com/sell/${slug}` },
     openGraph: {
-      title: `Sell Your Home in ${suburb.displayName} — Free Market Valuation | Joshua Fink`,
-      description: `What is my ${suburb.name} home worth? The median price is ${suburb.medianPrice} in 2026. Get a free, personal valuation from Joshua Fink at Compass Real Estate.`,
+      title: seo.title,
+      description: seo.description,
       url: `https://www.joshuafink.com/sell/${slug}`,
       siteName: 'Joshua Fink Group',
       type: 'website',
@@ -65,7 +69,9 @@ export default async function SuburbPage({ params }: Props) {
   const { suburb: slug } = await params
   const suburb = getSuburb(slug)
   if (!suburb) notFound()
+  const seo = sellCitySeo(suburb)
   const franklinSales = slug === 'franklin-tn' ? recentFranklinSellerListings() : null
+  const catalogProof = slug === 'franklin-tn' ? null : sellCitySalesProof(slug)
 
   // Lead with a literal, extractable answer to the "best agent to sell my
   // home in [city]" question — the exact phrasing AI answer engines get
@@ -89,7 +95,7 @@ export default async function SuburbPage({ params }: Props) {
         '@type': 'WebPage',
         '@id': `https://www.joshuafink.com/sell/${slug}#webpage`,
         url: `https://www.joshuafink.com/sell/${slug}`,
-        name: `Sell My Home in ${suburb.displayName} | Free Market Valuation`,
+        name: seo.title,
         dateModified: suburb.dataUpdatedAt ?? marketStatsLastUpdated,
         about: { '@id': `https://www.joshuafink.com/sell/${slug}#place` },
       },
@@ -226,6 +232,14 @@ export default async function SuburbPage({ params }: Props) {
           }}
         />
       ) : null}
+      {catalogProof ? (
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify(catalogProof.itemList),
+          }}
+        />
+      ) : null}
 
       <div className="bg-white">
 
@@ -236,13 +250,13 @@ export default async function SuburbPage({ params }: Props) {
               {suburb.county} · Middle Tennessee
             </p>
             <h1 className="text-4xl sm:text-5xl lg:text-6xl font-black tracking-tight leading-[1.05] max-w-4xl">
-              Sell Your Home in {suburb.name} —{' '}
-              <span style={{ color: '#C41E3A' }}>Free Market Valuation</span>
+              Sell Your House in {suburb.name}, TN —{' '}
+              <span style={{ color: '#C41E3A' }}>Free Valuation and Net Sheet</span>
             </h1>
             <p className="text-lg mt-5 max-w-2xl leading-relaxed" style={{ color: '#A0A0A0' }}>
-              Median home prices in {suburb.displayName} are <strong className="text-white">{suburb.medianPrice}</strong> in
-              2026 — <strong className="text-white">{yoyMovement(suburb.yoyChange)}</strong> year-over-year. Find out exactly what
-              your home is worth with a free, no-obligation valuation from Joshua Fink at Compass.
+              The {suburb.displayName} median sale price is <strong className="text-white">{suburb.medianPrice}</strong> —{' '}
+              <strong className="text-white">{yoyMovement(suburb.yoyChange)}</strong> year-over-year. Get a free valuation
+              and a net sheet (the check you would walk away with) from Joshua Fink at Compass, licensed since 2008.
             </p>
             <div className="mt-8 flex flex-col sm:flex-row gap-4">
               <a
@@ -250,7 +264,7 @@ export default async function SuburbPage({ params }: Props) {
                 className="inline-block text-sm font-bold px-8 py-4 tracking-wide transition-colors text-center"
                 style={{ backgroundColor: '#C41E3A', color: '#FFFFFF' }}
               >
-                Get My Free Valuation
+                Get My Valuation and Net Sheet
               </a>
               <TrackedTelLink
                 href="tel:6155512727"
@@ -261,6 +275,22 @@ export default async function SuburbPage({ params }: Props) {
                 Call 615-551-2727
               </TrackedTelLink>
             </div>
+            <p className="mt-5 text-sm max-w-2xl leading-relaxed" style={{ color: '#A0A0A0' }}>
+              <a href="#valuation-form" className="text-white underline underline-offset-4">
+                List on the MLS
+              </a>
+              <span> · </span>
+              <Link href={cashOfferPath(slug)} className="text-white underline underline-offset-4">
+                24-hour cash offer in {suburb.name}
+              </Link>
+              <span> · </span>
+              <Link
+                href="/blog/cost-to-sell-home-tennessee-2026-net-sheet"
+                className="text-white underline underline-offset-4"
+              >
+                Tennessee net sheet
+              </Link>
+            </p>
           </div>
         </div>
 
@@ -304,6 +334,8 @@ export default async function SuburbPage({ params }: Props) {
         </div>
 
         {slug === 'franklin-tn' ? <FranklinSellerPageSales /> : null}
+        {catalogProof ? <SellCitySalesProof proof={catalogProof} /> : null}
+        {!catalogProof && slug !== 'franklin-tn' ? <SellCityMarketProof suburb={suburb} /> : null}
 
         {slug === 'franklin-tn' && <FranklinWhoToHire />}
 
@@ -343,6 +375,16 @@ export default async function SuburbPage({ params }: Props) {
                   . This page is the full-value listing. If you would rather sell as-is, see{' '}
                   <Link href="/cash-offer/spring-hill-tn" className="text-black underline hover:no-underline">
                     we buy houses in Spring Hill
+                  </Link>
+                  .
+                </p>
+              ) : null}
+              {slug !== 'columbia-tn' && slug !== 'spring-hill-tn' ? (
+                <p className="text-[#444] text-base leading-relaxed mt-4">
+                  This page is the full-value listing: a valuation and a net sheet from current {suburb.name} comps.
+                  If you need a date more than showings, compare a{' '}
+                  <Link href={cashOfferPath(slug)} className="text-black underline hover:no-underline">
+                    24-hour cash offer in {suburb.name}
                   </Link>
                   .
                 </p>
@@ -489,7 +531,8 @@ export default async function SuburbPage({ params }: Props) {
               </h2>
               <p className="text-[#6B6B6B] text-sm leading-relaxed mb-8">
                 Fill out the form below and Joshua will personally reach out within a few hours with a
-                no-obligation market analysis — real {suburb.name} comps, real numbers, no Zestimate guessing.
+                no-obligation market analysis and a net sheet — real {suburb.name} comps, the check you would
+                walk away with, no Zestimate guessing.
               </p>
               <div className="space-y-5">
                 <div className="border-l-2 pl-5" style={{ borderColor: '#C41E3A' }}>
@@ -514,7 +557,13 @@ export default async function SuburbPage({ params }: Props) {
                   <p className="text-xs text-[#A0A0A0] uppercase tracking-widest font-semibold mb-1">Also Consider</p>
                   <div className="space-y-1">
                     <Link href={cashOfferPath(slug)} className="block text-sm font-semibold text-black hover:underline">
-                      → Request a cash offer instead
+                      → 24-hour cash offer in {suburb.name}
+                    </Link>
+                    <Link
+                      href="/blog/cost-to-sell-home-tennessee-2026-net-sheet"
+                      className="block text-sm font-semibold text-black hover:underline"
+                    >
+                      → Tennessee net sheet
                     </Link>
                     <Link href={`/buy/${slug}`} className="block text-sm font-semibold text-black hover:underline">
                       → Buying in {suburb.name} too?
@@ -691,7 +740,8 @@ export default async function SuburbPage({ params }: Props) {
             <div>
               <h2 className="text-3xl font-black tracking-tight">Ready to see your numbers?</h2>
               <p className="mt-2 text-sm" style={{ color: '#A0A0A0' }}>
-                Free valuation, zero obligation. Joshua will tell you exactly what your {suburb.name} home is worth.
+                Free valuation and a net sheet, zero obligation. Joshua will tell you what your {suburb.name} home
+                is worth and what you would walk away with.
               </p>
             </div>
             <div className="flex flex-col sm:flex-row gap-4 shrink-0">
@@ -700,13 +750,13 @@ export default async function SuburbPage({ params }: Props) {
                 className="inline-block text-sm font-bold px-8 py-4 tracking-wide transition-colors text-center"
                 style={{ backgroundColor: '#C41E3A', color: '#FFFFFF' }}
               >
-                Get My Free Valuation
+                Get My Valuation and Net Sheet
               </a>
               <Link
                 href={cashOfferPath(slug)}
                 className="inline-block border border-white text-white text-sm font-bold px-8 py-4 tracking-wide hover:bg-white hover:text-black transition-colors text-center"
               >
-                Request Cash Offer
+                24-hour cash offer in {suburb.name}
               </Link>
             </div>
           </div>

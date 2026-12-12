@@ -192,18 +192,19 @@ export function defineCountySellerListings<City extends string>(options: DefineO
   /**
    * Visible rows only. No review or rating fields.
    * includePrice defaults to true so cash-offer pages keep the sold price
-   * in the Offer. The Franklin buyer page passes false: that ItemList names
-   * the street and the city only.
+   * in the Offer. Sell pages pass false: that ItemList names the street and
+   * the city only. `name` replaces the county label when the rows are one city.
    */
   function itemList(
     rows: readonly CountySellerListing<City>[],
-    options?: { includePrice?: boolean },
+    options?: { includePrice?: boolean; name?: string },
   ) {
     const includePrice = options?.includePrice !== false
+    const listName = options?.name?.trim()
     return {
       '@context': 'https://schema.org',
       '@type': 'ItemList',
-      name: `Homes I've sold in ${county}`,
+      name: listName ? listName : `Homes I've sold in ${county}`,
       numberOfItems: rows.length,
       itemListElement: rows.map((row, index) => ({
         '@type': 'ListItem',
