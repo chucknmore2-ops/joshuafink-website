@@ -115,7 +115,7 @@ export default function CashOfferForm({ source = 'cash-offer', cityName }: CashO
   }
 
   return (
-    <div id="cash-offer-form" className="bg-white text-black p-8 rounded-2xl">
+    <div id="cash-offer-form" className="scroll-mt-28 bg-white text-black p-5 sm:p-8 rounded-2xl">
       <p className="text-xs font-semibold tracking-widest text-neutral-400 uppercase mb-2">
         {cityName ? `Get Your ${cityName} Cash Offer` : 'Get Your Cash Offer'}
       </p>

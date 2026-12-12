@@ -26,7 +26,7 @@ import { byTheNumbersDataset, getByTheNumbers } from '@/lib/by-the-numbers'
 import { getNeighborhoodsByCitySlug } from '@/lib/neighborhoods'
 import { linkifyNeighborhoods } from '@/lib/linkify-neighborhoods'
 import { reviews, reviewStats } from '@/lib/reviews'
-import { getSuburb } from '@/lib/suburbs'
+import { citywideStatsCitation, getSuburb } from '@/lib/suburbs'
 import {
   formatBaths,
   formatCloseMonthYear,
@@ -399,39 +399,71 @@ export default async function CashOfferCityPage({ params }: Props) {
         }}
       />
 
-      {/* Hero */}
-      <div className="bg-black text-white py-20 px-4 sm:px-6 lg:px-8">
+      {/* Hero — compact so the comparison, call, and form are on the first screen. */}
+      <div className="bg-black text-white py-8 sm:py-12 lg:py-16 px-4 sm:px-6 lg:px-8">
         <div className="max-w-7xl mx-auto">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12 items-start">
             <div>
-              <p className="text-xs font-semibold tracking-widest text-neutral-400 uppercase mb-4">
+              <p className="text-xs font-semibold tracking-widest text-neutral-400 uppercase mb-3">
                 {seo.eyebrow}
               </p>
-              <h1 className="text-5xl sm:text-6xl font-black tracking-tight leading-[1.05] mb-6 font-display">
+              <h1 className="text-4xl sm:text-5xl lg:text-6xl font-black tracking-tight leading-[1.05] mb-4 font-display">
                 {city.headline?.lead ?? 'Sell My House Fast'}{' '}
                 <br />
                 <span className="italic text-neutral-400">{city.headline?.accent ?? `in ${city.name}.`}</span>
               </h1>
-              <p className="text-neutral-300 text-lg leading-relaxed mb-6">
-                {city.intro}
-              </p>
-              <p className="text-neutral-400 text-base leading-relaxed mb-6">
-                Fair cash offer in <strong className="text-white">24 hours</strong>. Close in as little as{' '}
+              <p className="text-neutral-300 text-base sm:text-lg leading-relaxed mb-4">
+                As-is cash offer in <strong className="text-white">24 hours</strong>. Close in as little as{' '}
                 <strong className="text-white">7 days</strong>. No repairs, no commissions, no showings.
               </p>
-              <TrackedTelLink
-                href="tel:6155512727"
-                className="inline-flex items-center gap-3 bg-brand-crimson text-white text-xl font-black px-8 py-4 rounded-full tracking-wide transition-all duration-200 hover:bg-brand-crimson-dark hover:shadow-2xl hover:-translate-y-0.5 active:scale-[0.98] mt-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-black"
-                aria-label="Call Joshua at 615-551-2727"
-                data-cta="cash-offer-city-hero-call"
-              >
-                <span aria-hidden="true">📞</span> 615-551-2727
-              </TrackedTelLink>
-              <p className="text-neutral-400 text-sm mt-3 mb-8">Call or text anytime — Joshua answers.</p>
-              <TrustBadges variant="dark" />
+              {seo.proof ? (
+                <p className="text-sm sm:text-base text-white font-semibold leading-relaxed mb-4">{seo.proof}</p>
+              ) : null}
+              {suburb ? (
+                <div className="mb-4">
+                  <div className="grid grid-cols-2 gap-2" aria-label={`${city.name} listing versus cash offer`}>
+                    <div className="rounded-xl border border-neutral-700 p-3">
+                      <p className="text-[10px] font-semibold uppercase tracking-widest text-neutral-400">Traditional listing</p>
+                      <p className="mt-1 text-2xl font-black">{suburb.avgDaysOnMarket} days</p>
+                      <p className="text-xs text-neutral-400 leading-snug">citywide median on market</p>
+                    </div>
+                    <div className="rounded-xl border border-brand-crimson p-3">
+                      <p className="text-[10px] font-semibold uppercase tracking-widest text-white">Cash offer</p>
+                      <p className="mt-1 text-2xl font-black">24 hrs</p>
+                      <p className="text-xs text-neutral-300 leading-snug">to a number · close in 7 days</p>
+                    </div>
+                  </div>
+                  <p className="text-[11px] text-neutral-500 mt-2">{citywideStatsCitation(suburb)}.</p>
+                </div>
+              ) : null}
+              <p className="text-sm text-neutral-300 leading-relaxed mb-4">
+                Local Compass broker, licensed since 2008 — not an out-of-state wholesaler. TREC #351484.
+              </p>
+              <div className="flex flex-col sm:flex-row sm:items-center gap-3">
+                <TrackedTelLink
+                  href="tel:6155512727"
+                  className="inline-flex items-center justify-center gap-2 bg-brand-crimson text-white text-lg sm:text-xl font-black px-6 sm:px-8 py-3.5 sm:py-4 rounded-full tracking-wide transition-all duration-200 hover:bg-brand-crimson-dark hover:shadow-2xl hover:-translate-y-0.5 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-black"
+                  aria-label="Call Joshua at 615-551-2727"
+                  data-cta="cash-offer-city-hero-call"
+                >
+                  <span aria-hidden="true">📞</span> 615-551-2727
+                </TrackedTelLink>
+                <a
+                  href="#cash-offer-form"
+                  className="inline-flex items-center justify-center border border-white text-white text-base font-black px-6 py-3.5 rounded-full hover:bg-white hover:text-black transition-colors"
+                >
+                  Get my cash offer
+                </a>
+              </div>
+              <p className="text-neutral-400 text-sm mt-3">Call or text anytime — Joshua answers.</p>
             </div>
 
-            <CashOfferForm source={`cash-offer-${slug}`} cityName={city.name} />
+            <div className="scroll-mt-28">
+              <CashOfferForm source={`cash-offer-${slug}`} cityName={city.name} />
+            </div>
+          </div>
+          <div className="mt-8">
+            <TrustBadges variant="dark" />
           </div>
         </div>
       </div>
@@ -481,6 +513,7 @@ export default async function CashOfferCityPage({ params }: Props) {
               </>
             )}
           </h2>
+          <p className="text-neutral-700 text-lg leading-relaxed mb-4">{linkifyNeighborhoods(city.intro, slug)}</p>
           <p className="text-neutral-700 text-lg leading-relaxed mb-4">{linkifyNeighborhoods(city.localAngle, slug)}</p>
           <p className="text-neutral-600 text-base leading-relaxed">
             We buy across {linkifyNeighborhoods(city.areas, slug)} — and everywhere else in {city.displayName}.
@@ -644,7 +677,7 @@ export default async function CashOfferCityPage({ params }: Props) {
                   ['Agent Commission', '5–6%'],
                   ['Closing Costs', '2–3%'],
                   ['Repairs Before Listing', '$5k–$30k+'],
-                  ['Time on Market', '30–90 days'],
+                  ['Time on Market', suburb ? `${suburb.avgDaysOnMarket} days median` : '30–90 days'],
                   ['Showings & Open Houses', 'Yes'],
                   ['Deal Falls Through Risk', 'High'],
                   ['Closing Timeline', '30–60 days after offer'],
@@ -676,8 +709,13 @@ export default async function CashOfferCityPage({ params }: Props) {
               </div>
             </div>
           </div>
+          {suburb ? (
+            <p className="max-w-4xl mx-auto mt-8 text-neutral-400 text-sm leading-relaxed text-center">
+              Time on market is the {city.name} citywide median. {citywideStatsCitation(suburb)}.
+            </p>
+          ) : null}
           {city.compareNote ? (
-            <p className="max-w-4xl mx-auto mt-10 text-neutral-300 text-base leading-relaxed text-center">
+            <p className="max-w-4xl mx-auto mt-6 text-neutral-300 text-base leading-relaxed text-center">
               {city.compareNote}
             </p>
           ) : null}
