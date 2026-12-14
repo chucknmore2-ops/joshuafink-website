@@ -37,6 +37,8 @@ const URLS = [
   '/buy/brentwood-tn',
   '/market/franklin-tn',
   '/neighborhoods',
+  '/best-realtor-franklin-tn',
+  '/best-realtor-brentwood-tn',
 ]
 
 // Minimum required fields per @type. Keyed by @type; value is required keys.
