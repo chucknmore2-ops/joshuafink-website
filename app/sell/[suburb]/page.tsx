@@ -14,6 +14,7 @@ import FranklinSellerPageSales from '@/components/FranklinSellerPageSales'
 import FranklinWhoToHire from '@/components/FranklinWhoToHire'
 import { SellCityMarketProof, SellCitySalesProof } from '@/components/SellCityProof'
 import { sellCitySalesProof, sellCitySeo } from '@/lib/sell-city-page'
+import { BRENTWOOD_CHOOSE_PATH, FRANKLIN_CHOOSE_PATH } from '@/lib/choose-realtor'
 import {
   franklinSellerListingsItemList,
   recentFranklinSellerListings,
@@ -571,6 +572,16 @@ export default async function SuburbPage({ params }: Props) {
                     <Link href="/sell" className="block text-sm font-semibold text-black hover:underline">
                       → Back to Seller Hub
                     </Link>
+                    {slug === 'franklin-tn' ? (
+                      <Link href={FRANKLIN_CHOOSE_PATH} className="block text-sm font-semibold text-black hover:underline">
+                        → How to choose a Franklin realtor
+                      </Link>
+                    ) : null}
+                    {slug === 'brentwood-tn' ? (
+                      <Link href={BRENTWOOD_CHOOSE_PATH} className="block text-sm font-semibold text-black hover:underline">
+                        → How to choose a Brentwood realtor
+                      </Link>
+                    ) : null}
                   </div>
                 </div>
               </div>
