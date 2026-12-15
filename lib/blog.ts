@@ -92,6 +92,17 @@ export interface BlogPost {
   /** Human-readable last-modified date. Falls back to `date` in schema. */
   dateModified?: string
   excerpt: string
+  /**
+   * Full document `<title>`, also used for Open Graph and Twitter titles.
+   * The blog page sets it as an absolute title so the layout suffix is not
+   * appended. The on-page H1, cards, feeds, and schema headline stay `title`.
+   */
+  seoTitle?: string
+  /**
+   * Meta description, Open Graph description, and Twitter description.
+   * The on-page excerpt and schema description stay `excerpt`.
+   */
+  seoDescription?: string
   /** Editorial category displayed in UI + used for schema.articleSection. */
   category?: string
   /** Optional cover image. Relative path or absolute URL. */
@@ -112,6 +123,22 @@ export interface BlogPost {
     links?: { href: string; label: string }[]
   }
   content: string
+}
+
+/**
+ * Search and social title/description for one post.
+ * Next applies the layout template (`%s | Joshua Fink | Compass Real Estate`)
+ * to a string title on `<title>`, `og:title`, and `twitter:title`. `seoTitle`
+ * is returned as `{ absolute }` so that suffix is not appended. The H1,
+ * cards, feeds, and JSON-LD keep `title` and `excerpt`.
+ */
+export function blogPostMetadata(
+  post: Pick<BlogPost, 'title' | 'excerpt' | 'seoTitle' | 'seoDescription'>,
+): { title: string | { absolute: string }; description: string } {
+  return {
+    title: post.seoTitle ? { absolute: post.seoTitle } : post.title,
+    description: post.seoDescription ?? post.excerpt,
+  }
 }
 
 /**
@@ -1190,6 +1217,10 @@ If you would like a calm, no-pressure conversation about where you stand and wha
     date: "June 2, 2026",
     dateModified: "November 18, 2026",
     excerpt: "Inheriting a house in Middle Tennessee brings grief and a long to-do list at the same time. Here is a calm, practical walk-through of probate basics, coordinating with siblings, and the three real paths to selling.",
+    // Search snippet only. The H1 stays `title`. Schema stays `title` and `excerpt`.
+    seoTitle: "Sell an Inherited House in Nashville & Franklin TN | Compass",
+    seoDescription:
+      "Sell an inherited house in Nashville or Franklin with a cash offer or listing with an agent. Josh has been licensed since 2008. Call or text 615-551-2727.",
     category: "Selling",
     disclosure: "This article is for general educational purposes only and is not legal, tax, or financial advice — consult a licensed Tennessee probate attorney and a tax professional about your specific situation. Joshua Fink is a licensed Tennessee Affiliate Broker (TREC #351484) with Compass Real Estate and may act as a principal buyer or partner with a local investor in a cash transaction; his licensed status is disclosed in writing at offer time. Cash offers are typically 70–85% of after-repair market value.",
     leadCta: {
