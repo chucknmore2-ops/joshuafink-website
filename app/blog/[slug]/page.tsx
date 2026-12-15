@@ -3,7 +3,7 @@ import { notFound } from 'next/navigation'
 import Link from 'next/link'
 import QuietLink from '@/components/QuietLink'
 import { Fragment } from 'react'
-import { blogDateToIso, getPostBySlug, getAllSlugs, getRelatedPosts, getAuditTier, isBlogPostLive, type BlogPost } from '@/lib/blog'
+import { blogDateToIso, blogPostMetadata, getPostBySlug, getAllSlugs, getRelatedPosts, getAuditTier, isBlogPostLive, type BlogPost } from '@/lib/blog'
 import { linkifyLocations } from '@/lib/linkify-neighborhoods'
 import { neighborhoods } from '@/lib/neighborhoods'
 import { AGENT_SAME_AS } from '@/lib/agent-profile'
@@ -66,14 +66,18 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   // this is the runtime effect it was always meant to have. Remove this block
   // once the figures are reconciled against lib/suburbs.ts.
   const noIndex = getAuditTier(post.slug) === 'rewrite'
+  // blogPostMetadata returns { absolute } when a post sets seoTitle, so the
+  // layout suffix is not appended to <title>, og:title, or twitter:title.
+  // H1 and JSON-LD stay on post.title and post.excerpt.
+  const seo = blogPostMetadata(post)
   return {
-    title: post.title,
-    description: post.excerpt,
+    title: seo.title,
+    description: seo.description,
     alternates: { canonical },
     ...(noIndex ? { robots: { index: false, follow: true } } : {}),
     openGraph: {
-      title: post.title,
-      description: post.excerpt,
+      title: seo.title,
+      description: seo.description,
       type: 'article',
       url: canonical,
       siteName: 'Joshua Fink | Compass Real Estate',
@@ -85,8 +89,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     },
     twitter: {
       card: 'summary_large_image',
-      title: post.title,
-      description: post.excerpt,
+      title: seo.title,
+      description: seo.description,
       // twitter:image pulls from the same opengraph-image.tsx route.
     },
     authors: [{ name: AUTHOR_NAME, url: AUTHOR_URL }],
