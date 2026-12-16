@@ -2,7 +2,13 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { cashOfferCompareAsides } from '@/lib/cash-offer-cities'
-import { parsePairSlug, getAllPairSlugsForBuild, pairVerdict, canonicalPairSlug } from '@/lib/compare'
+import {
+  parsePairSlug,
+  getAllPairSlugsForBuild,
+  pairVerdict,
+  canonicalPairSlug,
+  compareSearchTitle,
+} from '@/lib/compare'
 import { yoyColor } from '@/lib/suburbs'
 import SuburbLeadForm from '@/components/SuburbLeadForm'
 import TrackedTelLink from '@/components/TrackedTelLink'
@@ -25,8 +31,17 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!p) return {}
 
   const { a, b } = p
+  // The 14 featured comparisons use an absolute title so the layout template
+  // (`%s | Joshua Fink | Compass Real Estate`) is not appended to <title>
+  // or og:title. twitter:title is left unset so it inherits the Open Graph
+  // title and keeps the layout card. Other built pairs keep the previous
+  // titles. Descriptions, the H1, and schema are unchanged.
+  const searchTitle = compareSearchTitle(a, b)
+  const title = searchTitle
+    ? { absolute: searchTitle }
+    : `${a.displayName} vs ${b.displayName} — Which Is Better in 2026?`
   return {
-    title: `${a.displayName} vs ${b.displayName} — Which Is Better in 2026?`,
+    title,
     description: `${a.name} vs ${b.name}: median ${a.medianPrice} vs ${b.medianPrice}, ${a.avgDaysOnMarket} vs ${b.avgDaysOnMarket} days on market. Schools, commute, lifestyle, and which suburb is right for you. Honest comparison from Joshua Fink at Compass.`,
     // Point BOTH directions of a pair at one URL — the reversed slug renders
     // for the visitor but no longer competes with its mirror in the index.
@@ -40,7 +55,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       `moving to ${a.name} or ${b.name}`,
     ],
     openGraph: {
-      title: `${a.displayName} vs ${b.displayName} — 2026 Comparison`,
+      title: searchTitle
+        ? { absolute: searchTitle }
+        : `${a.displayName} vs ${b.displayName} — 2026 Comparison`,
       description: `Side-by-side: price, schools, commute, market speed. Which Middle TN suburb is right for you?`,
       url: `${SITE}/compare/${pairSlug}`,
       type: 'article',
