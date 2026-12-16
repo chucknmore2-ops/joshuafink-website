@@ -24,6 +24,43 @@ export const FEATURED_PAIRS: Array<[string, string]> = [
   ['nashville-tn', 'murfreesboro-tn'],
 ]
 
+/**
+ * Document titles for the 14 featured /compare pages. Cities first, 60
+ * characters or fewer. The page sets each one as an absolute title so the
+ * layout suffix ("| Joshua Fink | Compass Real Estate") is not appended.
+ * Keyed by the curated pair order. The reversed URL uses the same ending
+ * with the city names swapped, so the title matches that page's H1.
+ */
+export const FEATURED_COMPARE_TITLES: Record<string, string> = {
+  'franklin-tn-vs-brentwood-tn': 'Franklin vs Brentwood TN (2026): Prices, Schools, Commute',
+  'franklin-tn-vs-spring-hill-tn': 'Franklin vs Spring Hill TN (2026): Prices, Schools, Commute',
+  'brentwood-tn-vs-nashville-tn': 'Brentwood vs Nashville TN (2026): Prices, Schools, Commute',
+  'spring-hill-tn-vs-nolensville-tn': 'Spring Hill vs Nolensville TN (2026): Prices & Schools',
+  'nolensville-tn-vs-thompsons-station-tn': "Nolensville vs Thompson's Station TN (2026): Prices, Schools",
+  'hendersonville-tn-vs-mount-juliet-tn': 'Hendersonville vs Mount Juliet TN (2026): Prices & Schools',
+  'murfreesboro-tn-vs-smyrna-tn': 'Murfreesboro vs Smyrna TN (2026): Prices, Schools, Commute',
+  'spring-hill-tn-vs-thompsons-station-tn': "Spring Hill vs Thompson's Station TN (2026): Prices, Schools",
+  'franklin-tn-vs-nolensville-tn': 'Franklin vs Nolensville TN (2026): Prices, Schools, Commute',
+  'gallatin-tn-vs-hendersonville-tn': 'Gallatin vs Hendersonville TN (2026): Prices & Schools',
+  'mount-juliet-tn-vs-lebanon-tn': 'Mount Juliet vs Lebanon TN (2026): Prices, Schools, Commute',
+  'columbia-tn-vs-spring-hill-tn': 'Columbia vs Spring Hill TN (2026): Prices, Schools, Commute',
+  'franklin-tn-vs-nashville-tn': 'Franklin vs Nashville TN (2026): Prices, Schools, Commute',
+  'nashville-tn-vs-murfreesboro-tn': 'Nashville vs Murfreesboro TN (2026): Prices & Schools',
+}
+
+/** Short search title for a featured pair, or null when the pair is not one of the 14. */
+export function compareSearchTitle(a: Suburb, b: Suburb): string | null {
+  const forward = `${a.slug}-vs-${b.slug}`
+  const curated = FEATURED_COMPARE_TITLES[forward]
+  if (curated) return curated
+
+  const canonical = FEATURED_COMPARE_TITLES[`${b.slug}-vs-${a.slug}`]
+  if (!canonical) return null
+  const tailAt = canonical.indexOf(':')
+  const tail = tailAt === -1 ? '' : canonical.slice(tailAt)
+  return `${a.name} vs ${b.name} TN (2026)${tail}`
+}
+
 export type ComparePair = {
   a: Suburb
   b: Suburb
