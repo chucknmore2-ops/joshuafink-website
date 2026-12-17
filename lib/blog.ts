@@ -7,6 +7,7 @@ import {
   snapshotMedianLine,
   type MarketSnapshot,
 } from '@/lib/market-snapshot'
+import { brentwoodNeighborhoodSalesMarkdown } from '@/lib/brentwood-neighborhood-sales'
 
 const BLOG_DATE = /^([A-Za-z]+)\s+(\d{1,2}),\s*(\d{4})$/
 const BLOG_MONTHS: Record<string, number> = {
@@ -1702,23 +1703,26 @@ If you have questions about the current market or want a specific analysis of yo
     slug: "best-neighborhoods-brentwood-tn",
     title: "The Best Neighborhoods in Brentwood, TN: A Local's Guide",
     date: "March 5, 2026",
-    dateModified: "March 5, 2026",
+    dateModified: "December 17, 2026",
     excerpt:
-      "Brentwood consistently ranks among the best places to live in Tennessee. But not all neighborhoods are created equal. Here's an insider look at the communities that stand out — and what makes each one special.",
+      "A local look at Brentwood, TN neighborhoods — Governors Club, Annandale, Raintree Forest, Taramore, and Flagstone / Brenthaven — and the Brentwood streets in Joshua Fink's closed Tennessee sales.",
+    seoTitle: "Best Neighborhoods in Brentwood, TN (2026 Local Guide)",
+    seoDescription:
+      "Brentwood, TN neighborhood guide: Governors Club, Annandale, Raintree Forest, Taramore, and Flagstone. Joshua Fink, Compass, licensed since 2008. 615-551-2727.",
     content: `
 [Brentwood](/buy/brentwood-tn), Tennessee sits just south of [Nashville](/buy/nashville-tn) in Williamson County, and it's long been one of the most coveted addresses in Middle Tennessee. Excellent schools, low crime, beautiful homes, and convenient access to Nashville make it a perennial favorite for families and professionals alike. But Brentwood is more than just a single community — it's a collection of distinct neighborhoods, each with its own character and price point.
 
 ## Governor's Club
 
-For those seeking true privacy and prestige, Governor's Club stands alone. This gated community features a championship golf course, rolling hills, and some of the most spectacular estate homes in the region. Homes here typically range from $1.5M to $5M+, and the community is known for its security, manicured common areas, and strong sense of community among residents.
+For those seeking true privacy and prestige, Governor's Club stands alone. This gated community features a championship golf course, rolling hills, and some of the most spectacular estate homes in the region. Homes here typically range from $1.5M to $5M+, and the community is known for its security, manicured common areas, and strong sense of community among residents. Homes are predominantly large custom builds in the Williamson County Schools district. Read the [Governors Club](/neighborhoods/governors-club-brentwood-tn) guide.
 
 ## Annandale
 
-Annandale is one of Brentwood's most beloved established neighborhoods. The mature trees, winding streets, and classic architecture give it a timeless appeal that newer developments simply can't replicate. Prices range from the high $700s to well over $2M depending on the specific street and home size. It's walkable to the Brentwood Library and several parks.
+Annandale is one of Brentwood's most beloved established neighborhoods. The mature trees, winding streets, and classic architecture give it a timeless appeal that newer developments simply can't replicate. Prices range from the high $700s to well over $2M depending on the specific street and home size. It's walkable to the Brentwood Library and several parks. Homes are predominantly large custom builds in the Williamson County Schools district. Read the [Annandale](/neighborhoods/annandale-brentwood-tn) guide.
 
 ## Raintree Forest
 
-Raintree Forest offers an excellent entry point into Brentwood at more accessible price points — typically the high $500s to low $800s. The neighborhood is family-friendly, well-maintained, and zoned for some of the county's top-rated schools. For buyers who want the Brentwood address and school system without the premium price tag of some of the older established communities, Raintree Forest is worth a serious look.
+Raintree Forest offers an excellent entry point into Brentwood at more accessible price points — typically the high $500s to low $800s. The neighborhood is family-friendly, well-maintained, and zoned for some of the county's top-rated schools. For buyers who want the Brentwood address and school system without the premium price tag of some of the older established communities, Raintree Forest is worth a serious look. Homes are predominantly brick traditional houses, many on wooded lots, in the Williamson County Schools district. Read the [Raintree Forest](/neighborhoods/raintree-forest-brentwood-tn) guide.
 
 ## Taramore
 
@@ -1728,9 +1732,11 @@ Taramore is one of Brentwood's newer luxury communities and has attracted buyers
 
 These side-by-side neighborhoods in the heart of Brentwood offer a blend of established character and convenience. They're within walking distance of local shops and restaurants and have easy access to I-65. Homes here tend to range from the $700s to $1.5M, making them popular with move-up buyers.
 
+${brentwoodNeighborhoodSalesMarkdown()}
+
 ## What to Consider When Choosing a Brentwood Neighborhood
 
-**School zones matter.** Williamson County Schools are exceptional across the board, but specific elementary schools can influence property values. Ask your agent which school zone applies to any home you're considering.
+**School zones matter.** Williamson County Schools are exceptional across the board, but specific elementary schools can influence property values. Ask your agent which school zone applies to any home you're considering. See [Williamson County school zones](/blog/best-williamson-county-school-zones-2026).
 
 **Commute patterns.** Brentwood's proximity to Cool Springs (a major employment hub) is a big draw, but traffic on I-65 can be heavy during peak hours. Think about which direction you're commuting before choosing a neighborhood.
 
@@ -1738,7 +1744,7 @@ These side-by-side neighborhoods in the heart of Brentwood offer a blend of esta
 
 **New vs. established.** Established neighborhoods offer mature landscaping and often more generous lot sizes. Newer communities offer modern finishes and updated systems but may feel less private.
 
-Brentwood is an incredible place to call home, and the right neighborhood depends on your specific priorities. If you'd like a personalized tour of any of these communities or a detailed market analysis for a specific area, I'd love to help.
+Brentwood is an incredible place to call home, and the right neighborhood depends on your specific priorities. If you'd like a personalized tour of any of these communities or a detailed market analysis for a specific area, call or text [615-551-2727](tel:6155512727).
 
 If you already own in one of these neighborhoods and need to sell without a listing, see [cash home buyers in Brentwood](/cash-offer/brentwood-tn).
     `.trim(),
