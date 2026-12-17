@@ -1,7 +1,6 @@
 'use client'
 
 import type { AnchorHTMLAttributes, MouseEvent, ReactNode } from 'react'
-import { trackAdsConversion } from '@/lib/ads'
 
 type Props = AnchorHTMLAttributes<HTMLAnchorElement> & {
   href: string
@@ -9,8 +8,10 @@ type Props = AnchorHTMLAttributes<HTMLAnchorElement> & {
 }
 
 // Priority-1 conversion metric is "lead form submissions + click-to-call".
-// Forms already fire gtag('event','generate_lead'); this wrapper does the
-// equivalent for every tel:/sms: link so channel ROI is visible in GA4.
+// Forms already fire gtag('event','generate_lead'). This wrapper keeps the
+// existing call_click / text_click GA4 events. The Google Ads phone
+// conversion and the GA4 phone_click event are fired once for every tel:
+// link by PhoneClickTracker, so this wrapper must not send a second conversion.
 export default function TrackedTelLink({ href, children, onClick, ...rest }: Props) {
   const handleClick = (e: MouseEvent<HTMLAnchorElement>) => {
     const eventName = href.startsWith('sms:') ? 'text_click' : 'call_click'
@@ -23,9 +24,6 @@ export default function TrackedTelLink({ href, children, onClick, ...rest }: Pro
           event_label: typeof label === 'string' ? label : href,
         })
       }
-    }
-    if (eventName === 'call_click') {
-      trackAdsConversion(process.env.NEXT_PUBLIC_GOOGLE_ADS_CALL_LABEL)
     }
     onClick?.(e)
   }

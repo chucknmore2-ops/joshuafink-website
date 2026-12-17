@@ -7,6 +7,7 @@ import { ensureTurnstileToken } from '@/components/TurnstileWidget'
 import { trackAcceptedLead, trackLeadFormError } from '@/lib/lead-form'
 import { SUBMIT_NONCE_FIELD, leadReceiptMatches, newSubmitNonce } from '@/lib/lead-receipt'
 import TrackedTelLink from '@/components/TrackedTelLink'
+import { CASH_OFFER_PHONE } from '@/lib/phone'
 
 type FormState = 'idle' | 'submitting' | 'success' | 'error'
 
@@ -99,8 +100,8 @@ export default function CashOfferForm({ source = 'cash-offer', cityName }: CashO
         <h2 className="text-2xl font-black text-black mb-3">We Got It!</h2>
         <p className="text-neutral-500 text-sm leading-relaxed mb-6">
           Joshua will call you within 24 hours with your cash offer. For faster response, call him directly at{' '}
-          <TrackedTelLink href="tel:6155512727" className="text-black font-semibold underline" data-cta="cash-offer-form-success-call">
-            615-551-2727
+          <TrackedTelLink href={CASH_OFFER_PHONE.href} className="text-black font-semibold underline" data-cta="cash-offer-form-success-call">
+            {CASH_OFFER_PHONE.display}
           </TrackedTelLink>
           .
         </p>

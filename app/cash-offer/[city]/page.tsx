@@ -26,6 +26,7 @@ import { byTheNumbersDataset, getByTheNumbers } from '@/lib/by-the-numbers'
 import { getNeighborhoodsByCitySlug } from '@/lib/neighborhoods'
 import { linkifyNeighborhoods } from '@/lib/linkify-neighborhoods'
 import { reviews, reviewStats } from '@/lib/reviews'
+import { CASH_OFFER_PHONE } from '@/lib/phone'
 import { citywideStatsCitation, getSuburb } from '@/lib/suburbs'
 import {
   formatBaths,
@@ -162,7 +163,7 @@ export default async function CashOfferCityPage({ params }: Props) {
   // published /about bio, not new claims.
   const agentFaq = {
     q: `Is there a real estate agent who buys houses for cash in ${cityName}, TN?`,
-    a: `Yes. Joshua Fink is a licensed Tennessee Affiliate Broker (TREC #351484) with Compass Real Estate who personally buys houses for cash in ${cityName}, in addition to representing traditional buyers and sellers. Licensed since 2008, with ${reviewStats.total}+ five-star reviews, he gives you a written cash offer and a traditional-listing estimate side by side, so you choose the path that fits — not a call-center algorithm. Call 615-551-2727 to get started.`,
+    a: `Yes. Joshua Fink is a licensed Tennessee Affiliate Broker (TREC #351484) with Compass Real Estate who personally buys houses for cash in ${cityName}, in addition to representing traditional buyers and sellers. Licensed since 2008, with ${reviewStats.total}+ five-star reviews, he gives you a written cash offer and a traditional-listing estimate side by side, so you choose the path that fits — not a call-center algorithm. Call ${CASH_OFFER_PHONE.display} to get started.`,
   }
   const allFaqs = [agentFaq, ...city.faqs, ...evergreenFaqs]
   // Optional "fair cash offer" block (Nashville today). Rendered as its own
@@ -376,7 +377,7 @@ export default async function CashOfferCityPage({ params }: Props) {
               '@type': 'RealEstateAgent',
               name: 'Joshua Fink Group',
               url: 'https://www.joshuafink.com',
-              telephone: '+1-615-551-2727',
+              telephone: CASH_OFFER_PHONE.schema,
             },
             description: seo.description,
             areaServed: {
@@ -441,12 +442,12 @@ export default async function CashOfferCityPage({ params }: Props) {
               </p>
               <div className="flex flex-col sm:flex-row sm:items-center gap-3">
                 <TrackedTelLink
-                  href="tel:6155512727"
+                  href={CASH_OFFER_PHONE.href}
                   className="inline-flex items-center justify-center gap-2 bg-brand-crimson text-white text-lg sm:text-xl font-black px-6 sm:px-8 py-3.5 sm:py-4 rounded-full tracking-wide transition-all duration-200 hover:bg-brand-crimson-dark hover:shadow-2xl hover:-translate-y-0.5 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-black"
-                  aria-label="Call Joshua at 615-551-2727"
+                  aria-label={`Call Joshua at ${CASH_OFFER_PHONE.display}`}
                   data-cta="cash-offer-city-hero-call"
                 >
-                  <span aria-hidden="true">📞</span> 615-551-2727
+                  <span aria-hidden="true">📞</span> {CASH_OFFER_PHONE.display}
                 </TrackedTelLink>
                 <a
                   href="#cash-offer-form"
@@ -487,12 +488,12 @@ export default async function CashOfferCityPage({ params }: Props) {
               Joshua Fink is a licensed Tennessee Affiliate Broker (TREC #351484) with Compass Real Estate.
               Licensed since 2008, with {reviewStats.total}+ five-star reviews. Call or text{' '}
               <TrackedTelLink
-                href="tel:6155512727"
+                href={CASH_OFFER_PHONE.href}
                 className="font-semibold text-black underline underline-offset-4"
-                aria-label="Call Joshua at 615-551-2727"
+                aria-label={`Call Joshua at ${CASH_OFFER_PHONE.display}`}
                 data-cta="cash-offer-city-closings-call"
               >
-                615-551-2727
+                {CASH_OFFER_PHONE.display}
               </TrackedTelLink>
               .
             </p>
@@ -1024,12 +1025,12 @@ export default async function CashOfferCityPage({ params }: Props) {
         </p>
         <div className="flex flex-col sm:flex-row gap-3 justify-center">
           <TrackedTelLink
-            href="tel:6155512727"
+            href={CASH_OFFER_PHONE.href}
             className="inline-flex items-center justify-center bg-black text-white text-base font-black px-10 py-4 rounded-full tracking-wide transition-all duration-200 hover:bg-neutral-800 hover:shadow-lg active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black focus-visible:ring-offset-2"
-            aria-label="Call Joshua at 615-551-2727"
+            aria-label={`Call Joshua at ${CASH_OFFER_PHONE.display}`}
             data-cta="cash-offer-city-final-call"
           >
-            <span aria-hidden="true">📞</span>&nbsp;Call 615-551-2727
+            <span aria-hidden="true">📞</span>&nbsp;Call {CASH_OFFER_PHONE.display}
           </TrackedTelLink>
           <a
             href="#cash-offer-form"

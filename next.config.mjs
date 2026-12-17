@@ -5,7 +5,7 @@ import { legacyRedirects } from './lib/legacy-redirects.mjs'
 // Content-Security-Policy in Report-Only mode. Allows what the site
 // actually loads today: self, Google Tag Manager / Analytics (only
 // active when NEXT_PUBLIC_GA_ID is set), Google Ads conversion beacons
-// (only active when NEXT_PUBLIC_GOOGLE_ADS_ID is set), Vercel Web
+// (the AW-18554343709 tag is always configured), Vercel Web
 // Analytics, Compass image CDN. Inline
 // scripts/styles permitted because GA bootstraps inline and the
 // schema JSON-LD blocks are inlined via dangerouslySetInnerHTML

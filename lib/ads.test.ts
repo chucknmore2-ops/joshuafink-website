@@ -1,7 +1,7 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
-import { gtagBootstrap, trackAdsConversion } from './ads.ts'
+import { GOOGLE_ADS_ID, gtagBootstrap, trackAdsConversion } from './ads.ts'
 
 const GA = 'G-3TQJEZ5RSY'
 const AW = 'AW-123456789'
@@ -56,29 +56,39 @@ function withEnv(vars: Record<string, string | undefined>, run: () => void): voi
   }
 }
 
-test('gtag loader is unchanged for GA4 alone and is not added twice with Ads', () => {
-  assert.equal(gtagBootstrap(undefined, undefined), null)
-  assert.equal(gtagBootstrap('', '   '), null)
-  assert.equal(gtagBootstrap('not-a-ga-id', 'AW-XXXX'), null)
-  assert.equal(gtagBootstrap("G-OK');alert(1)", "AW-1');alert(1)"), null)
+test('gtag loader stays one snippet and always configs the known Ads account', () => {
+  const injected = gtagBootstrap("G-OK');alert(1)", "AW-1');alert(1)")
+  assert.equal(injected.inline.includes('alert'), false)
+  assert.deepEqual(injected, {
+    src: `https://www.googletagmanager.com/gtag/js?id=${GOOGLE_ADS_ID}`,
+    inline: inline(GOOGLE_ADS_ID),
+  })
+
+  const blank = gtagBootstrap(undefined, undefined)
+  assert.deepEqual(blank, injected)
+  assert.deepEqual(gtagBootstrap('', '   '), blank)
+  assert.deepEqual(gtagBootstrap('not-a-ga-id', 'AW-XXXX'), blank)
 
   const gaOnly = gtagBootstrap(` ${GA} `, undefined)
   assert.deepEqual(gaOnly, {
     src: `https://www.googletagmanager.com/gtag/js?id=${GA}`,
-    inline: inline(GA),
+    inline: inline(GA, GOOGLE_ADS_ID),
   })
 
   const both = gtagBootstrap(GA, AW)
-  assert.ok(both)
   assert.equal(both.src, `https://www.googletagmanager.com/gtag/js?id=${GA}`)
-  assert.equal(both.inline, inline(GA, AW))
+  assert.equal(both.inline, inline(GA, GOOGLE_ADS_ID, AW))
   assert.equal(both.src.split('googletagmanager.com/gtag/js').length, 2)
   assert.equal(both.inline.includes('googletagmanager.com'), false)
 
+  const sameAccount = gtagBootstrap(GA, ` ${GOOGLE_ADS_ID} `)
+  assert.equal(sameAccount.inline, inline(GA, GOOGLE_ADS_ID))
+  assert.equal(sameAccount.inline.split(GOOGLE_ADS_ID).length, 2)
+
   const adsOnly = gtagBootstrap('nope', ` ${AW} `)
   assert.deepEqual(adsOnly, {
-    src: `https://www.googletagmanager.com/gtag/js?id=${AW}`,
-    inline: inline(AW),
+    src: `https://www.googletagmanager.com/gtag/js?id=${GOOGLE_ADS_ID}`,
+    inline: inline(GOOGLE_ADS_ID, AW),
   })
 })
 
@@ -127,11 +137,16 @@ test('lead forms fire the Ads conversion only after the server accepts the lead'
   }
 })
 
-test('click-to-call uses the call label and texts do not', () => {
+test('click-to-call leaves the Ads conversion to the document listener', () => {
   const src = readFileSync('components/TrackedTelLink.tsx', 'utf8')
   assert.match(src, /const eventName = href\.startsWith\('sms:'\) \? 'text_click' : 'call_click'/)
-  assert.match(src, /if \(eventName === 'call_click'\) \{\s*trackAdsConversion\(process\.env\.NEXT_PUBLIC_GOOGLE_ADS_CALL_LABEL\)/)
-  assert.equal(src.split('trackAdsConversion(').length, 2)
+  assert.equal(src.includes('trackAdsConversion('), false)
+  const layout = readFileSync('app/layout.tsx', 'utf8')
+  assert.match(layout, /<PhoneClickTracker \/>/)
+  const listener = readFileSync('components/PhoneClickTracker.tsx', 'utf8')
+  assert.match(listener, /document\.addEventListener\('click', onClick\)/)
+  assert.equal(listener.includes('.preventDefault('), false)
+  assert.equal(listener.includes('stopPropagation'), false)
 })
 
 test('nothing fires when the Google Ads env vars are unset', () => {
