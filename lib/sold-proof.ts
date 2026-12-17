@@ -6,15 +6,16 @@
  * statistics, GNAR/Redfin comps, or a complete sales history — and do not infer
  * which side of the transaction Joshua represented.
  */
+import { excludeHeldListings } from './held-listings'
 import type { Listing } from './listings'
-import { soldListings } from './sold-listings'
+import { soldListings } from './public-listings'
 import { isIndexableSoldListing } from './listing-detail'
 import { listingLocalityLine } from './listing-address'
 import { getSuburbSlugForListing } from './suburbs'
 
 /** Sold records that are complete enough to show and link on-site. */
 export function publishedSoldListings(pool: readonly Listing[] = soldListings): Listing[] {
-  return pool.filter(isIndexableSoldListing)
+  return excludeHeldListings(pool).filter(isIndexableSoldListing)
 }
 
 export function soldListingsForSuburb(

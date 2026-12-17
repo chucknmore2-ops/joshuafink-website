@@ -10,8 +10,9 @@
 // page (active or sold) wins; otherwise the slide stays first-party (/listings)
 // instead of leaking to compass.com. Sold addresses are never labelled Featured.
 
+import { addressIsHeld } from './held-listings'
 import { listingSlug, resolveListingDetailSlug } from './listing-detail'
-import { soldListings } from './sold-listings'
+import { soldListings } from './public-listings'
 
 export type HeroSlideStatus = 'Featured' | 'Coming Soon' | 'Just Listed' | 'Recently Sold'
 
@@ -117,4 +118,6 @@ const heroSlideSources: HeroSlideSource[] = [
   },
 ]
 
-export const heroSlides: HeroSlide[] = heroSlideSources.map(resolveHeroSlide)
+export const heroSlides: HeroSlide[] = heroSlideSources
+  .filter((slide) => !addressIsHeld(slide.address))
+  .map(resolveHeroSlide)

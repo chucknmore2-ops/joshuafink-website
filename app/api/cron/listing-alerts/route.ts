@@ -1,5 +1,6 @@
 import { NextResponse } from 'next/server'
-import { listings, listingsSyncedAt } from '@/lib/listings'
+import { addressIsHeld } from '@/lib/held-listings'
+import { listings, listingsSyncedAt } from '@/lib/public-listings'
 import { listingDetailPath } from '@/lib/listing-detail'
 import { sendEmail } from '@/lib/send-email'
 import {
@@ -33,6 +34,7 @@ function authorize(request: Request): NextResponse | null {
 function currentListings(): AlertListing[] {
   const out: AlertListing[] = []
   for (const listing of listings) {
+    if (addressIsHeld(listing.address)) continue
     const path = listingDetailPath(listing)
     if (!path || !(listing.price > 0)) continue
     out.push({

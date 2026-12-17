@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server'
+import { addressIsHeld } from '@/lib/held-listings'
 
 export async function POST(request: NextRequest) {
   // Require the shared CRON_SECRET so only authorized callers can post as Joshua.
@@ -26,6 +27,9 @@ export async function POST(request: NextRequest) {
   }
 
   const { text, url, title, description } = await request.json()
+  if (addressIsHeld([text, url, title, description].filter(Boolean).join(' '))) {
+    return NextResponse.json({ error: 'held listing', skipped: 'held' }, { status: 409 })
+  }
 
   const postBody: Record<string, unknown> = {
     author: authorUrn,

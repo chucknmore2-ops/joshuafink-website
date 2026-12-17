@@ -19,6 +19,7 @@ import {
   updateRemovedListingMap,
   writeRemovedListings,
 } from '../lib/removed-listing-redirects.mjs'
+import { addressIsHeld, excludeHeldListings } from '../lib/held-listings.mjs'
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
 const LISTINGS = 'lib/listings.ts'
@@ -42,16 +43,18 @@ export function recordRemovedListings() {
   }
   const currentPath = path.join(root, LISTINGS)
   const currentText = fs.readFileSync(currentPath, 'utf8')
-  const prior = listingsArrayFromSource(priorText, 'listings')
-  const current = listingsArrayFromSource(currentText, 'listings')
-  const removed = readRemovedListings()
+  // A held home is not a public URL. Dropping it from the sync must not
+  // create (or keep) a /listings/<slug> redirect that publishes the address.
+  const prior = excludeHeldListings(listingsArrayFromSource(priorText, 'listings'))
+  const current = excludeHeldListings(listingsArrayFromSource(currentText, 'listings'))
+  const removed = excludeHeldListings(readRemovedListings())
   const next = updateRemovedListingMap({
     prior,
     current,
     removed,
     closingKeys: closingKeysFromRepo(root),
     suburbSlugs: suburbSlugsFromRepo(root),
-  })
+  }).filter((entry) => !addressIsHeld(entry?.address))
 
   const beforeSlugs = new Set(removed.map((entry) => entry.slug))
   const afterSlugs = new Set(next.map((entry) => entry.slug))

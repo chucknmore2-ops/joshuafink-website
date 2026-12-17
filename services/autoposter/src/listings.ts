@@ -1,4 +1,5 @@
 import { env } from "./env.ts";
+import { holdListUrl, omitHeldListings, parseHeldNeedles } from "./held-listings.ts";
 import { log } from "./log.ts";
 import { parseListings, type Listing } from "./listings-parse.ts";
 
@@ -44,11 +45,11 @@ async function fetchText(url: string, accept?: string): Promise<string> {
   return res.text();
 }
 
-async function fetchListingsSource(): Promise<string> {
+async function fetchListingsSource(url = env.listingsUrl): Promise<string> {
   let lastErr: unknown;
   for (let attempt = 1; attempt <= ATTEMPTS; attempt++) {
     try {
-      return await fetchText(env.listingsUrl);
+      return await fetchText(url);
     } catch (err) {
       lastErr = err;
       if (attempt < ATTEMPTS) {
@@ -60,7 +61,7 @@ async function fetchListingsSource(): Promise<string> {
     }
   }
 
-  const fallback = apiFallbackUrl(env.listingsUrl);
+  const fallback = apiFallbackUrl(url);
   if (!fallback) throw lastErr;
   log.warn(
     `Raw fetch exhausted (${reasonOf(lastErr)}) — falling back to the GitHub API`
@@ -69,5 +70,19 @@ async function fetchListingsSource(): Promise<string> {
 }
 
 export async function loadListings(): Promise<Listing[]> {
-  return parseListings(await fetchListingsSource());
+  const source = await fetchListingsSource();
+  const holdUrl = holdListUrl(env.listingsUrl);
+  let holdText: string;
+  try {
+    holdText = await fetchListingsSource(holdUrl);
+  } catch (err) {
+    throw new Error(
+      `Hold list unavailable (${holdUrl}): ${reasonOf(err)}. Refusing to post listings.`,
+    );
+  }
+  const all = parseListings(source);
+  const visible = omitHeldListings(all, parseHeldNeedles(holdText));
+  const held = all.length - visible.length;
+  if (held > 0) log.info(`Skipped ${held} held listing(s)`);
+  return visible;
 }

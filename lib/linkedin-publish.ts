@@ -6,6 +6,8 @@
 // the joshuafink.com listing page (the path the weekly route already uses).
 // JPEG bytes come from the hosted /ig-photo URL, never a Compass WebP.
 
+import { addressIsHeld } from './held-listings'
+
 const LINKEDIN_UGC = 'https://api.linkedin.com/v2/ugcPosts'
 const LINKEDIN_REGISTER = 'https://api.linkedin.com/v2/assets?action=registerUpload'
 
@@ -225,6 +227,9 @@ export async function publishLinkedInListingPost(
   const authorUrn = input.authorUrn.trim()
   if (!accessToken || !authorUrn) {
     return { ok: false, error: 'LINKEDIN_ACCESS_TOKEN or LINKEDIN_AUTHOR_URN not set' }
+  }
+  if (addressIsHeld(`${input.text} ${input.title} ${input.description} ${input.articleUrl}`)) {
+    return { ok: false, error: 'held listing' }
   }
   const ready = { ...input, accessToken, authorUrn }
 

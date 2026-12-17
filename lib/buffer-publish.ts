@@ -5,6 +5,8 @@
 // from here. Buffer fetches the image URL when the queue item publishes, so
 // the URL has to stay public (www.joshuafink.com/ig-photo/…).
 
+import { addressIsHeld } from './held-listings'
+
 export const BUFFER_GRAPHQL_URL = 'https://api.buffer.com'
 
 export const BUFFER_CREATE_POST_MUTATION = `
@@ -193,6 +195,9 @@ export async function queueBufferVideoPost(
   if (!apiKey) return { ok: false, error: 'BUFFER_API_KEY not set' }
   if (!channelId) return { ok: false, error: input.missingChannelError }
   if (!input.text.trim()) return { ok: false, error: 'caption missing' }
+  if (addressIsHeld(`${input.text} ${input.videoUrl}`)) {
+    return { ok: false, error: 'held listing' }
+  }
   if (!input.videoUrl.trim()) return { ok: false, error: 'video url missing' }
 
   let res: Response
@@ -241,6 +246,9 @@ export async function queueBufferImagePost(
     }
   }
   if (!input.text.trim()) return { ok: false, error: 'caption missing' }
+  if (addressIsHeld(`${input.text} ${input.imageUrl}`)) {
+    return { ok: false, error: 'held listing' }
+  }
   if (!input.imageUrl.trim()) return { ok: false, error: 'image url missing' }
 
   let res: Response

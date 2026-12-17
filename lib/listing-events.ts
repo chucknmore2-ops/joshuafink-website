@@ -4,6 +4,7 @@
 // Just Sold is intentionally absent. The site does not know which side
 // Joshua represented, so a sale stays on the manual LinkedIn / GBP trigger.
 
+import { addressIsHeld } from './held-listings'
 import type { Listing } from './listings'
 
 export const LISTING_EVENTS_JOB = 'listing-events'
@@ -201,6 +202,7 @@ export function detectListingEvents(
   const found: Array<ListingEvent & { index: number }> = []
   const seen = new Set<string>()
   after.forEach((listing, index) => {
+    if (addressIsHeld(listing.address)) return
     const stateKey = listingStateKey(listing)
     if (!stateKey || seen.has(stateKey)) return
     seen.add(stateKey)

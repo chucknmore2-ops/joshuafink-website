@@ -10,7 +10,8 @@
 // featured listing). The link goes on the LEARN_MORE button only.
 // Never mention Parks — Joshua's brand on these posts is Compass.
 
-import { listings, type Listing } from '@/lib/listings'
+import { addressIsHeld } from '@/lib/held-listings'
+import { listings, type Listing } from '@/lib/public-listings'
 import { listingDetailPath } from '@/lib/listing-detail'
 import { parseListingPostalAddress } from '@/lib/listing-address'
 import { withUtm } from '@/lib/utm'
@@ -149,7 +150,10 @@ export function findListingByAddress(
 ): Listing | null {
   const needle = query.trim().toLowerCase()
   if (!needle) return null
-  const matches = source.filter((listing) => listing.address.toLowerCase().includes(needle))
+  if (addressIsHeld(needle)) return null
+  const matches = source.filter(
+    (listing) => !addressIsHeld(listing.address) && listing.address.toLowerCase().includes(needle),
+  )
   if (matches.length === 0) return null
   const exact = matches.find((listing) => listing.address.toLowerCase() === needle)
   if (exact) return exact
@@ -177,6 +181,7 @@ export function planJustListedPosts(source: readonly Listing[] = listings): Just
   const eligible: JustListedDraft[] = []
   const baselined: JustListedDraft[] = []
   for (const listing of source) {
+    if (addressIsHeld(listing.address)) continue
     if (!isGbpAnnounceable(listing.status)) continue
     const draft = buildJustListedDraft(listing)
     if (GBP_JUST_LISTED_BASELINE_REF_KEYS.has(draft.refKey)) baselined.push(draft)

@@ -1,7 +1,8 @@
 import { NextResponse } from 'next/server'
 import { liveBlogPosts } from '@/lib/blog'
 import { pickWeeklyPromotable } from '@/lib/promotable-listings'
-import { soldListings } from '@/lib/sold-listings'
+import { addressIsHeld } from '@/lib/held-listings'
+import { soldListings } from '@/lib/public-listings'
 import { listingSlug } from '@/lib/listing-detail'
 import { reviews, reviewStats } from '@/lib/reviews'
 import { hasPostedRef, lastSuccessfulPost, logPost } from '@/lib/admin-db'
@@ -165,9 +166,9 @@ function buildFromListing(): PostPayload | null {
 // and pairs with ?preview=1 to read the copy back without publishing.
 function buildFromSale(addressQuery: string): PostPayload | null {
   const needle = addressQuery.trim().toLowerCase()
-  if (!needle) return null
+  if (!needle || addressIsHeld(needle)) return null
   const l = soldListings.find((x) => x.address.toLowerCase().includes(needle))
-  if (!l) return null
+  if (!l || addressIsHeld(l.address)) return null
   const locality = l.city.split('|')[0].split(',')[0].trim()
   const price = `$${l.price.toLocaleString()}`
   const slug = listingSlug(l)

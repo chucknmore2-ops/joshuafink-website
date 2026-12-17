@@ -12,6 +12,7 @@ from pathlib import Path
 from datetime import datetime, timezone
 from google.oauth2.credentials import Credentials
 from google.auth.transport.requests import Request
+from held_listings import load_held_needles, text_is_held
 
 log = logging.getLogger("gbp_post")
 logging.basicConfig(level=logging.INFO, format="%(asctime)s [%(levelname)s] %(message)s")
@@ -90,6 +91,13 @@ def save_config(data: dict):
 
 def post_to_gbp(location_id: str, creds: Credentials, summary: str, call_to_action: dict = None, event: dict = None):
     """Post a Local Post to Google Business Profile."""
+    needles = load_held_needles()
+    if needles is None:
+        log.error("Hold list could not be read. Not posting.")
+        return {"skipped": "hold-list-unreadable"}
+    if text_is_held(summary, needles):
+        log.warning("Summary matches the private-exclusive hold list. Not posting.")
+        return {"skipped": "held"}
     url = POSTS_API.format(location=location_id)
     payload = {
         "languageCode": "en-US",
