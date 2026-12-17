@@ -8,6 +8,7 @@ import Navbar from '@/components/Navbar'
 import Footer from '@/components/Footer'
 import MobileCallCTA from '@/components/MobileCallCTA'
 import AttributionCapture from '@/components/AttributionCapture'
+import PhoneClickTracker from '@/components/PhoneClickTracker'
 import { siteJsonLdGraph } from '@/lib/agent-profile'
 import { gtagBootstrap } from '@/lib/ads'
 
@@ -104,13 +105,12 @@ export default function RootLayout({
   return (
     <html lang="en" className={`${inter.variable} ${playfair.variable}`}>
       <head>
-        {/* Google tag. GA4 config when NEXT_PUBLIC_GA_ID is a G- id, and
-            gtag('config', AW-…) when NEXT_PUBLIC_GOOGLE_ADS_ID is set. One
-            gtag.js loader either way. Malformed ids are dropped before
-            dangerouslySetInnerHTML. */}
+        {/* Google tag. One gtag.js loader. GA4 config when NEXT_PUBLIC_GA_ID
+            is a G- id, and gtag('config','AW-18554343709') alongside it.
+            A different valid NEXT_PUBLIC_GOOGLE_ADS_ID is configured too.
+            Malformed ids are dropped before dangerouslySetInnerHTML. */}
         {(() => {
           const tags = gtagBootstrap(process.env.NEXT_PUBLIC_GA_ID, process.env.NEXT_PUBLIC_GOOGLE_ADS_ID)
-          if (!tags) return null
           return (
             <>
               <script async src={tags.src} />
@@ -141,6 +141,7 @@ export default function RootLayout({
         </main>
         <Footer />
         <MobileCallCTA />
+        <PhoneClickTracker />
         <Suspense fallback={null}>
           <AttributionCapture />
         </Suspense>
