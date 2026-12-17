@@ -4,7 +4,8 @@
 
 import assert from 'node:assert/strict'
 import { spawnSync } from 'node:child_process'
-import { readFileSync } from 'node:fs'
+import { mkdtempSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
+import { tmpdir } from 'node:os'
 import test from 'node:test'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
@@ -24,9 +25,13 @@ import { planAutomaticListingVideos } from './listing-video.ts'
 import { listings as rawListings, type Listing } from './listings.ts'
 import { heroSlides } from './hero-slides.ts'
 import {
+  HOLD_ALL,
   addressIsHeld,
   excludeHeldListings,
+  heldListingsCandidates,
+  needlesFromHoldText,
   parseHeldNeedles,
+  readHeldListingsText,
 } from './held-listings.ts'
 import { isPromotable, pickWeeklyPromotable } from './promotable-listings.ts'
 import { listings as publicListings, soldListings as publicSold } from './public-listings.ts'
@@ -77,6 +82,53 @@ test('the hold file names 1419 Newhaven and says how to release it', () => {
   assert.equal(addressIsHeld('14190 Newhaven Drive'), false)
   assert.equal(addressIsHeld('10 Public Road'), false)
   assert.equal(addressIsHeld(''), false)
+})
+
+test('a missing hold list holds every address', () => {
+  assert.equal(needlesFromHoldText(null), HOLD_ALL)
+  assert.deepEqual(needlesFromHoldText(''), [])
+  assert.equal(readHeldListingsText(['/no/such/held-listings.txt']), null)
+  assert.equal(addressIsHeld('10 Public Road', HOLD_ALL), true)
+  assert.equal(addressIsHeld('1419 Newhaven Drive', HOLD_ALL), true)
+  assert.equal(addressIsHeld('', HOLD_ALL), true)
+  assert.deepEqual(excludeHeldListings([heldHome, home()], HOLD_ALL), [])
+})
+
+test('the serverless bundle reads the hold list from the working directory', () => {
+  assert.equal(heldListingsCandidates()[0], join(process.cwd(), 'config', 'held-listings.txt'))
+  const src = readFileSync(join(repoRoot, 'lib/held-listings.mjs'), 'utf8')
+  assert.match(src, /path\.join\(process\.cwd\(\), 'config', 'held-listings\.txt'\)/)
+  assert.match(src, /needlesFromHoldText/)
+  const config = readFileSync(join(repoRoot, 'next.config.mjs'), 'utf8')
+  assert.match(config, /outputFileTracingIncludes/)
+  assert.match(config, /\*\*\/\*/)
+  assert.match(config, /config\/held-listings\.txt/)
+
+  const dir = mkdtempSync(join(tmpdir(), 'held-cwd-'))
+  try {
+    mkdirSync(join(dir, 'config'))
+    writeFileSync(join(dir, 'config', 'held-listings.txt'), '10 Public Road\n')
+    const result = spawnSync(
+      process.execPath,
+      [
+        '--input-type=module',
+        '-e',
+        `
+          import { addressIsHeld } from ${JSON.stringify(join(repoRoot, 'lib/held-listings.mjs'))}
+          const heldPublic = addressIsHeld('10 Public Road')
+          const heldNewhaven = addressIsHeld('1419 Newhaven Drive')
+          if (!heldPublic || heldNewhaven) {
+            console.error(JSON.stringify({ heldPublic, heldNewhaven }))
+            process.exit(2)
+          }
+        `,
+      ],
+      { cwd: dir, encoding: 'utf8' },
+    )
+    assert.equal(result.status, 0, `${result.stdout}\n${result.stderr}`)
+  } finally {
+    rmSync(dir, { recursive: true, force: true })
+  }
 })
 
 test('comment lines and needles that are not a street address are ignored', () => {
