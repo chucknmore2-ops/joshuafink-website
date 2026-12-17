@@ -23,6 +23,12 @@
       "address": "316 7th Ave",
       "city": "Columbia, TN 38401 | MLS #3527081",
       "destination": "/sold"
+    },
+    {
+      "slug": "4874-sparta-pike-watertown",
+      "address": "4874 Sparta Pike",
+      "city": "Watertown, TN 37184",
+      "destination": "/listings"
     }
   ]
 }

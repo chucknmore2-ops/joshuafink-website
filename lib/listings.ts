@@ -1,4 +1,4 @@
-// AUTO-GENERATED — Last synced: 2026-12-07T21:32:27.495Z
+// AUTO-GENERATED — Last synced: 2026-12-17T14:57:40.981Z
 // Source: https://www.compass.com/agents/joshua-fink/
 // Do not edit manually — run: node scripts/fetch-images.mjs
 
@@ -32,7 +32,7 @@ export interface Listing {
 
 // Mirrors the header timestamp so server components can compute sync staleness
 // without parsing comments. Updated by scripts/fetch-images.mjs each sync.
-export const listingsSyncedAt = "2026-12-07T21:32:27.495Z";
+export const listingsSyncedAt = "2026-12-17T14:57:40.981Z";
 
 export const listings: Listing[] = [
   {
@@ -161,47 +161,6 @@ export const listings: Listing[] = [
       "https://www.compass.com/m/9e17222e0244498cf563e8260d1ac47a4840db405c22d562677d2bd5ace14e8a/2048x1536.webp",
     ],
     firstSeen: "2026-12-03T09:56:59.651Z",
-    lastVerified: listingsSyncedAt,
-  },
-  {
-    address: "4874 Sparta Pike",
-    city: "Watertown, TN 37184",
-    price: 314500,
-    beds: 3,
-    baths: 1,
-    sqft: 1248,
-    status: "Active Under Contract",
-    compassUrl: "https://www.compass.com/homedetails/4874-Sparta-Pike-Watertown-TN-37184/TMU6R_pid/",
-    imageUrl: "https://www.compass.com/m/9271db1e1cbdb146eb498cd63a192c09a438f39c3b9627023b0cbda6f044a677/2048x1536.webp",
-    photoUrls: [
-      "https://www.compass.com/m/9271db1e1cbdb146eb498cd63a192c09a438f39c3b9627023b0cbda6f044a677/2048x1536.webp",
-      "https://www.compass.com/m/a8e4b685ce65c4a5378c69c15f06f261bb00c6ab62c8fc4920fdaa165b4d899c/2048x1536.webp",
-      "https://www.compass.com/m/adcd70894176b18d55a4fece7454bce66648160a6f33bbba326ef4a66ffb43d7/2048x1536.webp",
-      "https://www.compass.com/m/3358ea07e531f42187cdf29772bf421513e492dd501961e1b29f8420a2f86af1/2048x1536.webp",
-      "https://www.compass.com/m/f3e43962bc6518daa46f28f2bc171eb86c51c30e417a1404062026e8cefc1879/2048x1536.webp",
-      "https://www.compass.com/m/3843a5ddb5422481b11180e46ddf22b9e46985667557999d0b297b519d4e7ef2/2048x1536.webp",
-      "https://www.compass.com/m/4069875769e3f50d807af90a4b4db6023c21bbded26ea267b01f3dcad6ad7779/2048x1536.webp",
-      "https://www.compass.com/m/0ec455a93486f12bb5f99eac457ff875370d3f43adc9728f57cb00cfaed5c561/2048x1536.webp",
-      "https://www.compass.com/m/e429c1ae5d9f68b61d045559caa8c5dbd01f02abc778cece50976f3eb52aceb4/2048x1536.webp",
-      "https://www.compass.com/m/0b3a74787ddcfc5156a0558e312d0afaad31f663060af4db7b34e3ca0fb503e1/2048x1536.webp",
-      "https://www.compass.com/m/6a3313076971c74c8b968cb15b32df5fba653bc1df6c7444286a48da9eb1c54d/2048x1536.webp",
-      "https://www.compass.com/m/59654c05e24c32bd46d825080cf5eb31dc5c97f8e1a1090ad90cb95e4d91a1b2/2048x1536.webp",
-      "https://www.compass.com/m/657a64ed12eaf3062aea5b7c97d9c7be33e295c0b98bb8735d52606f0434a127/2048x1536.webp",
-      "https://www.compass.com/m/cee5c0ac1d4ee67e049de0c8e2a5879e233e78f382d8fae1048b50fc303b24b2/2048x1536.webp",
-      "https://www.compass.com/m/ea0ee63282539a2255b8f4441a144b4b1c550ab1d3a2e80eca5f9290ecdba8f9/2048x1536.webp",
-      "https://www.compass.com/m/86840aedf975aa1e46fe69566280bcf19af38c57fa50f591d35706c17182c062/2048x1536.webp",
-      "https://www.compass.com/m/7ff0bd97e3340bb047cbb0875c1a6b8be5f89e971107887638ead8892d0e00f0/2048x1536.webp",
-      "https://www.compass.com/m/8ba3628a0e1517887b2e925104874769bec17f0d86f11cd9f2aba26016a5a1d1/2048x1536.webp",
-      "https://www.compass.com/m/4b52b0c639f2a2314fceaf327b15bd14abca3d7db647dc77214142ec031de96a/2048x1536.webp",
-      "https://www.compass.com/m/160e4ce18dfaf43d2c23d40a1fba181cb5c39775839045d72d623d340b92f0df/2048x1536.webp",
-      "https://www.compass.com/m/a814d891784aabb2a371331add475a3ee4913bfd491a49a2027596efc8e4c50b/2048x1536.webp",
-      "https://www.compass.com/m/862ead31cf641d746a68e7aa669acbe48010d63a3005afbc67a9b63db43e6866/2048x1536.webp",
-      "https://www.compass.com/m/3aedc9a764478723b1ba2b90a29d7d5b1b1d11b58936cf136ac1481a04b31100/2048x1536.webp",
-      "https://www.compass.com/m/431350a18c423399c85db91a33041f4b78b84160b8e345f630272a1de404ba0d/2048x1536.webp",
-      "https://www.compass.com/m/c0d18fc117a2f8a92c511403cbe512baeface3f48d45ff089519682b6455a400/2048x1536.webp",
-      "https://www.compass.com/m/b4f7eb327d63ebd526d2367e7b5bd1c1a1b78ddd2f969409628de106e87a5b5c/2048x1536.webp",
-    ],
-    firstSeen: "2026-06-24T10:55:44.000Z",
     lastVerified: listingsSyncedAt,
   }
 ];
