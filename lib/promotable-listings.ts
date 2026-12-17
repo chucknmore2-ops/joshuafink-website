@@ -18,7 +18,8 @@
 //
 // Keeping the rule in one module means both channels stay honest together.
 
-import { listings, type Listing } from './listings.ts'
+import { addressIsHeld } from './held-listings.ts'
+import { listings, type Listing } from './public-listings.ts'
 
 // Allow-list, not a deny-list, and matched exactly. Compass status strings
 // drift ("Active Under Contract", "Pending", "Coming Soon"), and the failure
@@ -29,6 +30,8 @@ const PROMOTABLE_STATUSES = new Set(['active'])
 
 /** Is this listing both complete enough to post and genuinely available? */
 export function isPromotable(l: Listing): boolean {
+  // Private exclusives stay off Instagram and LinkedIn even when status is Active.
+  if (addressIsHeld(l.address)) return false
   return Boolean(
     l.imageUrl &&
       l.price &&

@@ -26,6 +26,7 @@ import {
   normalizeCompassUrl,
   renderActiveListingsFile,
 } from './listings-file.mjs';
+import { excludeHeldListings } from '../lib/held-listings.mjs';
 import {
   galleryFromMedia,
   galleryFromHtml,
@@ -235,18 +236,33 @@ async function main() {
     process.exit(decision.exitCode);
   }
 
+  // Drop private exclusives before the file is written so they never reach
+  // the site, the sitemap, or a poster that reads lib/listings.ts.
+  const publishable = excludeHeldListings(listings);
+  const held = listings.filter((listing) => !publishable.includes(listing));
+  if (held.length > 0) {
+    console.log(`[fetch-images] Holding ${held.length} listing(s) off the site (config/held-listings.txt):`);
+    for (const listing of held) {
+      console.log(`  • ${listing.address}`);
+    }
+  }
+  if (publishable.length === 0) {
+    console.error('[fetch-images] No publishable listings after the hold list. Leaving lib/listings.ts unchanged.');
+    process.exit(1);
+  }
+
   const timestamp = new Date().toISOString();
-  for (const l of listings) {
+  for (const l of publishable) {
     const prior = priorByUrl.get(normalizeCompassUrl(l.compassUrl));
     l.firstSeen = firstSeenForListing(prior, timestamp);
     const contentUpdated = contentUpdatedForListing(prior, l, timestamp);
     if (contentUpdated) l.contentUpdated = contentUpdated;
     else delete l.contentUpdated;
   }
-  const tsContent = renderActiveListingsFile(listings, timestamp, COMPASS_URL);
+  const tsContent = renderActiveListingsFile(publishable, timestamp, COMPASS_URL);
 
   fs.writeFileSync(LISTINGS_FILE, tsContent, 'utf8');
-  console.log(`\n[fetch-images] ✅ Written ${listings.length} listings with photos to lib/listings.ts`);
+  console.log(`\n[fetch-images] ✅ Written ${publishable.length} listings with photos to lib/listings.ts`);
 }
 
 main().catch(err => {

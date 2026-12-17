@@ -1,0 +1,22 @@
+# Compass Private Exclusives, and any other home that must not be marketed
+# until Joshua says it is public.
+#
+# Matching is case-insensitive. A line matches when the listing address
+# contains it, so the street number and street name are enough:
+# "1419 Newhaven" matches "1419 Newhaven Dr", "1419 Newhaven Drive",
+# and a hyphenated slug such as "1419-newhaven-drive".
+# Blank lines and lines starting with # are ignored. A needle must contain
+# a digit and be at least 5 characters, so a note cannot hide every listing.
+#
+# While a line is here, the daily Compass sync does not write that home into
+# lib/listings.ts or lib/sold-listings.ts and does not publish a
+# removed-listing URL for it. The public site (listings, sitemap, structured
+# data, market pages) and every automated post (Facebook, Instagram, Buffer,
+# LinkedIn, Google Business Profile, listing-alert email, listing video)
+# skip it even if it is still sitting in a generated file.
+#
+# To release a listing once Joshua says it is public: delete its line and
+# merge that change to main. The next Compass sync writes the home into
+# lib/listings.ts, and the posters treat it as a normal new listing.
+
+1419 Newhaven

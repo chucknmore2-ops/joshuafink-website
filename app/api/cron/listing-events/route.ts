@@ -1,5 +1,5 @@
 import { NextResponse } from 'next/server'
-import { listings, listingsSyncedAt } from '@/lib/listings'
+import { listings, listingsSyncedAt } from '@/lib/public-listings'
 import {
   logPost,
   postedEventChannels,

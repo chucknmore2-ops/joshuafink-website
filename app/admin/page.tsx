@@ -7,7 +7,7 @@ import {
 } from "@/lib/admin-db";
 import { upcomingSchedule } from "@/lib/admin-schedule";
 import { geoScoreTrend, type GeoTrendPoint } from "@/lib/geo-db";
-import { listings } from "@/lib/listings";
+import { listings } from "@/lib/public-listings";
 import RecentActivity from "./components/RecentActivity";
 import ListingsTable from "./components/ListingsTable";
 import ScheduleCard from "./components/ScheduleCard";

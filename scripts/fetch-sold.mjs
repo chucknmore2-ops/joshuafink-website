@@ -14,6 +14,7 @@ import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
 import { loadExistingListingsMap, salvagePriorListing } from './listings-file.mjs';
+import { excludeHeldListings } from '../lib/held-listings.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const SOLD_FILE = path.join(__dirname, '..', 'lib', 'sold-listings.ts');
@@ -195,11 +196,15 @@ async function main() {
     }
     byProperty.set(key, l);
   }
-  const uniqueListings = [...byProperty.values()];
+  const uniqueListings = excludeHeldListings([...byProperty.values()]);
+  const heldCount = byProperty.size - uniqueListings.length;
+  if (heldCount > 0) {
+    console.log(`[fetch-sold] Holding ${heldCount} sold listing(s) off the site (config/held-listings.txt).`);
+  }
 
   if (uniqueListings.length === 0) {
-    console.log('[fetch-sold] No sold listings found.');
-    process.exit(0);
+    console.log('[fetch-sold] No publishable sold listings after the hold list. Leaving lib/sold-listings.ts unchanged.');
+    process.exit(heldCount > 0 ? 1 : 0);
   }
 
   // Generate TypeScript

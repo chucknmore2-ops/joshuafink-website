@@ -15,8 +15,7 @@
  * Callers must use resolveListingDetailSlug() for hrefs — never assume the
  * address slug is the page slug.
  */
-import { listings, type Listing } from './listings'
-import { soldListings } from './sold-listings'
+import { listings, soldListings, type Listing } from './public-listings'
 import tourVideoFile from './listing-tour-videos.json'
 
 export type ListingRef = Pick<Listing, 'address' | 'city'> &

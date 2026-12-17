@@ -12,8 +12,8 @@ import { copyFile, mkdir, readFile, writeFile } from 'node:fs/promises'
 import { existsSync } from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { listings, type Listing } from '../lib/listings'
-import { soldListings } from '../lib/sold-listings'
+import { addressIsHeld } from '../lib/held-listings'
+import { listings, soldListings, type Listing } from '../lib/public-listings'
 import { isJpegBuffer } from '../lib/compass-photo'
 import { sanitizeTourVideoId, tourVideosFromRecord } from '../lib/listing-detail'
 import { findListingByAddress } from '../app/api/cron/gbp-post/just-listed'
@@ -491,6 +491,10 @@ async function publishListing(
 
 async function main(): Promise<void> {
   const cli = parseCli(process.argv.slice(2))
+  if (cli.address && addressIsHeld(cli.address)) {
+    await summary(`${cli.address} is on the private-exclusive hold list. Not rendering or posting.`)
+    return
+  }
   if (cli.sample) {
     if (!cli.address) throw new Error('--sample requires --address')
     const listing = findAddress(cli.address)

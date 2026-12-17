@@ -16,7 +16,7 @@ import TrustBadges from '@/components/TrustBadges'
 import ReviewStrip from '@/components/ReviewStrip'
 import TrackedTelLink from '@/components/TrackedTelLink'
 import ListingCard from '@/components/ListingCard'
-import { listings } from '@/lib/listings'
+import { listings } from '@/lib/public-listings'
 import { isAvailable } from '@/app/listings/page'
 
 const FRANKLIN_FAMILY_POST = '/blog/best-franklin-neighborhoods-for-families-2026'
