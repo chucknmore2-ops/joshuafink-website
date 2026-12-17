@@ -31,6 +31,15 @@ const csp = [
 ].join('; ')
 
 const nextConfig = {
+  // lib/held-listings.mjs reads config/held-listings.txt at runtime from
+  // process.cwd(). Next 14.2 only honors this key under experimental.
+  // **/* matches every dynamic and ISR route. Fully static pages are
+  // rendered at build time, when the file is in the project tree.
+  experimental: {
+    outputFileTracingIncludes: {
+      '**/*': ['./config/held-listings.txt'],
+    },
+  },
   async redirects() {
     // 308s for measured 404s (missing -tn slugs, delisted listings, legacy WP).
     return legacyRedirects()
