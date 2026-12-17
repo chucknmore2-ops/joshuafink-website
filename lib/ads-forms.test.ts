@@ -395,7 +395,7 @@ test('a SellForm validation error does not fire generate_lead or a conversion', 
   await unmount(sell)
 })
 
-test('a tel: click fires call_click and, only when the call label is set, a separate conversion', async () => {
+test('a tel: click on TrackedTelLink fires call_click and not a second Ads conversion', async () => {
   process.env.NEXT_PUBLIC_GOOGLE_ADS_ID = ADS_ID
   process.env.NEXT_PUBLIC_GOOGLE_ADS_CALL_LABEL = CALL_LABEL
   process.env.NEXT_PUBLIC_GOOGLE_ADS_LEAD_LABEL = LEAD_LABEL
@@ -409,16 +409,16 @@ test('a tel: click fires call_click and, only when the call label is set, a sepa
   })
   assert.deepEqual(
     calls.map((call) => call[1]),
-    ['call_click', 'conversion'],
+    ['call_click'],
   )
   assert.deepEqual(calls[0], [
     'event',
     'call_click',
     { event_category: 'engagement', event_label: 'nav-call' },
   ])
-  assertConversion(calls, CALL_LABEL)
-  assert.equal(JSON.stringify(calls[1]).includes('6155512727'), false)
+  assert.equal(JSON.stringify(calls).includes(CALL_LABEL), false)
   assert.equal(JSON.stringify(calls).includes(LEAD_LABEL), false)
+  assert.equal(JSON.stringify(calls).includes('6155512727'), false)
   await unmount(root)
 })
 

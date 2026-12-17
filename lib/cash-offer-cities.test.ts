@@ -837,7 +837,7 @@ test('the 12 cash-offer search snippets use verified local proof and stay inside
   assert.match(page, /Traditional listing/)
   assert.match(page, /citywide median on market/)
   assert.match(page, /not an out-of-state wholesaler/)
-  assert.match(page, /href="tel:6155512727"/)
+  assert.match(page, /href=\{CASH_OFFER_PHONE\.href\}/)
   assert.match(page, /href="#cash-offer-form"/)
   assert.match(page, /citywideStatsCitation\(suburb\)/)
   assert.match(page, /alternates: \{ canonical: url \}/)

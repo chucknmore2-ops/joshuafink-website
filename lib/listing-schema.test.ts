@@ -4,11 +4,55 @@
 
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
-import { listings } from './listings.ts'
+import { listings, type Listing } from './listings.ts'
 import { soldListings } from './sold-listings.ts'
 import { buildListingItemList, buildListingSchema } from './listing-schema.ts'
 import { listingCanonicalUrl, listingDetailPath } from './listing-detail.ts'
 import { parseListingPostalAddress } from './listing-address.ts'
+
+// Compass does not always have every status. Fixtures keep the schema
+// contract covered when the live pull has no home in that state.
+function fixtureListing(status: string, price: number): Listing {
+  return {
+    address: '1 Schema Fixture Ln',
+    city: 'Nashville, TN 37211',
+    price,
+    beds: 3,
+    baths: 2,
+    sqft: 1500,
+    status,
+    compassUrl: 'https://www.compass.com/homedetails/1-Schema-Fixture-Ln-Nashville-TN-37211/FIXTURE_pid/',
+  }
+}
+
+// Expected ItemAvailability. Independent of availabilityFor() so a drift
+// in the schema builder fails this file.
+function expectedAvailability(status: string): string {
+  const s = status.toLowerCase()
+  if (s.includes('sold') || s.includes('closed')) return 'https://schema.org/SoldOut'
+  if (s.includes('coming soon') || s.includes('under contract')) return 'https://schema.org/PreOrder'
+  return 'https://schema.org/InStock'
+}
+
+function assertRealEstateOffer(listing: Listing, availability: string) {
+  const url = listingCanonicalUrl(listing)
+  const schema = buildListingSchema(listing, url)
+  const offer = schema.offers as {
+    '@type': string
+    price: number
+    priceCurrency: string
+    url: string
+    availability: string
+  }
+  assert.equal(schema['@type'], 'RealEstateListing')
+  assert.equal(schema.url, url)
+  assert.equal(schema.availability, availability)
+  assert.equal(offer['@type'], 'Offer')
+  assert.equal(offer.price, listing.price)
+  assert.equal(offer.priceCurrency, 'USD')
+  assert.equal(offer.url, url)
+  assert.equal(offer.availability, availability)
+}
 
 test('sold detail schema uses SoldOut and the on-site canonical URL', () => {
   const sold = soldListings[0]
@@ -27,36 +71,34 @@ test('sold detail schema uses SoldOut and the on-site canonical URL', () => {
 })
 
 test('active detail schema stays InStock (or PreOrder) and is not SoldOut', () => {
-  const active = listings.find((l) => l.status === 'Active')
-  assert.ok(active)
-  const url = listingCanonicalUrl(active)
-  const schema = buildListingSchema(active, url)
-  assert.notEqual(schema.availability, 'https://schema.org/SoldOut')
-  assert.equal(schema.url, url)
+  const samples = [fixtureListing('Active', 425000), ...listings.filter((l) => l.status === 'Active')]
+  for (const active of samples) {
+    const url = listingCanonicalUrl(active)
+    const schema = buildListingSchema(active, url)
+    assert.equal(schema.availability, 'https://schema.org/InStock')
+    assert.notEqual(schema.availability, 'https://schema.org/SoldOut')
+    assert.equal(schema.url, url)
+  }
 })
 
 test('RealEstateListing Offer uses the synced list price', () => {
-  const active = listings.find((l) => l.status === 'Active')
-  const underContract = listings.find((l) => /under contract/i.test(l.status))
-  assert.ok(active)
-  assert.ok(underContract)
-  const activeSchema = buildListingSchema(active, listingCanonicalUrl(active))
-  const offer = activeSchema.offers as { '@type': string; price: number; priceCurrency: string; url: string }
-  assert.equal(activeSchema['@type'], 'RealEstateListing')
-  assert.equal(offer['@type'], 'Offer')
-  assert.equal(offer.price, active.price)
-  assert.equal(offer.priceCurrency, 'USD')
-  assert.equal(offer.url, listingCanonicalUrl(active))
-  const pending = buildListingSchema(underContract, listingCanonicalUrl(underContract))
-  assert.equal(pending.availability, 'https://schema.org/PreOrder')
-  assert.equal((pending.offers as { price: number }).price, underContract.price)
+  for (const listing of listings) {
+    assertRealEstateOffer(listing, expectedAvailability(listing.status))
+  }
+
+  // Always, even when Compass has no pending home.
+  assertRealEstateOffer(fixtureListing('Active', 425000), 'https://schema.org/InStock')
+  assertRealEstateOffer(fixtureListing('Active Under Contract', 271000), 'https://schema.org/PreOrder')
+  assertRealEstateOffer(fixtureListing('Coming Soon', 260000), 'https://schema.org/PreOrder')
+
+  const pending = listings.find((l) => /under contract/i.test(l.status))
+  if (pending) assertRealEstateOffer(pending, 'https://schema.org/PreOrder')
 })
 
 test('gallery photos are the schema image and stay capped', () => {
-  const active = listings.find((l) => l.status === 'Active')
-  assert.ok(active)
+  const listing = fixtureListing('Active', 425000)
   const photoUrls = Array.from({ length: 35 }, (_, i) => `https://www.compass.com/m/${i}/2048x1536.webp`)
-  const schema = buildListingSchema({ ...active, photoUrls }, listingCanonicalUrl(active))
+  const schema = buildListingSchema({ ...listing, photoUrls }, listingCanonicalUrl(listing))
   assert.equal(Array.isArray(schema.image), true)
   assert.equal((schema.image as string[]).length, 30)
 })

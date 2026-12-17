@@ -41,7 +41,7 @@ test('cash-offer proof block reuses on-site credentials and offer timing', () =>
   assert.match(PAGE, /TREC #351484/)
   assert.match(PAGE, /Compass Real Estate/)
   assert.match(PAGE, /Office: Compass, \{OFFICE_ADDRESS\}/)
-  assert.match(PAGE, /615-551-2727/)
+  assert.match(PAGE, /CASH_OFFER_PHONE\.display/)
   assert.match(PAGE, /licensed since 2008/)
   assert.match(PAGE, /40\+ homes a year in Middle Tennessee/)
   assert.match(PAGE, /with Compass, licensed since 2008, with 40\+ homes a year in Middle Tennessee/)

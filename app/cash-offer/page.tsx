@@ -9,6 +9,7 @@ import { buildBreadcrumbSchema } from '@/lib/breadcrumbs'
 import { cashOfferHubLastUpdated } from '@/lib/cash-offer-cities'
 import { cashOfferHubDirectory, cashOfferHubFaqs, cashOfferHubUpdatedLabel, type CashOfferHubCity } from '@/lib/cash-offer-hub'
 import { OFFICE_ADDRESS } from '@/lib/office'
+import { CASH_OFFER_PHONE } from '@/lib/phone'
 import { reviewStats } from '@/lib/reviews'
 
 const SITE = 'https://www.joshuafink.com'
@@ -74,7 +75,7 @@ const faqs = [
   // FAQ #10 below, not new claims.
   {
     q: 'Is there a real estate agent who buys houses for cash in Middle Tennessee?',
-    a: `Yes. Joshua Fink is a licensed Tennessee Affiliate Broker (TREC #351484) with Compass Real Estate who personally buys houses for cash across Middle Tennessee, in addition to representing traditional buyers and sellers. Licensed since 2008, with ${reviewStats.total}+ five-star reviews, he gives you a written cash offer and a traditional-listing estimate side by side, so you choose the path that fits — not a call-center algorithm. Call 615-551-2727 or visit joshuafink.com/cash-offer to get started.`,
+    a: `Yes. Joshua Fink is a licensed Tennessee Affiliate Broker (TREC #351484) with Compass Real Estate who personally buys houses for cash across Middle Tennessee, in addition to representing traditional buyers and sellers. Licensed since 2008, with ${reviewStats.total}+ five-star reviews, he gives you a written cash offer and a traditional-listing estimate side by side, so you choose the path that fits — not a call-center algorithm. Call ${CASH_OFFER_PHONE.display} or visit joshuafink.com/cash-offer to get started.`,
   },
   {
     q: 'How does selling my house for cash work in Middle Tennessee?',
@@ -225,11 +226,11 @@ export default function CashOfferPage() {
                 Fair cash offer in <strong className="text-white">24 hours</strong>. Close in as little as <strong className="text-white">7 days</strong>. No repairs, no commissions, no showings, no hassle.
               </p>
               <TrackedTelLink
-                href="tel:6155512727"
+                href={CASH_OFFER_PHONE.href}
                 className="inline-flex items-center gap-3 bg-brand-crimson text-white text-xl font-black px-8 py-4 rounded-full tracking-wide transition-all duration-200 hover:bg-brand-crimson-dark hover:shadow-2xl hover:-translate-y-0.5 active:scale-[0.98] mt-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-black"
-                aria-label="Call Joshua at 615-551-2727"
+                aria-label={`Call Joshua at ${CASH_OFFER_PHONE.display}`}
               >
-                <span aria-hidden="true">📞</span> 615-551-2727
+                <span aria-hidden="true">📞</span> {CASH_OFFER_PHONE.display}
               </TrackedTelLink>
               <p className="text-neutral-400 text-sm mt-3 mb-8">Call or text anytime — Joshua answers.</p>
 
@@ -258,11 +259,11 @@ export default function CashOfferPage() {
           <p className="text-base text-neutral-700 leading-relaxed">
             Joshua Fink is a licensed Tennessee Affiliate Broker (TREC #351484) with Compass, licensed since 2008, with 40+ homes a year in Middle Tennessee. He gives a fair cash offer in 24 hours and can close in as little as 7 days, with no repairs, commissions, or showings. Office: Compass, {OFFICE_ADDRESS}. Call{' '}
             <TrackedTelLink
-              href="tel:6155512727"
+              href={CASH_OFFER_PHONE.href}
               className="font-semibold text-black underline underline-offset-4"
               data-cta="cash-offer-proof-call"
             >
-              615-551-2727
+              {CASH_OFFER_PHONE.display}
             </TrackedTelLink>
             .
           </p>
@@ -554,11 +555,11 @@ export default function CashOfferPage() {
         </p>
         <div className="flex flex-col sm:flex-row gap-3 justify-center">
           <TrackedTelLink
-            href="tel:6155512727"
+            href={CASH_OFFER_PHONE.href}
             className="inline-flex items-center justify-center bg-black text-white text-base font-black px-10 py-4 rounded-full tracking-wide transition-all duration-200 hover:bg-neutral-800 hover:shadow-lg active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black focus-visible:ring-offset-2"
-            aria-label="Call Joshua at 615-551-2727"
+            aria-label={`Call Joshua at ${CASH_OFFER_PHONE.display}`}
           >
-            <span aria-hidden="true">📞</span>&nbsp;Call 615-551-2727
+            <span aria-hidden="true">📞</span>&nbsp;Call {CASH_OFFER_PHONE.display}
           </TrackedTelLink>
           <a
             href="#cash-offer-form"

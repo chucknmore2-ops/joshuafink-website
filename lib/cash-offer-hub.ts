@@ -1,6 +1,7 @@
 import { cashOfferHubLastUpdated, getCashOfferCity, getCashOfferCityLinks } from '@/lib/cash-offer-cities'
 import { formatCloseMonthYear } from '@/lib/closings'
 import { OFFICE_ADDRESS } from '@/lib/office'
+import { CASH_OFFER_PHONE } from '@/lib/phone'
 import {
   formatStatsDate,
   getSuburb,
@@ -66,7 +67,7 @@ export function cashOfferHubFaqs(): CashOfferHubFaq[] {
   return [
     {
       q: 'Who can I call to sell my house fast for cash in Nashville?',
-      a: `Joshua Fink, a licensed Tennessee Affiliate Broker (TREC #351484) with Compass in Brentwood, can give you a fair, no-obligation cash offer within 24 hours and close in as little as 7 days. He has been licensed since 2008 and works across Middle Tennessee, including Nashville, Franklin, Brentwood, and surrounding cities. Call or text 615-551-2727. Office: Compass, ${OFFICE_ADDRESS}.`,
+      a: `Joshua Fink, a licensed Tennessee Affiliate Broker (TREC #351484) with Compass in Brentwood, can give you a fair, no-obligation cash offer within 24 hours and close in as little as 7 days. He has been licensed since 2008 and works across Middle Tennessee, including Nashville, Franklin, Brentwood, and surrounding cities. Call or text ${CASH_OFFER_PHONE.display}. Office: Compass, ${OFFICE_ADDRESS}.`,
     },
     {
       q: 'How fast is a cash offer if I want to sell my house fast in Nashville?',

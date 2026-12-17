@@ -1,5 +1,6 @@
 import { ImageResponse } from 'next/og'
 import { getCashOfferCity } from '@/lib/cash-offer-cities'
+import { CASH_OFFER_PHONE } from '@/lib/phone'
 
 export const runtime = 'edge'
 export const contentType = 'image/png'
@@ -61,7 +62,7 @@ export default async function Image({ params }: { params: { city: string } }) {
             </div>
           </div>
           <div style={{ fontSize: 22, fontWeight: 800, letterSpacing: '0.15em', color: '#fff', border: '2px solid #C41E3A', background: 'rgba(196,30,58,0.15)', padding: '10px 22px', borderRadius: 999 }}>
-            📞 615-551-2727
+            📞 {CASH_OFFER_PHONE.display}
           </div>
         </div>
       </div>

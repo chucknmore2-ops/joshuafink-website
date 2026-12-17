@@ -12,6 +12,7 @@
  * (lib/send-email.ts) plus a hosted one-click unsubscribe.
  */
 
+import { addressIsHeld } from '@/lib/held-listings'
 import { OFFICE_ADDRESS, OFFICE_LOCALITY, OFFICE_POSTAL_CODE, OFFICE_REGION, OFFICE_STREET } from '@/lib/office'
 
 export const ALERT_SITE = 'https://www.joshuafink.com'
@@ -154,6 +155,7 @@ export function detectListingEvents(
   const prev = new Map(previous.map((row) => [normalizeListingUrl(row.compassUrl), row]))
   const events: AlertEvent[] = []
   for (const listing of current) {
+    if (addressIsHeld(listing.address)) continue
     if (!(listing.price > 0) || !listing.compassUrl) continue
     const key = normalizeListingUrl(listing.compassUrl)
     const before = prev.get(key)

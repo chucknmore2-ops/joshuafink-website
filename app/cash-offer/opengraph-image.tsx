@@ -1,4 +1,5 @@
 import { ImageResponse } from 'next/og'
+import { CASH_OFFER_PHONE } from '@/lib/phone'
 
 export const runtime = 'edge'
 export const contentType = 'image/png'
@@ -143,7 +144,7 @@ export default async function Image() {
               borderRadius: 999,
             }}
           >
-            📞 615-551-2727
+            📞 {CASH_OFFER_PHONE.display}
           </div>
         </div>
       </div>

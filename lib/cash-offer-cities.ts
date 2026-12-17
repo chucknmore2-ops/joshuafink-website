@@ -5,6 +5,7 @@ import {
   suburbStatsAsOf,
 } from './suburbs'
 import { latestSnapshot, marketUpdateSlug, monthLabel } from './market-snapshot'
+import { rewriteCashOfferProse } from './phone'
 
 /**
  * Per-city cash-offer landing content for /cash-offer/[city].
@@ -1199,7 +1200,10 @@ export function getCashOfferCity(slug: string): CashOfferCity | undefined {
   const content = cityContent[slug]
   const suburb = getSuburb(slug)
   if (!content || !suburb) return undefined
-  return {
+  // Prose in this file still says 615-551-2727. rewriteCashOfferProse swaps
+  // that for CASH_OFFER_PHONE when the cash-offer line is different, and
+  // returns this object unchanged while the two numbers match.
+  return rewriteCashOfferProse({
     ...content,
     name: suburb.name,
     displayName: suburb.displayName,
@@ -1209,7 +1213,7 @@ export function getCashOfferCity(slug: string): CashOfferCity | undefined {
     schemaZip: suburb.schemaZip,
     medianPrice: suburb.medianPrice,
     medianPriceNum: suburb.medianPriceNum,
-  }
+  })
 }
 
 export function getAllCashOfferCitySlugs(): string[] {

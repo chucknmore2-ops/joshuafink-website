@@ -11,8 +11,8 @@ import { spawn } from 'node:child_process'
 import { mkdir, readFile, unlink, writeFile } from 'node:fs/promises'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { listings, type Listing } from '../lib/listings'
-import { soldListings } from '../lib/sold-listings'
+import { addressIsHeld } from '../lib/held-listings'
+import { listings, soldListings, type Listing } from '../lib/public-listings'
 import { findListingByAddress } from '../app/api/cron/gbp-post/just-listed'
 import {
   fetchBufferPost,
@@ -230,6 +230,10 @@ async function main(): Promise<void> {
   const videoUrl = required('VIDEO_URL')
   const expectedSha = assertSha256Hex(required('VIDEO_SHA256'))
   const address = required('ADDRESS')
+  if (addressIsHeld(address)) {
+    await summary(`${address} is on the private-exclusive hold list. Not posting.`)
+    return
+  }
   const replaceYoutubeId = optional('REPLACE_YOUTUBE_ID')
   const replaceBufferId = optional('REPLACE_BUFFER_ID')
   assertPublicHttpsUrl(videoUrl)

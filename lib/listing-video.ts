@@ -5,6 +5,7 @@
 // without that regeneration wiping the rules. tour video ids live in
 // lib/listing-tour-videos.json for the same reason.
 
+import { addressIsHeld } from './held-listings'
 import type { Listing } from './listings'
 import { listingDetailPath, listingSlug } from './listing-detail'
 import { parseListingPostalAddress } from './listing-address'
@@ -75,7 +76,10 @@ export function isListingVideoStatus(status: string): boolean {
 
 export function planAutomaticListingVideos(source: readonly Listing[]): Listing[] {
   return source.filter(
-    (listing) => isListingVideoStatus(listing.status) && !isListingVideoSeeded(listing.address),
+    (listing) =>
+      !addressIsHeld(listing.address) &&
+      isListingVideoStatus(listing.status) &&
+      !isListingVideoSeeded(listing.address),
   )
 }
 

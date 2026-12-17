@@ -6,7 +6,7 @@ import CinematicHero from '@/components/CinematicHero'
 import SuburbLeadForm from '@/components/SuburbLeadForm'
 import TrackedTelLink from '@/components/TrackedTelLink'
 import { heroSlides } from '@/lib/hero-slides'
-import { listings as featuredListings } from '@/lib/listings'
+import { listings as featuredListings } from '@/lib/public-listings'
 import { buildListingItemList } from '@/lib/listing-schema'
 import { isAvailable } from '@/app/listings/page'
 

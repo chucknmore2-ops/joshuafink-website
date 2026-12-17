@@ -1,6 +1,6 @@
 import { NextResponse } from 'next/server'
-import { listings } from '@/lib/listings'
-import { soldListings } from '@/lib/sold-listings'
+import { addressIsHeld, excludeHeldListings } from '@/lib/held-listings'
+import { listings, soldListings } from '@/lib/public-listings'
 import { liveBlogPosts } from '@/lib/blog'
 import { reviews } from '@/lib/reviews'
 import { gbpJustListedAnnounced, hasPostedRef, logPost } from '@/lib/admin-db'
@@ -115,7 +115,8 @@ interface PreparedPost {
 // ── Content builders ──────────────────────────────────────────────────
 
 function buildListingPost(): PreparedPost {
-  const l = listings.find((x) => x.price && x.beds && x.baths) || listings[0]
+  const pool = excludeHeldListings(listings)
+  const l = pool.find((x) => x.price && x.beds && x.baths) || pool[0]
   if (!l) return buildTipPost()
   const cityShort = l.city.split('|')[0].trim()
   const price = `$${l.price.toLocaleString()}`
@@ -155,9 +156,9 @@ function preparedFromJustListed(draft: JustListedDraft | null): PreparedPost | n
 // buildFromSale() in app/api/cron/linkedin-post/route.ts.
 function buildSoldPost(addressQuery: string): PreparedPost | null {
   const needle = addressQuery.trim().toLowerCase()
-  if (!needle) return null
+  if (!needle || addressIsHeld(needle)) return null
   const l = soldListings.find((x) => x.address.toLowerCase().includes(needle))
-  if (!l) return null
+  if (!l || addressIsHeld(l.address)) return null
   // Sold `city` values sometimes lead with a lot number ("Lot 54, Brentwood, TN
   // 37027"), so take the segment before the state rather than the first one.
   const parts = l.city.split('|')[0].split(',').map((s) => s.trim())
@@ -598,6 +599,15 @@ async function sendGbpPost(opts: {
   extra?: Record<string, unknown>
 }): Promise<NextResponse> {
   const { post, jobName, week, locationId } = opts
+  const ctaUrl = post.cta && 'url' in post.cta ? post.cta.url : ''
+  if (addressIsHeld(`${post.summary} ${ctaUrl}`)) {
+    console.warn('[gbp-post] skipped held listing')
+    return NextResponse.json({
+      posted: false,
+      skipped: 'held',
+      at: new Date().toISOString(),
+    })
+  }
   const validation = validateGbpLocalPost(post)
   if (!validation.ok) {
     console.error('[gbp-post] preflight failed', validation.reason, safeGbpPayloadSummary(post))

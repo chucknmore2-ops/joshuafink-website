@@ -1,7 +1,7 @@
 import { NextResponse } from 'next/server'
 import { blogPosts } from '@/lib/blog'
 import { getAllSuburbSlugs } from '@/lib/suburbs'
-import { listings } from '@/lib/listings'
+import { listings } from '@/lib/public-listings'
 import { reviews } from '@/lib/reviews'
 
 export const dynamic = 'force-dynamic'
