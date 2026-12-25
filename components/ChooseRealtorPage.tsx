@@ -252,6 +252,15 @@ export default function ChooseRealtorPage({ page }: { page: ChooseRealtorPageMod
               {' '}
               {page.otherGuide.body}
             </p>
+            {(page.relatedGuides ?? []).map((guide) => (
+              <p key={guide.href} className="text-sm text-neutral-700 leading-relaxed mt-3">
+                <Link href={guide.href} className="font-semibold text-black underline underline-offset-4">
+                  {guide.title}
+                </Link>
+                {' '}
+                {guide.body}
+              </p>
+            ))}
           </div>
         </section>
 

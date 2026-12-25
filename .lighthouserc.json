@@ -9,7 +9,8 @@
         "http://localhost:3000/sell/franklin-tn",
         "http://localhost:3000/buy/franklin-tn",
         "http://localhost:3000/best-realtor-franklin-tn",
-        "http://localhost:3000/best-realtor-brentwood-tn"
+        "http://localhost:3000/best-realtor-brentwood-tn",
+        "http://localhost:3000/best-realtor-nashville-tn"
       ],
       "numberOfRuns": 1,
       "settings": {

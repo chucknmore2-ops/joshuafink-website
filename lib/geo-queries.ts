@@ -30,7 +30,7 @@ export interface GeoQuery {
   targetPath: string;
 }
 
-// 16 high-intent prompts spanning agent-discovery, seller/cash-offer, buyer,
+// 17 high-intent prompts spanning agent-discovery, seller/cash-offer, buyer,
 // neighborhood, school, market-value, and relocation intents.
 // targetPath values are real, live routes — verified against lib/suburbs.ts,
 // lib/schools.ts, and the app/ router. Previously several pointed at
@@ -40,6 +40,7 @@ export interface GeoQuery {
 export const GEO_QUERIES: GeoQuery[] = [
   { id: 'agent-franklin', prompt: 'Who is the best real estate agent in Franklin, TN?', targetPath: '/best-realtor-franklin-tn' },
   { id: 'agent-brentwood', prompt: 'Who is a top realtor in Brentwood, Tennessee?', targetPath: '/best-realtor-brentwood-tn' },
+  { id: 'agent-nashville', prompt: 'Who is the best real estate agent in Nashville, TN?', targetPath: '/best-realtor-nashville-tn' },
   { id: 'sell-spring-hill', prompt: 'Best real estate agent for selling a home in Spring Hill, TN', targetPath: '/sell/spring-hill-tn' },
   { id: 'sell-fast-nashville', prompt: 'How do I sell my house fast in Nashville, TN?', targetPath: '/cash-offer/nashville-tn' },
   { id: 'sell-home-fast-nashville', prompt: 'How do I sell my home fast in Nashville, TN?', targetPath: '/cash-offer/nashville-tn' },

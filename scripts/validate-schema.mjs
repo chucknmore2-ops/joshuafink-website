@@ -39,6 +39,7 @@ const URLS = [
   '/neighborhoods',
   '/best-realtor-franklin-tn',
   '/best-realtor-brentwood-tn',
+  '/best-realtor-nashville-tn',
 ]
 
 // Minimum required fields per @type. Keyed by @type; value is required keys.
