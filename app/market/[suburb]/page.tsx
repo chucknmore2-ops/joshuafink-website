@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { marketLean } from '@/lib/market-lean'
+import { marketCitySearchDescription, marketCitySearchTitle } from '@/lib/market-seo'
 import { getSuburb, getAllSuburbSlugs, marketStatsLastUpdated, marketStatsSource, suburbs, yoyColor, yoyMovement, yoyValue, formatStatsDate } from '@/lib/suburbs'
 import { cashOfferPath } from '@/lib/cash-offer-cities'
 import SuburbLeadForm from '@/components/SuburbLeadForm'
@@ -30,8 +31,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!s) return {}
 
   return {
-    title: `${s.displayName} Real Estate Market Report 2026 — Median ${s.medianPrice}`,
-    description: `${s.displayName} housing market 2026: median sale price ${s.medianPrice}, ${s.avgDaysOnMarket} median days on market, ${s.yoyChange} YoY change. Should you buy or sell now? Honest analysis from Joshua Fink at Compass.`,
+    title: { absolute: marketCitySearchTitle(s) },
+    description: marketCitySearchDescription(s),
     alternates: { canonical: `${SITE}/market/${slug}` },
     keywords: [
       `${s.name} housing market 2026`,

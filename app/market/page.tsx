@@ -2,11 +2,11 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import { suburbs, yoyColor } from '@/lib/suburbs'
 import { marketHubFaqs } from '@/lib/market-hub'
+import { MARKET_HUB_SEARCH_DESCRIPTION, MARKET_HUB_SEARCH_TITLE } from '@/lib/market-seo'
 
 export const metadata: Metadata = {
-  title: 'Middle Tennessee Real Estate Market Reports — 2026',
-  description:
-    'Current real estate market reports for Franklin, Brentwood, Spring Hill, Nolensville, Nashville and every Middle Tennessee suburb. Median price, days on market, year-over-year change — updated for 2026.',
+  title: { absolute: MARKET_HUB_SEARCH_TITLE },
+  description: MARKET_HUB_SEARCH_DESCRIPTION,
   alternates: { canonical: 'https://www.joshuafink.com/market' },
 }
 
