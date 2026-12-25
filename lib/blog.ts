@@ -8,6 +8,7 @@ import {
   type MarketSnapshot,
 } from '@/lib/market-snapshot'
 import { brentwoodNeighborhoodSalesMarkdown } from '@/lib/brentwood-neighborhood-sales'
+import { franklinClosedSalesMarkdown } from '@/lib/franklin-closed-sales'
 
 const BLOG_DATE = /^([A-Za-z]+)\s+(\d{1,2}),\s*(\d{4})$/
 const BLOG_MONTHS: Record<string, number> = {
@@ -4835,16 +4836,37 @@ If you're a buyer working toward an inspection in Middle Tennessee, I'm happy to
     slug: "cool-springs-vs-downtown-franklin",
     title: "Cool Springs vs Downtown Franklin: Which Side of Franklin Should You Live On?",
     date: "May 5, 2026",
-    dateModified: "May 5, 2026",
+    dateModified: "December 25, 2026",
     excerpt:
-      "Franklin isn't one neighborhood — it's at least two distinct experiences. Downtown Franklin's historic charm and walkability vs Cool Springs' corporate-corridor amenities and accessibility. Here's the honest read on which fits which buyer.",
+      "Downtown Franklin's walkable historic core vs Cool Springs' I-65 corridor, plus the Franklin streets in Joshua Fink's closed Tennessee sales.",
+    seoTitle: "Cool Springs vs Downtown Franklin, TN: Where to Live",
+    seoDescription:
+      "Cool Springs vs Downtown Franklin, TN: walkability, commute, housing, and recent Franklin streets. Joshua Fink, Compass, licensed since 2008. 615-551-2727.",
     category: "Neighborhoods",
+    faq: [
+      {
+        q: "What is the difference between Cool Springs and downtown Franklin?",
+        a: "Downtown Franklin is the historic Public Square, Main Street, and Five Points: older housing, smaller lots, and a walkable daily routine. Cool Springs is the I-65 corridor around the Galleria and the office parks: newer layouts, attached housing near the commercial core, and a car-oriented routine built around work and retail. Both are Franklin. They are different products.",
+      },
+      {
+        q: "Is Cool Springs walkable the way downtown Franklin is?",
+        a: "No. Living within a few blocks of Main Street, you can walk to dinner, coffee, and events on the square. Cool Springs has sidewalks and amenities, and the corridor is designed around driving between most destinations. If walking to dinner several nights a week is the point of the move, downtown Franklin is the closer fit.",
+      },
+      {
+        q: "Which Franklin streets has Joshua Fink closed?",
+        a: "The Tennessee closing file on this site lists Joshua Fink's Franklin closings by street and city only. Those streets are in the Recent Franklin sales section of this post, and on the Recent Closings page. The file does not label a closing as Cool Springs or downtown Franklin.",
+      },
+      {
+        q: "How should I choose a Franklin realtor for this decision?",
+        a: "Ask for a Franklin listing record, days on market against Franklin's own median, recent reviews, an active Tennessee license, and the brokerage named on that license. Joshua Fink is an Affiliate Broker with Compass Real Estate, TREC #351484, licensed since 2008. Call or text 615-551-2727.",
+      },
+    ],
     content: `
 Most buyers searching "homes in Franklin, TN" don't realize that Franklin is really two different cities tied together by a single name and zip code. **Downtown Franklin** — anchored by the historic Public Square, Main Street, and the Five Points district — is one of the most character-rich small downtowns in the South. **Cool Springs** — built around the I-65 corridor, the Cool Springs Galleria, and the corporate campus footprint — is a thriving employment and commercial center that happens to have residential neighborhoods attached.
 
 Choosing between them is one of the most important decisions for buyers moving to Franklin, and there's no universal right answer. Here's an honest read on the trade-offs and which side fits which kind of buyer.
 
-For broader market context on Franklin overall, see the [Franklin market report](/market/franklin-tn) or the [Franklin buyer guide](/buy/franklin-tn).
+Joshua Fink is an Affiliate Broker with Compass Real Estate, licensed since 2008. The Franklin streets in his closed Tennessee sales are listed below, street and city only. For broader market context on Franklin overall, see the [Franklin market report](/market/franklin-tn), the [Franklin buyer guide](/buy/franklin-tn), the [Franklin seller page](/sell/franklin-tn), or [how to choose a Franklin realtor](/best-realtor-franklin-tn).
 
 ## What "Downtown Franklin" Actually Is
 
@@ -4866,7 +4888,7 @@ Cool Springs straddles the I-65 corridor on the north side of Franklin and inclu
 
 The Cool Springs commercial footprint is genuinely impressive — major corporate campuses for Mars Petcare, Nissan North America, Comdata, Verizon Business, Healthstream, and dozens of others. Restaurants, retail, healthcare, and entertainment are dense and easily accessible.
 
-The residential side of Cool Springs spans newer family subdivisions including parts of [The Highlands at Ladd Park](/neighborhoods/highlands-at-ladd-park-franklin-tn), as well as established communities like [Fieldstone Farms](/neighborhoods/fieldstone-farms-franklin-tn) and other 1990s-2000s subdivisions that sit immediately south or east of the commercial core.
+The residential side of Cool Springs spans newer family subdivisions including parts of [The Highlands at Ladd Park](/neighborhoods/highlands-at-ladd-park-franklin-tn), as well as established communities like [Fieldstone Farms](/neighborhoods/fieldstone-farms-franklin-tn) and other 1990s-2000s subdivisions that sit immediately south or east of the commercial core. The corridor guide is [Cool Springs](/neighborhoods/cool-springs-franklin-tn).
 
 Pricing in Cool Springs runs roughly:
 
@@ -4948,6 +4970,8 @@ For relocating families with children, **Cool Springs and the surrounding modern
 For empty-nesters downsizing, professional couples, and lifestyle-driven buyers, **downtown Franklin wins more often** — the lifestyle premium is worth the trade-offs at this life stage.
 
 For Franklin natives or long-term Williamson County residents, **the choice often reflects personal taste** more than objective analysis.
+
+${franklinClosedSalesMarkdown()}
 
 ## The Bottom Line
 
