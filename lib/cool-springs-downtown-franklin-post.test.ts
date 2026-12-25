@@ -49,9 +49,9 @@ test('the Cool Springs vs downtown Franklin search title is absolute and 60 char
   assert.ok(post)
   assert.equal(post.title, H1)
   assert.equal(post.date, 'May 5, 2026')
-  assert.equal(post.dateModified, 'December 25, 2026')
+  assert.equal(post.dateModified, 'December 24, 2026')
   assert.equal(blogDateToIso(post.date), '2026-05-05')
-  assert.equal(blogDateToIso(post.dateModified), '2026-12-25')
+  assert.equal(blogDateToIso(post.dateModified), '2026-12-24')
   assert.equal(post.seoTitle, SEO_TITLE)
   assert.equal(post.seoDescription, SEO_DESCRIPTION)
   assert.ok(SEO_TITLE.length <= 60, `title is ${SEO_TITLE.length}`)
@@ -87,7 +87,7 @@ test('the Cool Springs vs downtown Franklin search title is absolute and 60 char
 
   const listed = getSiteUrlCatalog().find((entry) => entry.path === `/blog/${SLUG}`)
   assert.ok(listed)
-  assert.equal(listed.lastModified?.toISOString(), '2026-12-25T12:00:00.000Z')
+  assert.equal(listed.lastModified?.toISOString(), '2026-12-24T12:00:00.000Z')
 })
 
 test('Recent Franklin sales are the Tennessee closings, street and city only, with no prices or house numbers', () => {

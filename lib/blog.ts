@@ -4836,7 +4836,7 @@ If you're a buyer working toward an inspection in Middle Tennessee, I'm happy to
     slug: "cool-springs-vs-downtown-franklin",
     title: "Cool Springs vs Downtown Franklin: Which Side of Franklin Should You Live On?",
     date: "May 5, 2026",
-    dateModified: "December 25, 2026",
+    dateModified: "December 24, 2026",
     excerpt:
       "Downtown Franklin's walkable historic core vs Cool Springs' I-65 corridor, plus the Franklin streets in Joshua Fink's closed Tennessee sales.",
     seoTitle: "Cool Springs vs Downtown Franklin, TN: Where to Live",
