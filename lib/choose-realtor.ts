@@ -1,5 +1,5 @@
 import type { Metadata } from 'next'
-import { formatCloseMonthYear } from '@/lib/closings'
+import { closings, formatCloseMonthYear } from '@/lib/closings'
 import {
   formatMedianDays,
   medianDaysOnMarket,
@@ -8,6 +8,7 @@ import {
 import { franklinBuyerSideNote, franklinSellerListings, franklinSellerListingsItemList } from '@/lib/franklin-seller-listings'
 import { franklinRedfinMedianDays, franklinSnapshotDomNote } from '@/lib/franklin-seller-page-sales'
 import { brentwoodSellerListings, brentwoodSellerListingsItemList } from '@/lib/brentwood-seller-listings'
+import { davidsonSellerListings, davidsonSellerListingsItemList } from '@/lib/davidson-seller-listings'
 import { OFFICE_ADDRESS } from '@/lib/office'
 import { reviewStats } from '@/lib/reviews'
 import {
@@ -20,14 +21,16 @@ import {
 } from '@/lib/suburbs'
 
 /**
- * How-to-choose pages for Franklin and Brentwood.
- * The two bodies are written separately. Shared helpers only format
+ * How-to-choose pages for Franklin, Brentwood, and Nashville.
+ * The bodies are written separately. Shared helpers only format
  * catalog counts, Redfin citations, and license facts.
  */
 
 export const FRANKLIN_CHOOSE_PATH = '/best-realtor-franklin-tn'
 export const BRENTWOOD_CHOOSE_PATH = '/best-realtor-brentwood-tn'
+export const NASHVILLE_CHOOSE_PATH = '/best-realtor-nashville-tn'
 export const CHOOSE_REALTOR_UPDATED = '2026-12-14'
+export const NASHVILLE_CHOOSE_UPDATED = '2026-12-25'
 
 const SITE = 'https://www.joshuafink.com'
 const PHONE_DISPLAY = '615-551-2727'
@@ -69,7 +72,7 @@ export type PageLink = {
 }
 
 export type ChooseRealtorPageModel = {
-  id: 'franklin' | 'brentwood'
+  id: 'franklin' | 'brentwood' | 'nashville'
   path: string
   cityName: string
   metadata: Metadata
@@ -101,6 +104,7 @@ export type ChooseRealtorPageModel = {
   fit: readonly string[]
   neighborhoods: readonly PageLink[]
   otherGuide: PageLink
+  relatedGuides?: readonly PageLink[]
   pathsHeading: string
   pathsIntro: string
   paths: readonly PageLink[]
@@ -211,7 +215,7 @@ function breadcrumbSchema(path: string, name: string) {
   }
 }
 
-function webPageSchema(path: string, title: string, description: string) {
+function webPageSchema(path: string, title: string, description: string, updated = CHOOSE_REALTOR_UPDATED) {
   return {
     '@context': 'https://schema.org',
     '@type': 'WebPage',
@@ -219,7 +223,7 @@ function webPageSchema(path: string, title: string, description: string) {
     url: `${SITE}${path}`,
     name: title,
     description,
-    dateModified: CHOOSE_REALTOR_UPDATED,
+    dateModified: updated,
     inLanguage: 'en-US',
     speakable: {
       '@type': 'SpeakableSpecification',
@@ -391,6 +395,13 @@ export function franklinChooseRealtorPage(): ChooseRealtorPageModel {
       title: 'How to choose a realtor in Brentwood, TN',
       body: 'Brentwood is a different price level and a different Census story.',
     },
+    relatedGuides: [
+      {
+        href: NASHVILLE_CHOOSE_PATH,
+        title: 'How to choose a realtor in Nashville, TN',
+        body: 'Nashville is Davidson County, and its listing record is a different set.',
+      },
+    ],
     pathsHeading: 'Franklin next steps',
     pathsIntro: 'The valuation, the buyer guide, and a cash offer are three different requests. Pick the one that matches the house.',
     paths: [
@@ -571,6 +582,13 @@ export function brentwoodChooseRealtorPage(): ChooseRealtorPageModel {
       title: 'How to choose a realtor in Franklin, TN',
       body: 'Franklin is a larger city, and its median is not Brentwood\'s.',
     },
+    relatedGuides: [
+      {
+        href: NASHVILLE_CHOOSE_PATH,
+        title: 'How to choose a realtor in Nashville, TN',
+        body: 'Nashville is Davidson County, and its listing record is a different set.',
+      },
+    ],
     pathsHeading: 'Brentwood next steps',
     pathsIntro: 'A valuation, a buyer search, and a cash offer are different jobs. The city is the same. The paperwork is not.',
     paths: [
@@ -606,8 +624,223 @@ export function brentwoodChooseRealtorPage(): ChooseRealtorPageModel {
   }
 }
 
+function nashvilleStreet(address: string): string {
+  return address.replace(/^\d+\s+/, '').replace(/\s+#\S+$/, '').trim()
+}
+
+function nashvilleBuyerNote(
+  rows: readonly { address: string; city: string; side: string; closeDate: string }[] = closings,
+): string {
+  const buyer = rows
+    .filter((row) => row.city === 'Nashville' && row.side === 'Represented buyer')
+    .sort((a, b) => b.closeDate.localeCompare(a.closeDate) || a.address.localeCompare(b.address))
+  if (buyer.length === 0) throw new Error('no buyer-side Nashville closings')
+  const streets = buyer.map((row) => nashvilleStreet(row.address))
+  const list =
+    streets.length === 1
+      ? streets[0]
+      : `${streets.slice(0, -1).join(', ')} and ${streets[streets.length - 1]}`
+  const closingWord = buyer.length === 1 ? 'closing' : 'closings'
+  const stayWord = buyer.length === 1 ? 'That closing is' : 'Those closings are'
+  return `The Tennessee closing file also has ${buyer.length} Nashville ${closingWord} where Joshua Fink represented the buyer (${list}). ${stayWord} not in this count or this median.`
+}
+
+function nashvilleRepeatNote(rows: readonly CountySellerListing[]): string {
+  const counts = new Map<string, number>()
+  for (const row of rows) counts.set(row.street, (counts.get(row.street) ?? 0) + 1)
+  const repeated = Array.from(counts.entries())
+    .filter(([, n]) => n > 1)
+    .map(([street]) => street)
+    .sort()
+  if (repeated.join('|') !== 'Kimberly Dr|Leslie Ave|Neelys Bend Rd|Ray Ave') {
+    throw new Error(`Nashville repeat streets changed: ${repeated.join(', ') || '(none)'}`)
+  }
+  return 'Kimberly Dr, Leslie Ave, Neelys Bend Rd, and Ray Ave each closed twice. Both closings on each street stay in the count and in the median. The table shows street and city only.'
+}
+
+export function nashvilleChooseRealtorPage(): ChooseRealtorPageModel {
+  const suburb = suburbOrThrow('nashville-tn')
+  requireSnippet(suburb.description, '715,884', 'Nashville description')
+  requireSnippet(suburb.description, '745,904', 'Nashville description')
+  requireSnippet(suburb.description, '4.2%', 'Nashville description')
+  requireSnippet(suburb.description, 'East Nashville', 'Nashville description')
+  requireSnippet(suburb.description, '12 South', 'Nashville description')
+  requireSnippet(suburb.description, 'Germantown', 'Nashville description')
+  requireSnippet(suburb.description, 'Gulch', 'Nashville description')
+  const growing = suburb.faqs.find((faq) => faq.q === 'Is Nashville still growing?')
+  if (!growing) throw new Error('Nashville growing FAQ missing')
+  requireSnippet(growing.a, 'Davidson County', 'Nashville growing FAQ')
+
+  const proof = proofFrom(davidsonSellerListings)
+  const redfin = redfinSource(suburb)
+  const asOf = formatStatsDate(suburbStatsAsOf(suburb))
+  const title = 'How to Choose the Best Nashville, TN Realtor | Joshua Fink'
+  const description = `How to choose a Nashville, TN realtor from listings, days on market, reviews, license. ${proof.count} Nashville listings since ${proof.sinceYear}, median ${proof.medianLabel} days. Call ${PHONE_DISPLAY}.`
+  const path = NASHVILLE_CHOOSE_PATH
+  const repeatNote = nashvilleRepeatNote(davidsonSellerListings)
+  const buyerNote = nashvilleBuyerNote()
+  const newestStreets = proof.table.slice(0, 6).map((row) => row.street)
+  const newestList = `${newestStreets.slice(0, -1).join(', ')}, and ${newestStreets[newestStreets.length - 1]}`
+  const faqs = [
+    {
+      q: 'How do I choose the best realtor in Nashville, TN?',
+      a: `Ask for Nashville listings with days on market, then set that median next to Nashville's own figure. After that, check recent reviews, the Tennessee license, and the brokerage. Joshua Fink's Nashville seller catalog on this site is ${proof.count} traditional listings since ${proof.sinceYear}, median ${proof.medianLabel} days on market. Redfin's Nashville median is ${suburb.avgDaysOnMarket} days as of ${asOf}. He is a Compass Affiliate Broker, TREC #351484, licensed since 2008. Zillow lists ${reviewStats.total} team reviews and 18 years of experience. Interview him with those same checks.`,
+    },
+    {
+      q: 'What should I ask a Nashville agent before I hire one?',
+      a: `Ask which Nashville streets they have listed and the days on market on each. Ask whether the price comes from your street or from the citywide median of ${suburb.medianPrice}. Ask them to confirm Metro Nashville Public Schools zoning, plus any magnet, optional, or charter deadlines, for the exact address. East Nashville, 12 South, Germantown, and the Gulch do not trade as one product. Then ask for the license number and the brokerage.`,
+    },
+    {
+      q: 'How long does it take to sell a house in Nashville, TN?',
+      a: `Redfin's median days on market for Nashville is ${suburb.avgDaysOnMarket} days as of ${asOf}. The citywide median sale price is ${suburb.medianPrice}, ${yoyMovement(suburb.yoyChange)} from a year earlier. Joshua Fink's ${proof.count} Nashville listings since ${proof.sinceYear} have a median of ${proof.medianLabel} days on market. Those are different sets. A house priced from a Gulch condo or a 12 South bungalow can miss both numbers.`,
+    },
+    {
+      q: 'What is Joshua Fink\'s Nashville listing record?',
+      a: `The Nashville seller catalog on this site is ${proof.count} traditional listings since ${proof.sinceYear}. Median days on market is ${proof.medianLabel}. The newest streets in that catalog are ${newestList}. The public record is street and city only. ${repeatNote} ${buyerNote} Call ${PHONE_DISPLAY} for a valuation of a specific Nashville address.`,
+    },
+    {
+      q: 'Where does Joshua Fink work in Nashville?',
+      a: `His Compass office is ${OFFICE_ADDRESS}, in Brentwood. Nashville is the Davidson County market he works, including East Nashville (historic bungalows east of the Cumberland), 12 South (the walkable 12th Avenue South strip), Germantown (the historic district north of downtown), and Green Hills (the Hillsboro Pike neighborhood around the Mall at Green Hills). This site's Nashville guide lists the commute as ${suburb.commuteNote}. Ask how he covers the neighborhood you are buying or selling, and set that answer next to the Nashville streets on this page.`,
+    },
+    {
+      q: 'How do I get a Nashville home valuation?',
+      a: `Use the form on this page or open the Nashville sell page for a free valuation and net sheet. If a listing timeline does not fit, the Nashville cash-offer page is the request for a direct offer. Buyers start with the Nashville buyer guide. Call or text ${PHONE_DISPLAY}.`,
+    },
+  ]
+
+  if (faqs.length < 5 || faqs.length > 6) throw new Error('Nashville FAQ count')
+  if (description.length < 145 || description.length > 155) {
+    throw new Error(`Nashville meta description length ${description.length}`)
+  }
+  if (title.length < 55 || title.length > 60) {
+    throw new Error(`Nashville title length ${title.length}`)
+  }
+
+  return {
+    id: 'nashville',
+    path,
+    cityName: 'Nashville',
+    metadata: metadataFor(path, title, description, [
+      'best realtor in Nashville TN',
+      'how to choose a realtor in Nashville TN',
+      'Nashville TN real estate agent',
+      'Joshua Fink Nashville',
+      'Compass Real Estate Nashville TN',
+    ]),
+    breadcrumb: 'Choose a Nashville realtor',
+    eyebrow: 'Nashville, TN · Davidson County',
+    h1: 'How to choose the best realtor in Nashville, TN',
+    dek: 'Nashville is a large Davidson County city with several different housing products. Hire from a Nashville listing record, not from a Middle Tennessee slogan.',
+    updatedLabel: formatStatsDate(NASHVILLE_CHOOSE_UPDATED),
+    answer: [
+      `To choose a realtor in Nashville, TN, compare five things: a Nashville listing record, days on market against the Nashville median, recent reviews, an active Tennessee license, and the brokerage on that license.`,
+      `Joshua Fink is an Affiliate Broker with Compass, TREC #351484, licensed since 2008. Zillow lists ${reviewStats.total} team reviews and 18 years of experience for Joshua Fink Group. He sells 40+ homes a year in Middle Tennessee. In Nashville, this site's seller catalog shows ${proof.count} traditional listings since ${proof.sinceYear}, with a median of ${proof.medianLabel} days on market. Redfin's Nashville median is ${suburb.avgDaysOnMarket} days as of ${asOf}. Set those figures beside any other agent you interview.`,
+    ],
+    credentialIntro: 'The Nashville interview is about streets and neighborhoods. These are the facts to put on the table for Joshua Fink before you talk about a price.',
+    credentials: credentialFacts(),
+    checklistHeading: 'Questions to ask a Nashville agent',
+    checklistIntro: 'Use these in the first meeting. A useful answer names a street, a neighborhood, or a school document. A speech about Middle Tennessee does not.',
+    checklist: [
+      {
+        question: 'Which Nashville streets have you listed, and what was the days on market on each?',
+        why: `The seller catalog on this site is ${proof.count} Nashville listings since ${proof.sinceYear}. Ask anyone you interview for their own list, in the same shape: street, city, and days on market.`,
+      },
+      {
+        question: 'Are you pricing my street, or Nashville\'s median?',
+        why: `Redfin's Nashville median sale price is ${suburb.medianPrice} as of ${asOf}. East Nashville, 12 South, Germantown, and the Gulch do not trade as one product. The pricing meeting should name recent sales on your street.`,
+      },
+      {
+        question: 'What Metro Nashville school assignment is this address in?',
+        why: 'Nashville uses Metro Nashville Public Schools, with zoned schools plus magnet, optional, and charter choices. Confirm the zone and any application deadlines for the exact address before you write a price or an offer.',
+      },
+      {
+        question: 'How will you market a Gulch condo differently from an East Nashville bungalow?',
+        why: 'The Gulch is condo and high-rise product with building-specific dues and rental rules. East Nashville is historic bungalows and infill east of the Cumberland, often without an HOA. The buyer list, the photos, and the documents are different jobs.',
+      },
+      {
+        question: 'What does your Tennessee license say, and who is the broker?',
+        why: `Joshua Fink's license is TREC #351484 and the brokerage is Compass, at ${OFFICE_ADDRESS}. Ask the same two facts of every agent you meet.`,
+      },
+    ],
+    marketHeading: 'Nashville market snapshot',
+    marketIntro: `Nashville is still adding residents, and the housing stock runs from Gulch condos to East Nashville bungalows. Davidson County's April 1, 2020 Census count was 715,884. The U.S. Census Bureau estimates 745,904 residents as of July 1, 2025, a 4.2% increase from the April 1, 2020 estimates base (U.S. Census Bureau QuickFacts; Population Estimates, Vintage 2025). The figures below are citywide. They are the backdrop for an interview, not the value of one house.`,
+    marketStats: [
+      { label: 'Median sale price', value: suburb.medianPrice, source: redfin },
+      { label: 'Price per square foot', value: `$${suburb.pricePerSqft.toFixed(2)}`, source: redfin },
+      { label: 'Sale price versus a year earlier', value: yoyMovement(suburb.yoyChange), source: redfin },
+      { label: 'Median days on market', value: `${suburb.avgDaysOnMarket} days`, source: redfin },
+    ],
+    marketNote: `${redfin}. These are Redfin's Nashville citywide medians, including ${suburb.avgDaysOnMarket} days on market. The listing median further down is Joshua Fink's Nashville catalog, which is a different set.`,
+    marketHref: '/market/nashville-tn',
+    redfinHref: REDFIN_DOWNLOADS,
+    proofHeading: 'Nashville listings in this site\'s seller catalog',
+    proofIntro: `Joshua Fink's Nashville seller catalog is ${proof.count} traditional listings since ${proof.sinceYear}. The median for these closings is ${proof.medianLabel} days on market, compared with Redfin's Nashville median of ${suburb.avgDaysOnMarket} days as of ${asOf}. These were listings he sold. Street and city only.`,
+    proofNote: `${repeatNote} ${buyerNote}`,
+    proofRows: proof.table,
+    proofCount: proof.count,
+    proofMedianLabel: proof.medianLabel,
+    proofSinceYear: proof.sinceYear,
+    fitHeading: 'Where Joshua Fink fits if Nashville is the search',
+    fit: [
+      `He sells 40+ homes a year across Middle Tennessee. That pace is the regional record. The Nashville record on this page is the ${proof.count} listings since ${proof.sinceYear}, median ${proof.medianLabel} days on market. Use the smaller number when the house is in Nashville.`,
+      `The office is Compass at ${OFFICE_ADDRESS}. Nashville work runs through East Nashville, 12 South, Germantown, and Green Hills, which are linked below. Bring the checklist above to the call. The Nashville streets in the table are the proof he can put next to anyone else's list.`,
+      `Franklin and Brentwood are different interviews: Williamson County medians, different Census stories, and an office that sits in Brentwood. Those guides are separate for that reason.`,
+    ],
+    neighborhoods: [
+      { href: '/neighborhoods/east-nashville-tn', title: 'East Nashville', body: 'Historic bungalows and infill east of the Cumberland, around Five Points.' },
+      { href: '/neighborhoods/12-south-nashville-tn', title: '12 South', body: 'Walkable 12th Avenue South strip of bungalows, boutiques, and infill.' },
+      { href: '/neighborhoods/germantown-nashville-tn', title: 'Germantown', body: 'Historic district north of downtown, with Victorians, townhomes, and condos.' },
+      { href: '/neighborhoods/green-hills-nashville-tn', title: 'Green Hills', body: 'Established Hillsboro Pike neighborhood around the Mall at Green Hills.' },
+    ],
+    otherGuide: {
+      href: FRANKLIN_CHOOSE_PATH,
+      title: 'How to choose a realtor in Franklin, TN',
+      body: 'Franklin is Williamson County, and its median is not Nashville\'s.',
+    },
+    relatedGuides: [
+      {
+        href: BRENTWOOD_CHOOSE_PATH,
+        title: 'How to choose a realtor in Brentwood, TN',
+        body: 'Brentwood is a higher median, and the office sits inside that city.',
+      },
+    ],
+    pathsHeading: 'Nashville next steps',
+    pathsIntro: 'The valuation, the buyer guide, and a cash offer are three different requests. Pick the one that matches the house.',
+    paths: [
+      {
+        href: '/sell/nashville-tn',
+        title: 'Sell a Nashville house',
+        body: 'Free valuation and a net sheet, priced from comps rather than the citywide median alone.',
+      },
+      {
+        href: '/buy/nashville-tn',
+        title: 'Buy in Nashville',
+        body: 'Neighborhoods, school assignment, and what the citywide median leaves out about a specific street.',
+      },
+      {
+        href: '/cash-offer/nashville-tn',
+        title: 'Nashville cash offer',
+        body: 'A direct offer when a listing timeline, showings, or repairs do not fit.',
+      },
+    ],
+    faqs,
+    formHeading: 'Ask for a Nashville valuation',
+    formButton: 'Request a Nashville valuation',
+    addressPlaceholder: 'Street, Nashville, TN',
+    jsonLd: [
+      webPageSchema(path, title, description, NASHVILLE_CHOOSE_UPDATED),
+      faqSchema(faqs),
+      breadcrumbSchema(path, 'Choose a Nashville realtor'),
+      davidsonSellerListingsItemList(newestFirst(davidsonSellerListings), {
+        includePrice: false,
+        name: 'Nashville listings Joshua Fink sold',
+      }),
+    ],
+  }
+}
+
 export function chooseRealtorPages(): readonly ChooseRealtorPageModel[] {
-  return [franklinChooseRealtorPage(), brentwoodChooseRealtorPage()]
+  return [franklinChooseRealtorPage(), brentwoodChooseRealtorPage(), nashvilleChooseRealtorPage()]
 }
 
 /** Visible prose, for tests that lock the two pages apart. */
@@ -624,6 +857,9 @@ export function chooseRealtorProse(page: ChooseRealtorPageModel): string {
     page.pathsIntro,
     ...page.paths.flatMap((link) => [link.title, link.body]),
     ...page.neighborhoods.flatMap((link) => [link.title, link.body]),
+    page.otherGuide.title,
+    page.otherGuide.body,
+    ...(page.relatedGuides ?? []).flatMap((link) => [link.title, link.body]),
     ...page.faqs.flatMap((faq) => [faq.q, faq.a]),
   ].join('\n')
 }

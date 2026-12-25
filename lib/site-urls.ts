@@ -8,7 +8,7 @@ import { getListingBySlug, isSoldStatus, listingDetailSlugs } from '@/lib/listin
 import { cityMonthParams, cityMonthPath } from '@/lib/city-gnar-months'
 import { marketSnapshots } from '@/lib/market-snapshot'
 import { SOLD_PATH, closingsLastModified } from '@/lib/closings'
-import { BRENTWOOD_CHOOSE_PATH, CHOOSE_REALTOR_UPDATED, FRANKLIN_CHOOSE_PATH } from '@/lib/choose-realtor'
+import { BRENTWOOD_CHOOSE_PATH, CHOOSE_REALTOR_UPDATED, FRANKLIN_CHOOSE_PATH, NASHVILLE_CHOOSE_PATH, NASHVILLE_CHOOSE_UPDATED } from '@/lib/choose-realtor'
 
 export const SITE_ORIGIN = 'https://www.joshuafink.com'
 
@@ -101,6 +101,7 @@ export function getSiteUrlCatalog(): SiteUrlEntry[] {
     // How-to-choose pages. lastmod is the day the pages were written.
     { path: FRANKLIN_CHOOSE_PATH, priority: 0.8, changeFrequency: 'monthly', lastModified: noonUtc(CHOOSE_REALTOR_UPDATED) },
     { path: BRENTWOOD_CHOOSE_PATH, priority: 0.8, changeFrequency: 'monthly', lastModified: noonUtc(CHOOSE_REALTOR_UPDATED) },
+    { path: NASHVILLE_CHOOSE_PATH, priority: 0.8, changeFrequency: 'monthly', lastModified: noonUtc(NASHVILLE_CHOOSE_UPDATED) },
     // Legal page — indexable and footer-linked, so include it here to keep this
     // catalog a true single source of truth for the sitemap + IndexNow. Low
     // priority / yearly so it doesn't compete with commercial pages.

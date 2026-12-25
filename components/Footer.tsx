@@ -159,6 +159,7 @@ export default function Footer() {
                 { href: '/sell/nolensville-tn', label: 'Sell in Nolensville' },
                 { href: '/sell/thompsons-station-tn', label: "Sell in Thompson's Station" },
                 { href: '/sell/nashville-tn', label: 'Sell in Nashville' },
+                { href: '/best-realtor-nashville-tn', label: 'Choose a Nashville realtor' },
                 { href: '/sell/murfreesboro-tn', label: 'Sell in Murfreesboro' },
                 { href: '/sell/gallatin-tn', label: 'Sell in Gallatin' },
                 { href: '/sell/hendersonville-tn', label: 'Sell in Hendersonville' },
