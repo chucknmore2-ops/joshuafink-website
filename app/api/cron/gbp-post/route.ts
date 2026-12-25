@@ -33,6 +33,7 @@ import {
   type JustListedDraft,
 } from './just-listed'
 import { normalizeGbpLocationId } from './location'
+import { pinnedWeeklyGbpPost } from './weekly-queue'
 
 export const dynamic = 'force-dynamic'
 
@@ -40,8 +41,10 @@ export const dynamic = 'force-dynamic'
 //
 // Runs on Vercel Cron; authenticates with an offline-access refresh token stored
 // in GBP_REFRESH_TOKEN, exchanges it for a short-lived access token, and POSTs a
-// rotating localPost to the Joshua Fink Group location. The rotator uses ISO
-// week number so a different post type goes out each week:
+// rotating localPost to the Joshua Fink Group location. Four America/Chicago
+// Tuesdays (2026-12-29, 2027-01-05, 2027-01-12, 2027-01-19) publish a
+// date-pinned approved post from weekly-queue.ts. Every other Tuesday uses
+// the ISO-week rotator:
 //   odd  week                → Brentwood market update  (see BRENTWOOD_SLUG)
 //   even week, (week/2)%4=0  → featured listing
 //                        = 1 → buyer/seller tip
@@ -511,7 +514,7 @@ export async function GET(request: Request) {
         : buildListingPost()
       : kind === 'sold'
         ? buildSoldPost(addressQuery)
-        : pickPost(week)
+        : pinnedWeeklyGbpPost() ?? pickPost(week)
 
   const validation = post ? validateGbpLocalPost(post) : { ok: true as const }
 
@@ -523,6 +526,7 @@ export async function GET(request: Request) {
       posted: false,
       preview: true,
       week,
+      pinnedDate: post && 'pinnedDate' in post ? post.pinnedDate : null,
       post,
       validation,
     })
