@@ -46,11 +46,15 @@ test('posts that set search metadata keep the H1 and schema on the article field
   const overridden = blogPosts.filter((entry) => entry.seoTitle || entry.seoDescription)
   assert.deepEqual(
     overridden.map((entry) => entry.slug),
-    [SLUG, 'best-neighborhoods-brentwood-tn'],
+    [SLUG, 'best-neighborhoods-brentwood-tn', 'cool-springs-vs-downtown-franklin'],
   )
 
   for (const entry of blogPosts) {
-    if (entry.slug === SLUG || entry.slug === 'best-neighborhoods-brentwood-tn') continue
+    if (
+      entry.slug === SLUG ||
+      entry.slug === 'best-neighborhoods-brentwood-tn' ||
+      entry.slug === 'cool-springs-vs-downtown-franklin'
+    ) continue
     const seo = blogPostMetadata(entry)
     assert.equal(seo.title, entry.title, entry.slug)
     assert.equal(seo.description, entry.excerpt, entry.slug)
