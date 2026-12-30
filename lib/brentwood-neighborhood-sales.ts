@@ -90,6 +90,42 @@ export function brentwoodNeighborhoodSales(
     })
 }
 
+export type BrentwoodCashOfferClosing = {
+  street: string
+  city: 'Brentwood'
+  /** "Street, Brentwood" — street and city only. */
+  label: string
+}
+
+function isPublicBrentwoodClosing(row: Closing): boolean {
+  if (row.city !== 'Brentwood' || row.state !== 'TN' || row.status !== 'Closed') return false
+  // Compass Private Exclusive. Must never appear on the site.
+  if (/1419\s+Newhaven/i.test(row.address)) return false
+  return true
+}
+
+/**
+ * Closed Brentwood, TN sales for the cash-offer proof block.
+ * Street and city only. House numbers, prices, and client names stay off.
+ */
+export function brentwoodCashOfferClosings(
+  rows: readonly Closing[] = closings,
+): BrentwoodCashOfferClosing[] {
+  return rows
+    .filter(isPublicBrentwoodClosing)
+    .slice()
+    .sort(
+      (a, b) =>
+        b.closeDate.localeCompare(a.closeDate) ||
+        a.address.localeCompare(b.address) ||
+        a.side.localeCompare(b.side),
+    )
+    .map((row) => {
+      const street = closingStreetName(row.address)
+      return { street, city: 'Brentwood', label: `${street}, Brentwood` }
+    })
+}
+
 export function brentwoodNeighborhoodSalesMarkdown(
   rows: readonly ClosingWithNeighborhood[] = closings,
 ): string {

@@ -15,6 +15,7 @@ import {
   faqSchemaAnswerText,
 } from '@/lib/cash-offer-cities'
 import ByTheNumbers from '@/components/ByTheNumbers'
+import BrentwoodClosingsProof from '@/components/BrentwoodClosingsProof'
 import BrentwoodSellerListings from '@/components/BrentwoodSellerListings'
 import ColumbiaSellerListings from '@/components/ColumbiaSellerListings'
 import DavidsonSellerListings from '@/components/DavidsonSellerListings'
@@ -557,6 +558,7 @@ export default async function CashOfferCityPage({ params }: Props) {
       {slug === 'murfreesboro-tn' ? <RutherfordSellerListings /> : null}
       {slug === 'franklin-tn' ? <FranklinSellerListings /> : null}
       {slug === 'nashville-tn' ? <DavidsonSellerListings /> : null}
+      {slug === 'brentwood-tn' ? <BrentwoodClosingsProof /> : null}
       {slug === 'brentwood-tn' ? <BrentwoodSellerListings /> : null}
       {slug === 'columbia-tn' ? <ColumbiaSellerListings /> : null}
       {slug === 'spring-hill-tn' ? <SpringHillSellerListings /> : null}

@@ -298,10 +298,14 @@ const cityContent: Record<string, CashOfferCityContent> = {
   'brentwood-tn': {
     slug: 'brentwood-tn',
     areas: 'Governors Club, Annandale, Otter Creek, Brentwood Hills, and the Murray Lane corridor',
+    headline: {
+      lead: 'Sell My House',
+      accent: 'in Brentwood, TN.',
+    },
     intro:
-      "Brentwood's luxury buyers expect flawless presentation. If your home is dated, tenant-occupied, caught in an estate, or you just need to move without staging a $1,281,609 listing, a cash sale removes the prep, the showings, and the months of carrying costs.",
+      "Need to sell your house in Brentwood? Cash home buyers in Brentwood, TN can take a dated, tenant-occupied, or estate house as-is. Brentwood's luxury buyers expect flawless presentation. If you just need to move without staging a $1,281,609 listing, a cash sale removes the prep, the showings, and the months of carrying costs.",
     localAngle:
-      "At a $1,281,609 median (Redfin, as of November 19, 2026), Brentwood homes carry significant equity even in as-is condition — but selling traditionally at this tier means staging, professional photography, and buyers who walk over deferred maintenance. A cash offer lets you convert that equity now, on your timeline, without spending into a high-expectation market.",
+      "At a $1,281,609 median (Redfin, as of November 19, 2026), Brentwood homes carry significant equity even in as-is condition — but selling traditionally at this tier means staging, professional photography, and buyers who walk over deferred maintenance. If you want to sell your home in Brentwood, TN, Joshua can buy the house for cash or list it. A cash offer lets you convert that equity now, on your timeline, without spending into a high-expectation market.",
     faqs: [
       {
         q: 'Do you buy higher-value Brentwood homes for cash?',
@@ -320,19 +324,58 @@ const cityContent: Record<string, CashOfferCityContent> = {
         a: 'Yes. You can request a no-obligation cash offer any day. Joshua reviews the house and calls within 24 hours. You can close in as little as 7 days, or later if you need time. Brentwood buyers expect flawless presentation, so a dated house or an estate is a common cash sale. A move-in-ready house may net more listed traditionally, and he will show you both numbers. He is a licensed Tennessee Affiliate Broker (TREC #351484) with Compass Real Estate, licensed since 2008.',
       },
     ],
-    localHeading: 'Cash Home Buyers in Brentwood',
-    contentUpdated: '2026-11-19',
+    localHeading: 'We Buy Houses in Brentwood, TN',
+    faqHeading: 'Sell my house in Brentwood, TN',
+    sellerFaqHeading: 'Brentwood seller FAQ',
+    contentUpdated: '2026-12-30',
     seo: {
-      title: cashOfferDocumentTitle('Brentwood'),
+      title: 'Sell My House Brentwood TN | Cash or Listing',
       description:
-        '10 Brentwood listings since 2022 (median 15.5 days) vs 62-day citywide median (Redfin). Compass broker, licensed since 2008, not a wholesaler. Call 615-551-2727',
-      ogTitle: cashOfferDocumentTitle('Brentwood'),
+        'Sell my house in Brentwood with a cash offer or listing. No repairs. Close on your timeline. Compass broker, licensed since 2008.',
+      ogTitle: 'Sell My House Brentwood TN | Cash or Listing',
       ogDescription:
-        '10 Brentwood listings since 2022 (median 15.5 days) vs 62-day citywide median (Redfin). Compass broker, licensed since 2008, not a wholesaler. Call 615-551-2727',
+        'Sell my house in Brentwood with a cash offer or listing. No repairs. Close on your timeline. Compass broker, licensed since 2008.',
       proof: '10 Brentwood listings since 2022, median 15.5 days on market.',
       absoluteTitle: true,
+      keywords: [
+        'sell my house brentwood',
+        'sell my house fast brentwood tn',
+        'we buy houses brentwood tn',
+        'cash home buyers brentwood tn',
+        'brentwood cash home buyers',
+        'sell my house in brentwood',
+        'sell my home brentwood tn',
+        'Joshua Fink',
+      ],
       eyebrow: 'Brentwood, TN · Cash Offer',
     },
+    sellerFaqs: [
+      {
+        q: 'How fast can I sell my house in Brentwood, TN?',
+        a: 'You can have a no-obligation cash offer within 24 hours and close in as little as 7 days, or later if you need time. A traditional Brentwood listing is a different clock: the citywide median is 62 days on market (Redfin, as of November 19, 2026). Joshua will show you both paths before you choose.',
+      },
+      {
+        q: 'Do I need repairs to sell my Brentwood house?',
+        a: 'Not for a cash sale. Joshua buys Brentwood houses as-is, including dated homes, estate houses, and properties with deferred maintenance. You do not stage, renovate, or host showings. If the house is already move-in ready, a listing may net more, and he will say so.',
+      },
+      {
+        q: 'Should I take a cash offer or list my Brentwood home?',
+        a: 'A cash offer is typically 70–85% of after-repair value. You trade some retail price for speed, certainty, and no repairs. If the house is ready for showings and you can wait, listing traditionally usually nets more. Joshua is a licensed Tennessee Affiliate Broker (TREC #351484) with Compass Real Estate, licensed since 2008, and he writes both numbers before you choose.',
+        link: { href: '/sell/brentwood-tn', label: 'Brentwood sell page' },
+      },
+      {
+        q: 'Are there fees if I sell my Brentwood house for cash?',
+        a: 'No. On the cash path there are no agent commissions and no closing costs charged to you. The cash offer you accept is the amount you walk away with. Joshua covers the closing costs. Call or text 615-551-2727.',
+      },
+      {
+        q: 'Which Brentwood areas do you buy houses in?',
+        a: 'Joshua buys houses across Brentwood and Williamson County, including Governors Club, Annandale, Otter Creek, Brentwood Hills, Raintree Forest, Witherspoon, The Laurels, and the Murray Lane corridor. Condition does not disqualify a house. The offer is as-is, with a no-obligation number within 24 hours.',
+      },
+      {
+        q: 'Can cash home buyers in Brentwood, TN buy a house that needs work?',
+        a: 'Yes. We buy houses in Brentwood, TN that need repairs, including older estates where deferred maintenance stalls a luxury listing. You sell as-is. Joshua Fink is a licensed Compass broker, licensed since 2008. Office: 8119 Isabella Lane Suite 105, Brentwood, TN 37027.',
+      },
+    ],
     countySection: {
       eyebrow: 'Williamson County',
       heading: 'Older Brentwood estates and a traditional listing',
@@ -852,7 +895,7 @@ const cityContent: Record<string, CashOfferCityContent> = {
     situationsHeading: 'When you need to sell your house fast in Columbia',
     faqHeading: 'Sell your house for cash in Columbia, TN',
     sellerFaqHeading: 'Columbia seller FAQ',
-    contentUpdated: '2026-11-19',
+    contentUpdated: '2026-12-30',
     countySection: {
       eyebrow: 'Maury County',
       heading: 'The courthouse, the streets, and the county edges',
@@ -902,18 +945,22 @@ const cityContent: Record<string, CashOfferCityContent> = {
     localAngle:
       "Columbia's median sits around $354,753 (Redfin, as of November 19, 2026), and homes are averaging about 75 days on market. That wait is why cash is a real option here: historic houses near the Square often need systems work a retail buyer will not take on, and repair bills eat more of a listing in an attainable Maury County price band than they do in Williamson County. Maury County was Tennessee's #2 fastest-growing county by percentage from 2024 to 2025 (Maury Alliance), so the equity is real — Joshua prices it off current Maury County comps, buys as-is, and will also show you a traditional listing net if the house is ready and you can wait.",
     seo: {
-      title: cashOfferDocumentTitle('Columbia'),
+      title: 'Fair Cash Offer | Sell House Fast Columbia TN',
       description:
-        '39 Columbia listings since 2022 (median 15 days) vs a 75-day citywide median (Redfin). Compass broker, licensed since 2008, not a wholesaler. Call 615-551-2727.',
-      ogTitle: cashOfferDocumentTitle('Columbia'),
+        'Fair cash offer or listing option in Columbia, TN. No repairs, close on your timeline. Compass broker, licensed since 2008. Call 615-551-2727.',
+      ogTitle: 'Fair Cash Offer | Sell House Fast Columbia TN',
       ogDescription:
-        '39 Columbia listings since 2022 (median 15 days) vs a 75-day citywide median (Redfin). Compass broker, licensed since 2008, not a wholesaler. Call 615-551-2727.',
+        'Fair cash offer or listing option in Columbia, TN. No repairs, close on your timeline. Compass broker, licensed since 2008. Call 615-551-2727.',
       proof: '39 Columbia listings since 2022, median 15 days on market.',
       absoluteTitle: true,
       keywords: [
         'sell house fast Columbia TN',
         'sell house fast Columbia',
+        'sell my house Columbia',
         'sell house for cash Columbia TN',
+        'cash offer on house Columbia TN',
+        'cash offers for homes Columbia TN',
+        'cash home buyers Columbia TN',
         'cash offer Columbia TN',
         'Columbia TN cash offer',
         'sell my house fast Columbia TN',

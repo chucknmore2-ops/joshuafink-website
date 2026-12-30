@@ -343,24 +343,30 @@ test('Columbia cash-offer SEO targets sell-fast and sell-for-cash queries withou
   assert.ok(city)
   const seo = cashOfferSeo(city)
 
-  assert.equal(seo.title, cashOfferDocumentTitle('Columbia'))
+  assert.equal(seo.title, 'Fair Cash Offer | Sell House Fast Columbia TN')
   assert.equal(seo.absoluteTitle, true)
-  assert.match(seo.title, /Sell My House Fast Columbia TN/)
-  assert.match(seo.title, /Cash Offer in 24 Hrs/)
-  assert.match(seo.title, /Joshua Fink/)
+  assert.ok(seo.title.length <= 60, `title is ${seo.title.length} characters`)
+  assert.match(seo.title, /Fair Cash Offer/)
+  assert.match(seo.title, /Sell House Fast Columbia TN/)
   assert.doesNotMatch(seo.title, /Parks/)
-  assert.match(seo.description, /39 Columbia listings since 2022/)
-  assert.match(seo.description, /median 15 days/)
-  assert.match(seo.description, /75-day citywide median/)
+  assert.match(seo.description, /Fair cash offer or listing option/)
+  assert.match(seo.description, /No repairs/)
+  assert.match(seo.description, /close on your timeline/i)
   assert.match(seo.description, /615-551-2727/)
   assert.match(seo.description, /licensed since 2008/i)
+  assert.match(seo.description, /Compass/)
   assert.doesNotMatch(seo.description, /Parks/)
-  assert.ok(seo.description.length <= 160, `description is ${seo.description.length} characters`)
+  assert.ok(seo.description.length <= 155, `description is ${seo.description.length} characters`)
   assert.equal(seo.ogTitle, seo.title)
+  assert.equal(seo.ogDescription, seo.description)
   assert.match(seo.eyebrow, /Columbia, TN · Cash Offer/)
   assert.ok(seo.keywords.includes('sell house fast Columbia TN'))
   assert.ok(seo.keywords.includes('sell house fast Columbia'))
+  assert.ok(seo.keywords.includes('sell my house Columbia'))
   assert.ok(seo.keywords.includes('sell house for cash Columbia TN'))
+  assert.ok(seo.keywords.includes('cash offer on house Columbia TN'))
+  assert.ok(seo.keywords.includes('cash offers for homes Columbia TN'))
+  assert.ok(seo.keywords.includes('cash home buyers Columbia TN'))
   assert.ok(seo.keywords.includes('cash offer Columbia TN'))
   assert.ok(seo.keywords.includes('sell my house fast Columbia TN'))
 
@@ -547,9 +553,9 @@ function closingStreet(address: string): string {
 test('Columbia Maury County section reuses published facts, closings, and the one local review', () => {
   const city = getCashOfferCity('columbia-tn')
   assert.ok(city?.countySection)
-  assert.equal(city.contentUpdated, '2026-11-19')
+  assert.equal(city.contentUpdated, '2026-12-30')
   assert.equal(city.countySection.eyebrow, 'Maury County')
-  assert.equal(city.seo?.title, cashOfferDocumentTitle('Columbia'))
+  assert.equal(city.seo?.title, 'Fair Cash Offer | Sell House Fast Columbia TN')
   assert.equal(city.headline?.lead, 'Sell Your House Fast')
   assert.equal(city.headline?.accent, 'in Columbia, TN.')
 
@@ -766,8 +772,6 @@ test('the 12 cash-offer search snippets use verified local proof and stay inside
   const withSales = [
     { slug: 'nashville-tn', rows: davidsonSellerListings, citywideDom: 66 },
     { slug: 'franklin-tn', rows: franklinSellerListings, citywideDom: 61 },
-    { slug: 'brentwood-tn', rows: brentwoodSellerListings, citywideDom: 62 },
-    { slug: 'columbia-tn', rows: columbiaSellerListings, citywideDom: 75 },
     { slug: 'spring-hill-tn', rows: springHillSellerListings, citywideDom: 67 },
   ] as const
 
@@ -791,6 +795,28 @@ test('the 12 cash-offer search snippets use verified local proof and stay inside
     assert.ok(seo.description.length <= 160, `${item.slug} description is ${seo.description.length}`)
     assert.doesNotMatch(seo.title + seo.description, /Parks|615-551-3399/)
   }
+
+  const columbiaSeo = cashOfferSeo(getCashOfferCity('columbia-tn')!)
+  assert.equal(columbiaSeo.title, 'Fair Cash Offer | Sell House Fast Columbia TN')
+  assert.equal(columbiaSeo.absoluteTitle, true)
+  assert.equal(columbiaSeo.ogTitle, columbiaSeo.title)
+  assert.equal(columbiaSeo.ogDescription, columbiaSeo.description)
+  assert.match(columbiaSeo.proof ?? '', /39 Columbia listings/)
+  assert.ok(columbiaSeo.title.length <= 60)
+  assert.ok(columbiaSeo.description.length <= 155)
+  assert.equal(suburbs['columbia-tn'].avgDaysOnMarket, 75)
+  assert.equal(columbiaSellerListings.length, 39)
+
+  const brentwoodSeo = cashOfferSeo(getCashOfferCity('brentwood-tn')!)
+  assert.equal(brentwoodSeo.title, 'Sell My House Brentwood TN | Cash or Listing')
+  assert.equal(brentwoodSeo.absoluteTitle, true)
+  assert.equal(brentwoodSeo.ogTitle, brentwoodSeo.title)
+  assert.equal(brentwoodSeo.ogDescription, brentwoodSeo.description)
+  assert.match(brentwoodSeo.proof ?? '', /10 Brentwood listings/)
+  assert.ok(brentwoodSeo.title.length <= 60)
+  assert.ok(brentwoodSeo.description.length <= 155)
+  assert.equal(suburbs['brentwood-tn'].avgDaysOnMarket, 62)
+  assert.equal(brentwoodSellerListings.length, 10)
 
   const murfreesboro = getCashOfferCity('murfreesboro-tn')
   assert.ok(murfreesboro)

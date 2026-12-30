@@ -183,7 +183,8 @@ test('the Brentwood cash-offer page mounts the listings proof and the matching s
   assert.doesNotMatch(component, /615-551-3399|6155513399/)
 
   const localAt = page.indexOf('Why Sell for Cash in')
+  const closingsAt = page.indexOf("slug === 'brentwood-tn' ? <BrentwoodClosingsProof /> : null")
   const proofAt = page.indexOf("slug === 'brentwood-tn' ? <BrentwoodSellerListings /> : null")
   const situationsAt = page.indexOf('We Buy in Any Situation')
-  assert.ok(localAt > 0 && proofAt > localAt && situationsAt > proofAt)
+  assert.ok(localAt > 0 && closingsAt > localAt && proofAt > closingsAt && situationsAt > proofAt)
 })
