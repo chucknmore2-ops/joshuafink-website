@@ -29,6 +29,18 @@
       "address": "4874 Sparta Pike",
       "city": "Watertown, TN 37184",
       "destination": "/listings"
+    },
+    {
+      "slug": "201-spartan-dr-nashville",
+      "address": "201 Spartan Dr",
+      "city": "Nashville, TN 37211 | MLS #3634243",
+      "destination": "/buy/nashville-tn"
+    },
+    {
+      "slug": "3814-plantation-dr-hermitage",
+      "address": "3814 Plantation Dr",
+      "city": "Hermitage, TN 37076 | MLS #3319960",
+      "destination": "/listings"
     }
   ]
 }
